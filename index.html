@@ -89,6 +89,109 @@ window.addEventListener("appinstalled", function(){
   if (window.__syncAppSettings) window.__syncAppSettings();
 });
 </script>
+<script>
+/* ---------- Save completo no aparelho (localStorage) ----------
+   Uma chave só ("animex-royal-save-v1") guarda o progresso de todos os
+   sistemas. Cada sistema se registra aqui com get() (o que salvar) e
+   set() (como restaurar) dentro do próprio escopo, então nenhuma mecânica
+   nem visual muda. As chaves antigas (Baú Diário e Pro/Noob) continuam
+   sendo lidas e gravadas pelo código original, intactas.
+   - carrega uma vez, no fim da página (loadAll);
+   - grava só quando o conteúdo mudou: logo depois de uma mudança
+     (markDirty, atraso de 0,4 s), numa conferência leve a cada 2 s e ao
+     minimizar/sair (visibilitychange, pagehide). Nunca por frame;
+   - save ilegível ou de versão futura é ignorado (cópia fica em
+     "animex-royal-save-v1-corrompido") e o jogo abre do zero, sem travar;
+   - cada sistema restaura isolado: erro num não derruba os outros;
+   - apagar progresso apaga o save e recomeça a página do zero. */
+(function(){
+  var KEY = "animex-royal-save-v1", VERSION = 1;
+  var mods = [], lastJson = "", loaded = false, loading = false, wiped = false, timer = null;
+  var U = {
+    isObj: function(o){ return !!o && typeof o === "object" && !Array.isArray(o); },
+    num: function(v, def, min, max){
+      v = Number(v);
+      if (typeof v !== "number" || !isFinite(v)) return def;
+      if (min !== undefined && v < min) v = min;
+      if (max !== undefined && v > max) v = max;
+      return v;
+    }
+  };
+  function register(name, api, order){
+    mods.push({ name:name, get:api.get, set:api.set, order:order === undefined ? 50 : order });
+  }
+  function snapshot(){
+    var d = {};
+    mods.forEach(function(m){
+      try { var v = m.get(); if (v !== undefined) d[m.name] = v; } catch (e) {}
+    });
+    return d;
+  }
+  function write(force){
+    if (!loaded || loading || wiped) return false;
+    var data, json;
+    try { data = snapshot(); json = JSON.stringify(data); } catch (e) { return false; }
+    if (!force && json === lastJson) return false;
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({ v:VERSION, savedAt:Date.now(), d:data }));
+      lastJson = json;
+      return true;
+    } catch (e) { return false; }
+  }
+  function markDirty(){
+    if (!loaded || loading || wiped || timer) return;
+    timer = setTimeout(function(){ timer = null; write(false); }, 400);
+  }
+  function flush(){
+    if (timer){ clearTimeout(timer); timer = null; }
+    write(false);
+  }
+  function loadAll(){
+    var raw = null, parsed = null;
+    try { raw = window.localStorage.getItem(KEY); } catch (e) { raw = null; }
+    var realToast = window.showToast;
+    loading = true;
+    window.showToast = function(){};   /* restaurar não pode disparar avisos de "novo" */
+    try {
+      if (raw){
+        try { parsed = JSON.parse(raw); } catch (e) { parsed = null; }
+        if (!U.isObj(parsed) || !U.isObj(parsed.d) || typeof parsed.v !== "number" || parsed.v > VERSION){
+          try { window.localStorage.setItem(KEY + "-corrompido", raw); } catch (e) {}
+          parsed = null;
+        }
+      }
+      if (parsed){
+        mods.slice().sort(function(a, b){ return a.order - b.order; }).forEach(function(m){
+          if (!U.isObj(parsed.d) || !(m.name in parsed.d) || !U.isObj(parsed.d[m.name])) return;
+          try { m.set(parsed.d[m.name]); }
+          catch (e) { try { console.warn("save: sistema '" + m.name + "' ignorado", e); } catch (_) {} }
+        });
+      }
+    } finally {
+      window.showToast = realToast;
+      loading = false;
+    }
+    loaded = true;
+    lastJson = "";   /* a 1ª gravação regrava o save completo (cobre sistemas que faltavam nele) */
+    write(false);
+  }
+  function wipe(){
+    wiped = true;
+    if (timer){ clearTimeout(timer); timer = null; }
+    try {
+      window.localStorage.removeItem(KEY);
+      window.localStorage.removeItem(KEY + "-corrompido");
+    } catch (e) {}
+    setTimeout(function(){ try { window.location.reload(); } catch (e) {} }, 1600);
+  }
+  setInterval(function(){ if (!document.hidden) write(false); }, 2000);
+  document.addEventListener("visibilitychange", function(){ if (document.hidden) flush(); });
+  window.addEventListener("pagehide", flush);
+  window.addEventListener("beforeunload", flush);
+  window.__SAVE = { key:KEY, version:VERSION, util:U, register:register, markDirty:markDirty,
+    flush:flush, loadAll:loadAll, wipe:wipe, snapshot:snapshot };
+})();
+</script>
 <title>Animex Royal VAlpha Fechada</title>
 <meta name="description" content="Animex Royal VAlpha Fechada — batalhas de cartas em tempo real no Reino das Cerejeiras.">
 <meta property="og:title" content="Animex Royal VAlpha Fechada">
@@ -3862,6 +3965,7 @@ var trophies = 0;
 var trophyListeners = [];
 window.__onTrophies = function(fn){ trophyListeners.push(fn); };
 function notifyProgress(){
+  if (window.__SAVE) window.__SAVE.markDirty();
   renderTrail();
   renderLobby();
   trophyListeners.forEach(function(fn){ fn(trophies); });
@@ -3976,6 +4080,18 @@ function arenaReached(i){
   return tutorialDone && trophies >= ARENAS[i].min;
 }
 window.__arenaReached = arenaReached;
+/* save: trilha do tutorial e trofAgora */
+if (window.__SAVE) window.__SAVE.register("trilha", {
+  get: function(){ return { tl:tutorialLevel, td:tutorialDone, tr:trophies }; },
+  set: function(d){
+    var U = window.__SAVE.util;
+    tutorialDone = d.td === true;
+    tutorialLevel = Math.round(U.num(d.tl, 1, 1, TUTORIAL_LEVELS));
+    if (tutorialDone) tutorialLevel = TUTORIAL_LEVELS;
+    trophies = Math.round(U.num(d.tr, 0, 0, TRAIL_END));
+    notifyProgress();
+  }
+}, 10);
 
 function currentIdx(){
   if (!tutorialDone) return 0;   /* ainda na Arena Tutorial */
@@ -4757,6 +4873,26 @@ window.__completeCampaignStage = function(id, stars){
   renderCampaign();
   return campDone[id];
 };
+/* save: Modo História (estrelas de cada fase) */
+if (window.__SAVE) window.__SAVE.register("historia", {
+  get: function(){
+    var o = {};
+    Object.keys(campDone).forEach(function(k){ if (campDone[k] > 0) o[k] = campDone[k]; });
+    return { done:o };
+  },
+  set: function(d){
+    var U = window.__SAVE.util;
+    if (!U.isObj(d.done)) return;
+    var nd = {};
+    Object.keys(d.done).forEach(function(k){
+      var id = parseInt(k, 10), v = Math.round(Number(d.done[k]));
+      if (id >= 1 && STAGES[id - 1] && v >= 1) nd[id] = Math.min(3, v);
+    });
+    campDone = nd;
+    renderCampaign();
+  }
+}, 20);
+
 function openCampaign(){
   renderCampaign();
   campaignEl.classList.add("open");
@@ -6221,7 +6357,7 @@ function refreshCounts(){
   if(sub && cartasOn) sub.textContent=SUBS.cartas;
   updateUpgradeBadges();
 }
-function refreshAllCards(){ refreshCounts(); renderCards(); renderDeck(); renderCatalog(); }
+function refreshAllCards(){ refreshCounts(); renderCards(); renderDeck(); renderCatalog(); if (window.__SAVE) window.__SAVE.markDirty(); }
 /* soma cópias de uma carta (baú, loja, trilha): desbloqueia se for nova */
 function grantCard(id, qty){
   var c=byId[id]; if(!c || c.god) return null; /* GOD: bloqueada, em breve */
@@ -6262,6 +6398,62 @@ window.__onWallet=function(){
 if(window.__onTrophies) window.__onTrophies(function(){
   if(document.getElementById("equip").classList.contains("open")) refreshAllCards();
 });
+/* save: cartas (cópias/níveis), baralho, equipamentos e equipados */
+if (window.__SAVE) window.__SAVE.register("colecao", {
+  get: function(){
+    var c = {};
+    CARDS.forEach(function(x){
+      if (x.unlocked || x.copias > 0 || x.nivel > 1) c[x.id] = [x.unlocked ? 1 : 0, x.copias, x.nivel];
+    });
+    var g = {};
+    Object.keys(equippedByCard).forEach(function(id){
+      var s = equippedByCard[id], o = {}, n = 0;
+      Object.keys(s).forEach(function(k){ if (s[k] !== undefined){ o[k] = s[k]; n++; } });
+      if (n) g[id] = o;
+    });
+    var it = [];
+    EQ.ITEMS.forEach(function(x, i){ if (x.unlocked) it.push(i); });
+    return { c:c, d:deck.slice(), g:g, i:it };
+  },
+  set: function(d){
+    var U = window.__SAVE.util;
+    if (U.isObj(d.c)) CARDS.forEach(function(x){
+      var e = d.c[x.id];
+      if (!Array.isArray(e)) return;
+      x.unlocked = !x.god && e[0] === 1;
+      x.copias = Math.round(U.num(e[1], x.copias, 0, 1e9));
+      x.nivel = Math.round(U.num(e[2], 1, 1, maxLevel(x) || 1));
+    });
+    if (Array.isArray(d.i)){
+      EQ.ITEMS.forEach(function(x){ x.unlocked = false; });
+      d.i.forEach(function(i){ if (typeof i === "number" && EQ.ITEMS[i]) EQ.ITEMS[i].unlocked = true; });
+    }
+    if (U.isObj(d.g)){
+      var ng = {};
+      Object.keys(d.g).forEach(function(id){
+        if (!byId[id] || !U.isObj(d.g[id])) return;
+        var o = {};
+        GEAR_SLOTS.forEach(function(s){
+          var idx = d.g[id][s.id], it = (typeof idx === "number") ? EQ.ITEMS[idx] : null;
+          if (it && it.unlocked && (it.slot === s.id || it.base === s.id)) o[s.id] = idx;
+        });
+        ng[id] = o;
+      });
+      equippedByCard = ng;
+    }
+    if (Array.isArray(d.d)){
+      var nd = [];
+      d.d.forEach(function(id){
+        if (byId[id] && byId[id].unlocked && nd.indexOf(id) < 0 && nd.length < 8) nd.push(id);
+      });
+      if (nd.length){ deck.length = 0; nd.forEach(function(id){ deck.push(id); }); }
+    }
+    selDeck = -1; selAvail = null;
+    EQ.refresh();
+    refreshAllCards();
+  }
+}, 30);
+
 renderCardFilters(); refreshAllCards();
 })();
 
@@ -6408,6 +6600,7 @@ window.__spendWallet = function(ryo, cristal){
   return true;
 };
 function renderWallet(bump){
+  if (window.__SAVE) window.__SAVE.markDirty();
   $("walletRyo").textContent = fmt(wallet.ryo);
   $("walletCristal").textContent = fmt(wallet.cristal);
   if (window.__onWallet) window.__onWallet();
@@ -7074,6 +7267,32 @@ window.__placeChestInLobby = function(id){
   renderLobbySlots();
   return idx;
 };
+/* save: carteira (Ryōs e Cristal) e baús do lobby (os da arena caem aqui) */
+if (window.__SAVE){
+  window.__SAVE.register("carteira", {
+    get: function(){ return { ryo:wallet.ryo, cristal:wallet.cristal }; },
+    set: function(d){
+      var U = window.__SAVE.util;
+      wallet.ryo = Math.round(U.num(d.ryo, wallet.ryo, 0, 1e12));
+      wallet.cristal = Math.round(U.num(d.cristal, wallet.cristal, 0, 1e12));
+      renderWallet(false);
+    }
+  }, 40);
+  window.__SAVE.register("baus", {
+    get: function(){ return { lobby:lobbySlots.slice() }; },
+    set: function(d){
+      if (!Array.isArray(d.lobby)) return;
+      var ok = {};
+      CHESTS.forEach(function(c){ ok[c.id] = true; });
+      lobbySlots = lobbySlots.map(function(_, i){
+        var id = d.lobby[i];
+        return (typeof id === "string" && ok[id]) ? id : null;
+      });
+      renderLobbySlots();
+    }
+  }, 40);
+}
+
 document.querySelectorAll("[data-chest]").forEach(function(el){
   el.addEventListener("click", function(){
     openChestById(el.getAttribute("data-chest"));
@@ -7617,6 +7836,39 @@ function tickCountdown(){
 }
 setInterval(function(){ if (!document.body.classList.contains("battle-open")) tickCountdown(); }, 1000);
 tickCountdown();
+/* save: ofertas da loja, compras limitadas e relógios de renovação */
+if (window.__SAVE) window.__SAVE.register("loja", {
+  get: function(){
+    return {
+      o: offers.map(function(x){ return { id:x.id, l:x.locked ? 1 : 0, s:x.sold ? 1 : 0, g:x.grande ? 1 : 0 }; }),
+      oa: offersArena,
+      sp: SPECIALS.map(function(s){ return s.comprados; }),
+      nw: nextWeek, nr: nextRefresh
+    };
+  },
+  set: function(d){
+    var U = window.__SAVE.util;
+    if (Array.isArray(d.o) && d.o.length && d.o.length <= 6 && d.o.every(function(x){
+      return U.isObj(x) && typeof x.id === "string" && window.__cardInfo && window.__cardInfo(x.id);
+    })){
+      offers = d.o.map(function(x){
+        var o = { id:x.id, locked:x.l === 1, sold:x.s === 1 };
+        if (x.g === 1) o.grande = true;
+        return o;
+      });
+      offersArena = Math.round(U.num(d.oa, offersArena, 0, 10));
+    }
+    if (Array.isArray(d.sp)) SPECIALS.forEach(function(s, i){
+      s.comprados = Math.round(U.num(d.sp[i], s.comprados, 0, s.limite));
+    });
+    nextWeek = Math.min(Math.round(U.num(d.nw, nextWeek, 0, 8.64e15)), Date.now() + WEEK);
+    nextRefresh = Math.min(Math.round(U.num(d.nr, nextRefresh, 0, 8.64e15)), Date.now() + DAY);
+    renderMeta();
+    renderOffers();
+    renderPacks();
+    tickCountdown();
+  }
+}, 60);
 if (window.__onTrophies) window.__onTrophies(function(){
   var arenaChanged = offersArena !== shopArena();
   if (arenaChanged) makeOffers();
@@ -8011,6 +8263,40 @@ window.__playerProfile = function(){
     stats:{ wins:stats.wins, losses:stats.losses, towers:stats.towers, chests:stats.chests } };
 };
 window.__addXp = addXp;
+/* save: nível/XP do jogador, estatísticas, missões diárias, conquistas e trilha de níveis */
+if (window.__SAVE) window.__SAVE.register("eventos", {
+  get: function(){
+    var dq = {}, ac = [], lr = [], st = {};
+    DAILY.forEach(function(q){ dq[q.id] = [q.prog, q.claimed ? 1 : 0]; });
+    ACH.forEach(function(a){ if (a.claimed) ac.push(a.id); });
+    LEVEL_REWARDS.forEach(function(r){ if (r.claimed) lr.push(r.level); });
+    Object.keys(stats).forEach(function(k){ st[k] = stats[k]; });
+    return { lv:player.level, xp:player.xp, xm:player.xpMax, st:st, dq:dq, ac:ac, lr:lr, nr:nextReset };
+  },
+  set: function(d){
+    var U = window.__SAVE.util;
+    var xm = Math.round(U.num(d.xm, 100, 1, 1e12));
+    var xp = Math.round(U.num(d.xp, 0, 0, 1e12));
+    if (xp >= xm) xp = 0;
+    player = { level:Math.round(U.num(d.lv, 1, 1, 9999)), xp:xp, xpMax:xm };
+    if (U.isObj(d.st)) Object.keys(stats).forEach(function(k){
+      stats[k] = Math.round(U.num(d.st[k], stats[k], 0, 1e12));
+    });
+    if (U.isObj(d.dq)) DAILY.forEach(function(q){
+      var e = d.dq[q.id];
+      if (!Array.isArray(e)) return;
+      q.prog = Math.round(U.num(e[0], q.prog, 0, 1e9));
+      q.claimed = e[1] === 1;
+    });
+    if (Array.isArray(d.ac)) ACH.forEach(function(a){ a.claimed = d.ac.indexOf(a.id) >= 0; });
+    if (Array.isArray(d.lr)) LEVEL_REWARDS.forEach(function(r){ r.claimed = d.lr.indexOf(r.level) >= 0; });
+    nextReset = Math.min(Math.round(U.num(d.nr, nextReset, 0, 8.64e15)), Date.now() + DAY);
+    renderPlayer();
+    updateBadge();
+    if (el.classList.contains("open")) render();
+  }
+}, 50);
+
 /* resultado da batalha alimenta estatísticas, missões e conquistas */
 window.__recordBattleResult = function(r){
   r = r || {};
@@ -9036,6 +9322,7 @@ $("pfDeleteConfirm").addEventListener("click", function(){
   render(false);
   showToast("Progresso apagado — de volta à Arena Tutorial, trilha do zero e sem moldura");
   if (window.__resetEntryPrompt) window.__resetEntryPrompt(); /* jogador novo: Pro Player ou Noob de novo */
+  if (window.__SAVE) window.__SAVE.wipe(); /* apaga o save novo e recomeça a página do zero */
 });
 
 /* abrir, fechar e navegar */
@@ -9119,6 +9406,47 @@ applyBanner();
 applyTitle();
 syncAudio();
 syncSeasonStrip();
+/* save: perfil (nome, avatar, moldura, banner, título, som), recorde, arena máxima e temporada */
+if (window.__SAVE) window.__SAVE.register("perfil", {
+  get: function(){
+    return { n:state.name, av:state.avatarId, fr:state.frameId, bn:state.bannerId, ti:state.titleId,
+      cl:state.claimed, mo:state.musicOn, mv:state.musicVol, sv:state.sfxVol, rec:record, ma:maxArena,
+      se:{ n:season.num, e:season.endsAt, b:season.best, p:season.prevBest } };
+  },
+  set: function(d){
+    var U = window.__SAVE.util;
+    function inList(list, id){ return typeof id === "string" && list.some(function(x){ return x[0] === id; }); }
+    var nome = typeof d.n === "string" ? d.n.trim().slice(0, 16) : "";
+    state.name = nome || DEFAULTS.name;
+    state.avatarId = inList(AVATARS, d.av) ? d.av : DEFAULTS.avatarId;
+    state.frameId = inList(FRAMES, d.fr) ? d.fr : null;
+    state.bannerId = inList(BANNERS, d.bn) ? d.bn : null;
+    state.titleId = inList(TITLES, d.ti) ? d.ti : null;
+    state.claimed = U.isObj(d.cl) ? d.cl : {};
+    state.musicOn = d.mo !== false;
+    state.musicVol = Math.round(U.num(d.mv, DEFAULTS.musicVol, 0, 100));
+    state.sfxVol = Math.round(U.num(d.sv, DEFAULTS.sfxVol, 0, 100));
+    var trofAgora = window.__player ? window.__player().trofeus : 0;
+    var arenaAgora = window.__player ? (window.__player().arena || 0) : 0;
+    record = Math.max(trofAgora, Math.round(U.num(d.rec, 0, 0, 1e9)));
+    maxArena = Math.max(arenaAgora, Math.round(U.num(d.ma, 0, 0, 10)));
+    if (U.isObj(d.se)){
+      season = {
+        num: Math.round(U.num(d.se.n, 1, 1, 1e6)),
+        endsAt: Math.min(Math.round(U.num(d.se.e, season.endsAt, 0, 8.64e15)), Date.now() + SEASON_MS),
+        best: Math.max(record, Math.round(U.num(d.se.b, 0, 0, 1e9))),
+        prevBest: d.se.p === null || d.se.p === undefined ? null : Math.round(U.num(d.se.p, 0, 0, 1e9))
+      };
+    }
+    $("lobbyName").textContent = state.name;
+    applyAvatar(); applyFrame(); applyBanner(); applyTitle();
+    syncAudio();
+    syncSeasonStrip();
+    framesConhecidas = framesLiberadas();
+    bannersConhecidos = maxArena;
+  }
+}, 70);
+
 window.__season = function(){
   return { num:season.num, best:season.best, prevBest:season.prevBest,
     endsAt:season.endsAt, drop:seasonDrop };
@@ -14655,6 +14983,32 @@ window.__mountBattlePet = function(canvas){
 };
 window.__openPets = openPets;
 window.__closePets = closePets;
+
+/* save: Essência, pet equipado e nível de cada pet */
+if (window.__SAVE) window.__SAVE.register("pets", {
+  get: function(){
+    var p = {};
+    PETS.forEach(function(x){ p[x.id] = [prog[x.id].lv, prog[x.id].xp]; });
+    return { e:essencia, q:equippedId, p:p };
+  },
+  set: function(d){
+    var U = window.__SAVE.util;
+    essencia = Math.round(U.num(d.e, 0, 0, 1e12));
+    if (U.isObj(d.p)) PETS.forEach(function(x){
+      var e = d.p[x.id];
+      if (!Array.isArray(e)) return;
+      prog[x.id] = { lv:Math.round(U.num(e[0], 1, 1, MAX_LV[x.rarity] || 1)),
+        xp:Math.round(U.num(e[1], 0, 0, 1e12)) };
+    });
+    var eq = typeof d.q === "string" ? petById(d.q) : null;
+    equippedId = (eq && unlocked(eq)) ? eq.id : "gato";
+    PETS.forEach(function(p, i){
+      knownUnlocked[p.id] = unlocked(p);
+      if (p.id === equippedId) selIdx = i;
+    });
+    renderGrid(); select(selIdx); syncEssencia(); syncEquipped();
+  }
+}, 80);
 
 init3D();
 renderGrid();
@@ -20282,6 +20636,38 @@ function initPet3D(){
   petFrameStart();
 }
 
+/* save: Passe Sakura (nível, passes comprados, recompensas coletadas, missões) */
+if (window.__SAVE) window.__SAVE.register("passe", {
+  get: function(){
+    return { lv:state.level, xp:state.xp, ow:state.owned, cl:state.claimed, pb:state.premiumBonus,
+      ct:state.counters, md:state.missionsDone };
+  },
+  set: function(d){
+    var U = window.__SAVE.util;
+    state.level = Math.round(U.num(d.lv, 1, 1, 80));
+    state.xp = Math.round(U.num(d.xp, 0, 0, 100));
+    if (U.isObj(d.ow)) state.owned = { free:true, cristal:d.ow.cristal === true, premium:d.ow.premium === true };
+    if (U.isObj(d.cl)){
+      var cl = {};
+      Object.keys(d.cl).forEach(function(k){
+        if (d.cl[k] === true && /^(free|cristal|premium)-\d+$/.test(k)) cl[k] = true;
+      });
+      state.claimed = cl;
+    }
+    state.premiumBonus = d.pb === true;
+    if (U.isObj(d.ct)) Object.keys(state.counters).forEach(function(k){
+      state.counters[k] = Math.round(U.num(d.ct[k], 0, 0, 1e12));
+    });
+    if (U.isObj(d.md)){
+      var md = {};
+      Object.keys(d.md).forEach(function(k){ if (d.md[k] === true) md[k] = true; });
+      state.missionsDone = md;
+    }
+    updateBadge();
+    if (passOpen){ renderHead(); renderTrack(); }
+  }
+}, 90);
+
 window.__passeState = function(){
   return {level:state.level, xp:state.xp, owned:state.owned,
     claimable:claimableList().length};
@@ -20562,6 +20948,46 @@ canvas.addEventListener("pointermove", function(e){
   canvas.addEventListener(ev, function(){ dragging = false; });
 });
 window.addEventListener("resize", resize);
+})();
+</script>
+<script>
+/* ---------- save: objetos globais (Baú Alpha, desbloqueios do passe, tutorial guiado) e carga final ----------
+   Esta é a última coisa a rodar: todos os sistemas já se registraram. */
+(function(){
+  var S = window.__SAVE;
+  if (!S) return;
+  var U = S.util;
+  S.register("extras", {
+    get: function(){
+      var a = window.__alphaUnlocks || {}, p = window.__passeUnlocks || {};
+      return {
+        al: { banner:!!a.banner, fone:!!a.fone },
+        ps: { avatar:!!p.avatar, frames:p.frames || {}, banners:p.banners || {},
+              titulo:typeof p.titulo === "string" ? p.titulo : null, pet:!!p.pet },
+        gt: !!window.__guidedTutorialDone
+      };
+    },
+    set: function(d){
+      if (U.isObj(d.al)){
+        window.__alphaUnlocks = window.__alphaUnlocks || { banner:false, fone:false };
+        window.__alphaUnlocks.banner = d.al.banner === true;
+        window.__alphaUnlocks.fone = d.al.fone === true;
+      }
+      var p = window.__passeUnlocks;
+      if (p && U.isObj(d.ps)){
+        p.avatar = d.ps.avatar === true;
+        p.pet = d.ps.pet === true;
+        p.titulo = typeof d.ps.titulo === "string" ? d.ps.titulo : null;
+        ["frames", "banners"].forEach(function(k){
+          var src = U.isObj(d.ps[k]) ? d.ps[k] : {}, dst = {};
+          Object.keys(src).forEach(function(id){ if (src[id] === true) dst[id] = true; });
+          p[k] = dst;
+        });
+      }
+      window.__guidedTutorialDone = d.gt === true;
+    }
+  }, 15);
+  S.loadAll();
 })();
 </script>
 </body>
