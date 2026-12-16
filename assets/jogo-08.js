@@ -23,7 +23,7 @@ var ICONS = {
   play:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#2563eb" stroke="#bae6fd" stroke-width="3"/><path d="M19 15l14 9-14 9z" fill="#fff"/></svg>',
   pct:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 8L10 40" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="14" r="7" fill="none" stroke="#4ade80" stroke-width="4.5"/><circle cx="34" cy="34" r="7" fill="none" stroke="#4ade80" stroke-width="4.5"/></svg>',
   tower:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 42V16l-3-8h8l2 5h10l2-5h8l-3 8v26z" fill="#a78bfa" stroke="#ddd6fe" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 42V32a4 4 0 0 1 8 0v10z" fill="#2a1450"/><circle cx="24" cy="22" r="3" fill="#ffc93c"/></svg>',
-  chest:'<img src="assets/bau-comum.webp?v=2026.12.16.6" alt="">',
+  chest:'<img src="assets/bau-comum.webp?v=2026.12.16.10" alt="">',
   music:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V12l20-4v22" fill="none" stroke="#ff9ec7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="37" r="6" fill="#ec4899" stroke="#fbcfe8" stroke-width="2.5"/><circle cx="33" cy="31" r="6" fill="#a855f7" stroke="#ddd6fe" stroke-width="2.5"/></svg>',
   vol:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h8l13 11V8L16 19z" fill="#38bdf8" stroke="#bae6fd" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 17c3 4 3 10 0 14M38.5 13c5 6.5 5 15.5 0 22" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"/></svg>',
   sfx:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 4L10 28h11l-3 16 18-26H24z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/></svg>',
@@ -384,8 +384,8 @@ function applyTitle(){
 }
 function rewardChips(r){
   var h = '<span class="rw-chips">';
-  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.6" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
-  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.6" alt="">' + fmt(r.cristal) + ' Cristais</span>';
+  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.10" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
+  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.10" alt="">' + fmt(r.cristal) + ' Cristais</span>';
   return h + '</span>';
 }
 
@@ -458,7 +458,7 @@ function render(keepScroll){
   var tutLv = window.__tutorialLevelsHtml ? window.__tutorialLevelsHtml() : "";
   var proxR = tut.nextReward;
   h += '<div class="pf-tutorial">' +
-    '<div class="head"><img src="assets/arena-tutorial.webp?v=2026.12.16.6" alt="">' +
+    '<div class="head"><img src="assets/arena-tutorial.webp?v=2026.12.16.10" alt="">' +
       '<span><b>Arena Tutorial · Academia</b>' +
       '<span>Trilha de recompensas com 5 marcos, igual à das outras arenas</span></span>' +
       '<span class="tut-count">' + tut.concluidos + ' / ' + tut.total + ' marcos</span></div>' +
@@ -593,7 +593,7 @@ function render(keepScroll){
       '<div class="grow"><div class="nm">Tela cheia</div>' +
       '<div class="desc" id="pfFullscreenDesc">Jogue ocupando a tela inteira, sem as barras do navegador.</div></div>' +
       '<button class="pf-switch" id="pfFullscreenToggle" role="switch" aria-checked="false" aria-label="Ligar ou desligar a tela cheia"><i></i></button></div>' +
-    '<div class="pf-set-row"><img class="pf-app-ic" src="assets/icone-app-192.png?v=2026.12.16.6" alt="Ícone do Animex Royal VAlpha Fechada">' +
+    '<div class="pf-set-row"><img class="pf-app-ic" src="assets/icone-app-192.png?v=2026.12.16.10" alt="Ícone do Animex Royal VAlpha Fechada">' +
       '<div class="grow"><div class="nm">Baixar aplicativo</div>' +
       '<div class="desc" id="pfInstallDesc">Coloca o ícone do Animex Royal VAlpha Fechada na tela inicial do aparelho, igual a um app.</div></div>' +
       '<button class="pf-install-btn" id="pfInstallBtn" type="button">Baixar</button></div>' +

@@ -584,7 +584,8 @@ var trof = document.getElementById('arenaTrof');
 var sub = document.getElementById('battleSub');
 
 function renderLobby(){
-  var a = ARENAS[currentIdx()];
+  var idx = currentIdx();
+  var a = ARENAS[idx];
   document.documentElement.style.setProperty('--acc', a.acc);
   /* antes de fechar o tutorial inicial guiado (Noob, ou ainda sem
      escolha), o BATALHAR abre essa partida a parte -- nao e o marco 1.
@@ -598,7 +599,7 @@ function renderLobby(){
     ? 'Tutorial inicial com a Ayumi 🌸'
     : 'Contra IA fraca · Marco ' + tutorialLevel + '/' + TUTORIAL_LEVELS + ' da trilha';
   img.src = a.img;
-  img.classList.toggle('is-tutorial', currentIdx() === 0);
+  img.classList.toggle('is-tutorial', idx === 0);
   img.alt = 'Modelo da arena ' + a.nome + ' — toque para abrir a Trilha de Troféus';
   trof.textContent = fmtNum(trophies);
   updateArenaBadge();
@@ -739,7 +740,7 @@ function arenaCard(a, i){
     '<div class="gate-ribbon">' + ribbon + '</div>' +
     cardsHtml +
     '<div class="player-mark">' +
-      '<img src="assets/avatares/avatar-00-inicial.webp?v=2026.12.16.6" alt="Seu avatar">' +
+      '<img src="assets/avatares/avatar-00-inicial.webp?v=2026.12.16.10" alt="Seu avatar">' +
       '<div class="grow">' +
         '<div class="who">Você está aqui · ' + (tutorialDone
           ? fmtNum(trophies) + ' troféus'
@@ -1136,9 +1137,9 @@ function nextStage(){
 }
 function stageRewardChips(st){
   var r = st.reward, h = "";
-  h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.6" alt="">' + fmtNum(r.coins) + ' Ryōs</span>';
+  h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.10" alt="">' + fmtNum(r.coins) + ' Ryōs</span>';
   h += '<span class="rw-chip"><span class="xp-star">' + starSvg(true) + '</span>' + r.xp + ' XP</span>';
-  if (r.gems) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.6" alt="">' + r.gems + ' Cristais</span>';
+  if (r.gems) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.10" alt="">' + r.gems + ' Cristais</span>';
   h += '<span class="rw-chip"><img src="assets/bau-' + r.chest + '.webp" alt="">' + CHEST_NAME[r.chest] + '</span>';
   if (st.unlockCard) h += '<span class="rw-chip"><img class="card-mini" src="assets/carta/' +
     st.unlockCard + '.webp" alt="">Carta: ' + CARD_NAME[st.unlockCard] + '</span>';
@@ -2472,7 +2473,7 @@ function renderUpgrade(c){
   btn.innerHTML = st.max ? "Nível máximo"
     : !c.unlocked ? "Desbloqueie para melhorar"
     : "▲ Melhorar para o Nv. " + (c.nivel + 1) +
-      ' <img src="assets/ryo.webp?v=2026.12.16.6" alt="">' + fmtUp(cost.ryo);
+      ' <img src="assets/ryo.webp?v=2026.12.16.10" alt="">' + fmtUp(cost.ryo);
   btn.setAttribute("aria-label", st.can
     ? "Melhorar " + c.nome + " para o nível " + (c.nivel + 1) + " gastando " +
       cost.copias + " cópias e " + fmtUp(cost.ryo) + " Ryōs de Ouro"
@@ -2762,7 +2763,7 @@ function renderDeck(){
     empty.setAttribute("aria-label","Espaço vazio do baralho. Desbloqueie cartas subindo de arena para completar o baralho.");
     empty.innerHTML='<span class="frame">'+(nid
       ? '<img src="assets/carta/'+nid+'.webp" alt="" loading="lazy"><span class="lockov">'+LOCK_SVG+'</span>'
-      : '<img src="assets/carta/ayumi.webp?v=2026.12.16.6" alt="" loading="lazy" style="opacity:0"><span class="lockov">'+LOCK_SVG+'</span>')+
+      : '<img src="assets/carta/ayumi.webp?v=2026.12.16.10" alt="" loading="lazy" style="opacity:0"><span class="lockov">'+LOCK_SVG+'</span>')+
       '<span class="arena-badge">'+(nextArenaNum<=10?'Arena '+nextArenaNum:'Vazio')+'</span></span>'+
       '<span class="meta">Espaço vazio<small>Suba de arena</small>'+
       '<small class="arena-tag">para completar o baralho</small></span>';
@@ -3033,27 +3034,27 @@ var CARD_RARITIES = {
        raridade é difícil: pesos abaixo) mais Ryōs de Ouro. Com a chance
        bem pequena de "tudo em itens", o ouro some e vem 1 equipamento
        extra (é assim que o Comum vai de 2 para 3). */
-    { id:"equip-comum", nome:"Baú de Equip. Comum", img:"assets/bau-equip-comum.webp", cor:"#a8b0c2",
+    { id:"equip-comum", nome:"Baú de Equip. Comum", img:"assets/bau-equip-comum.webp?v=2026.12.16.10", cor:"#a8b0c2",
       ess:{ chance:50, qtd:[15,30] },
       equipChest:{ rar:0, qtd:2, qtdLabel:"2–3", arena:1, trofeus:0, preco:25,
         ouro:[80,160], tudoItens:3, raridades:{ 0:88, 1:10, 2:1.8, 3:0.2 } } },
-    { id:"equip-incomum", nome:"Baú de Equip. Incomum", img:"assets/bau-equip-incomum.webp", cor:"#2fd66f",
+    { id:"equip-incomum", nome:"Baú de Equip. Incomum", img:"assets/bau-equip-incomum.webp?v=2026.12.16.10", cor:"#2fd66f",
       ess:{ chance:60, qtd:[25,45] },
       equipChest:{ rar:1, qtd:3, qtdLabel:"3", arena:2, trofeus:300, preco:60,
         ouro:[150,300], tudoItens:2.5, raridades:{ 1:90, 2:8.5, 3:1.3, 4:0.2 } } },
-    { id:"equip-raro", nome:"Baú de Equip. Raro", img:"assets/bau-equip-raro.webp", cor:"#38bdf8",
+    { id:"equip-raro", nome:"Baú de Equip. Raro", img:"assets/bau-equip-raro.webp?v=2026.12.16.10", cor:"#38bdf8",
       ess:{ chance:70, qtd:[35,65] },
       equipChest:{ rar:2, qtd:4, qtdLabel:"4", arena:4, trofeus:1200, preco:120,
         ouro:[300,550], tudoItens:2, raridades:{ 2:91, 3:7.5, 4:1.3, 5:0.2 } } },
-    { id:"equip-epico", nome:"Baú de Equip. Épico", img:"assets/bau-equip-epico.webp", cor:"#b26bff",
+    { id:"equip-epico", nome:"Baú de Equip. Épico", img:"assets/bau-equip-epico.webp?v=2026.12.16.10", cor:"#b26bff",
       ess:{ chance:80, qtd:[50,90] },
       equipChest:{ rar:3, qtd:5, qtdLabel:"5", arena:6, trofeus:2600, preco:250,
         ouro:[550,950], tudoItens:1.5, raridades:{ 3:92, 4:6.8, 5:1.2 } } },
-    { id:"equip-lendario", nome:"Baú de Equip. Lendário", img:"assets/bau-equip-lendario.webp", cor:"#ffb02e",
+    { id:"equip-lendario", nome:"Baú de Equip. Lendário", img:"assets/bau-equip-lendario.webp?v=2026.12.16.10", cor:"#ffb02e",
       ess:{ chance:90, qtd:[75,130] },
       equipChest:{ rar:4, qtd:6, qtdLabel:"6", arena:8, trofeus:4500, preco:500,
         ouro:[950,1600], tudoItens:1, raridades:{ 4:94, 5:6 } } },
-    { id:"equip-mitico", nome:"Baú de Equip. Mítico", img:"assets/bau-equip-mitico.webp", cor:"#ff5da2",
+    { id:"equip-mitico", nome:"Baú de Equip. Mítico", img:"assets/bau-equip-mitico.webp?v=2026.12.16.10", cor:"#ef4444",
       ess:{ chance:95, qtd:[110,180] },
       equipChest:{ rar:5, qtd:7, qtdLabel:"7", arena:10, trofeus:7500, preco:1000,
         ouro:[1600,2600], tudoItens:0.5, raridades:{ 5:100 } } }
@@ -3660,8 +3661,8 @@ function showSummary(){
   /* garante o desbloqueio mesmo pulando direto para o resumo */
   if (window.__EQ) window.__EQ.refresh();
   $("sumCurrency").innerHTML =
-    (ryo > 0 ? '<div class="pill gold"><img src="assets/ryo.webp?v=2026.12.16.6" alt="Ryō de Ouro">+' + fmt(ryo) + "</div>" : "") +
-    (cristal > 0 ? '<div class="pill gem"><img src="assets/cristal.webp?v=2026.12.16.6" alt="Cristal">+' + fmt(cristal) + "</div>" : "") +
+    (ryo > 0 ? '<div class="pill gold"><img src="assets/ryo.webp?v=2026.12.16.10" alt="Ryō de Ouro">+' + fmt(ryo) + "</div>" : "") +
+    (cristal > 0 ? '<div class="pill gem"><img src="assets/cristal.webp?v=2026.12.16.10" alt="Cristal">+' + fmt(cristal) + "</div>" : "") +
     (current && current.equipChest && ryo === 0
       ? '<div class="pill gold">Tudo em itens! ' + equips.length + " equipamentos, sem ouro</div>" : "") +
     (essGanho > 0
@@ -3787,7 +3788,10 @@ function renderLobbySlots(){
     if (!id) return '<div class="slot empty">' + SLOT_GHOST +
       '<span class="t">Vazio</span><span class="a wait">&nbsp;</span></div>';
     var ch = CHESTS.filter(function(c){ return c.id === id; })[0];
-    return '<button class="slot" data-slot-chest="' + id + '" data-slot-index="' + idx +
+    return '<button class="slot' + (ch.equipChest ? " equip-slot" : "") +
+      '" data-slot-chest="' + id +
+      '" data-slot-index="' + idx +
+      (ch.equipChest ? '" style="--rc:' + ch.cor : "") +
       '" aria-label="Abrir o ' + ch.nome + '">' +
       '<img src="' + ch.img + '" alt="' + ch.nome + '">' +
       '<span class="t">' + (ch.equipChest

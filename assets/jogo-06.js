@@ -148,7 +148,8 @@ function renderOffers(){
     } else {
       if (p.moeda === "cristal") btnClass += " cristal";
       if (!canAfford(offer)) btnClass += " cant";
-      btnHtml = '<img src="assets/' + (p.moeda === "cristal" ? "cristal" : "ryo") + '.webp" alt="">' +
+      btnHtml = '<img class="price-ico" width="24" height="24" aria-hidden="true" src="assets/' +
+        (p.moeda === "cristal" ? "cristal" : "ryo") + '.webp?v=2026.12.16.10" alt="">' +
         "<span>" + fmt(p.preco) + "</span>";
     }
     el.innerHTML =
@@ -252,7 +253,7 @@ function cristalBtn(preco, label){
   var w = window.__wallet ? window.__wallet() : {ryo:0,cristal:0};
   return '<button type="button" class="buy-btn cristal' + (w.cristal < preco ? " cant" : "") +
     '" data-pack-buy aria-label="' + label + ' por ' + fmt(preco) + ' Cristais">' +
-    '<img src="assets/cristal.webp?v=2026.12.16.6" alt=""><span>' + fmt(preco) + "</span></button>";
+    '<img class="price-ico" width="24" height="24" aria-hidden="true" src="assets/cristal.webp?v=2026.12.16.10" alt=""><span>' + fmt(preco) + "</span></button>";
 }
 function slotsTag(){
   var slots = window.__lobbyChestSlots ? window.__lobbyChestSlots() : [];
@@ -357,7 +358,8 @@ function renderPacks(){
           LOCK_SVG + '<span>' + (!sysOpen ? "Marco 3 do tutorial" : ar.tag.replace("ARENA ", "Arena ")) +
           "</span></button>"
         : cristalBtn(ec.preco, "Comprar " + p.nome);
-      return '<div class="pack equip-pack' + (locked ? " locked-pack" : "") +
+      return '<div class="pack equip-pack' +
+        (locked ? " locked-pack" : "") +
         '" style="--rc:' + p.cor + '">' +
         '<div class="art"><img src="' + p.img + '" alt="' + p.nome + '" loading="lazy"></div>' +
         (locked ? '<span class="lockov">' + LOCK_SVG + "</span>" : "") +
@@ -410,7 +412,7 @@ function renderPacks(){
         '<button type="button" class="buy-btn ryo' + (wEss.ryo < p.ryo ? " cant" : "") +
           '" data-ess-buy aria-label="Comprar ' + fmt(p.ess) +
           ' Essências de Pet por ' + fmt(p.ryo) + ' Ryōs de Ouro">' +
-          '<img src="assets/ryo.webp?v=2026.12.16.6" alt=""><span>' + fmt(p.ryo) + "</span></button></div>";
+          '<img class="price-ico" width="21" height="21" aria-hidden="true" src="assets/ryo.webp?v=2026.12.16.10" alt=""><span>' + fmt(p.ryo) + "</span></button></div>";
     }).join("");
     eg2.querySelectorAll("[data-ess-buy]").forEach(function(b, i){
       b.addEventListener("click", function(){
@@ -437,7 +439,7 @@ function renderPacks(){
   rg.innerHTML = RYO_PACKS.map(function(p){
     return '<div class="pack" style="--rc:#ffc93c">' +
       (p.flag ? '<span class="flag">' + p.flag + "</span>" : "") +
-      '<div class="art"><img src="assets/ryo.webp?v=2026.12.16.6" alt="Ryōs de Ouro" loading="lazy"></div>' +
+      '<div class="art"><img src="assets/ryo.webp?v=2026.12.16.10" alt="Ryōs de Ouro" loading="lazy"></div>' +
       '<div class="nm">' + fmt(p.ryo) + "</div>" +
       '<div class="desc">Ryōs de Ouro</div>' +
       cristalBtn(p.cristal, "Trocar Cristal por " + fmt(p.ryo) + " Ryōs de Ouro") + "</div>";

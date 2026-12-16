@@ -468,7 +468,7 @@ function buildTowers(){
         : t.baseB + 0.2) + "%";
       h.style.zIndex = 8 + Math.round(t.feetY / 4); /* atras do personagem: nao cobre a cabeca */
       h.innerHTML = '<span class="bar"><i style="width:100%;clip-path:none"></i></span>' +
-        '<img class="frame" src="assets/batalha/barra-torre.webp?v=2026.12.16.6" alt="">' +
+        '<img class="frame" src="assets/batalha/barra-torre.webp?v=2026.12.16.10" alt="">' +
         '<span class="lv"><b>' + (t.level || 1) + '</b></span>' +
         '<em class="hpnum">' + Math.ceil(t.hp) + '</em>';
       t.hpFill = null; t.hpNum = null; t._hpW = null; t._hpNum = null;
