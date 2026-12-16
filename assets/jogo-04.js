@@ -598,6 +598,7 @@ function renderLobby(){
     ? 'Tutorial inicial com a Ayumi 🌸'
     : 'Contra IA fraca · Marco ' + tutorialLevel + '/' + TUTORIAL_LEVELS + ' da trilha';
   img.src = a.img;
+  img.classList.toggle('is-tutorial', currentIdx() === 0);
   img.alt = 'Modelo da arena ' + a.nome + ' — toque para abrir a Trilha de Troféus';
   trof.textContent = fmtNum(trophies);
   updateArenaBadge();
