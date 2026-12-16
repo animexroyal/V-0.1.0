@@ -1,10 +1,9 @@
-
 var TROPHY = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20v6c6-2 10 1 10 6 0 6-5 10-11 11-1 3-3 5-6 6v5h7v6H14v-6h7v-5c-3-1-5-3-6-6C9 28 4 24 4 18c0-5 4-8 10-6V6z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5"/></svg>';
 var LOCK = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 22v-6a10 10 0 0 1 20 0v6" fill="none" stroke="#e5e7eb" stroke-width="5"/><rect x="8" y="21" width="32" height="22" rx="5" fill="#ffc93c" stroke="#b45309" stroke-width="2.5"/><circle cx="24" cy="30" r="4" fill="#7c2d12"/><path d="M24 32v6" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/></svg>';
 var CHECK = '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="#22c55e"/><path d="M15 25l6 6 12-13" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 var ARENAS = [
-  {tag:"ARENA TUTORIAL", nome:"Academia",            img:"assets/arena-tutorial.webp", min:null, acc:"#f5b942", bg:"linear-gradient(165deg,#4a2c02,#b45309)", desc:"Etapa inicial contra uma IA bem fraca, com trilha de recompensas de 5 marcos: Banner de Boas-Vindas + Baú Alpha no marco 1, Ryōs, a Moldura da Academia no marco 3 e um Baú Comum no marco 5."},
+  {tag:"ARENA TUTORIAL", nome:"Academia",            img:"assets/arena-tutorial.webp", min:null, acc:"#f5b942", bg:"linear-gradient(165deg,#4a2c02,#b45309)", desc:"Etapa inicial contra uma IA bem fraca, com trilha de recompensas de 5 marcos: Banner de Boas-Vindas no marco 1, Ryōs, a Moldura da Academia no marco 3 e um Baú Comum no marco 5. O tutorial inicial guiado é uma partida à parte: não conta como marco e não dá recompensa."},
   {tag:"ARENA 1",  nome:"Reino das Cerejeiras",      img:"assets/arena-01.webp", min:0,    acc:"#ff7eb6", bg:"linear-gradient(165deg,#3a1346,#d56aa8)", desc:"Castelos japoneses, cerejeiras e pontes de madeira."},
   {tag:"ARENA 2",  nome:"Floresta Mística",          img:"assets/arena-02.webp", min:300,  acc:"#4ade80", bg:"linear-gradient(165deg,#06201c,#1f7a5e)", desc:"Árvores gigantes, cristais mágicos e ruínas antigas."},
   {tag:"ARENA 3",  nome:"Reino Vulcânico",           img:"assets/arena-03.webp", min:700,  acc:"#ff6b35", bg:"linear-gradient(165deg,#1a0505,#8a2a0a)", desc:"Fortalezas escuras, rios de lava e brasas no ar."},
@@ -14,7 +13,17 @@ var ARENAS = [
   {tag:"ARENA 7",  nome:"Deserto das Pirâmides Douradas", img:"assets/arena-07.webp", min:3500, acc:"#f59e0b", bg:"linear-gradient(165deg,#4a2a02,#c27803)", desc:"Pirâmides de ouro, oásis e tempestades de areia."},
   {tag:"ARENA 8",  nome:"Ilha Pirata Tempestuosa",   img:"assets/arena-08.webp", min:4500, acc:"#38bdf8", bg:"linear-gradient(165deg,#06283d,#0e6e8c)", desc:"Navios, tesouros escondidos e mar revolto."},
   {tag:"ARENA 9",  nome:"Abismo Submarino Luminoso", img:"assets/arena-09.webp", min:5800, acc:"#2dd4bf", bg:"linear-gradient(165deg,#02181f,#0b5e63)", desc:"Corais que brilham no fundo do oceano."},
-  {tag:"ARENA 10", nome:"Trono do Dragão Sombrio",   img:"assets/arena-10.webp", min:7500, acc:"#f43f5e", bg:"linear-gradient(165deg,#1a0210,#6d0a2e)", desc:"A arena final: o trono do dragão espera o campeão."}
+  {tag:"ARENA 10", nome:"Trono do Dragão Sombrio",   img:"assets/arena-10.webp", min:7500, acc:"#f43f5e", bg:"linear-gradient(165deg,#1a0210,#6d0a2e)", desc:"O trono do dragão espera o campeão."},
+  {tag:"ARENA 11", nome:"Reino Cogumelo",            img:"assets/arena-11.webp", min:10800, acc:"#f472b6", bg:"linear-gradient(165deg,#2a0a2e,#7c2d5e)", desc:"Cogumelos gigantes, casinhas de fada e riachos de cristal."},
+  {tag:"ARENA 12", nome:"Trem Steampunk",            img:"assets/arena-12.webp", min:11500, acc:"#f59e0b", bg:"linear-gradient(165deg,#241203,#8a5a12)", desc:"Engrenagens, vapor e o trem que nunca para de girar a ilha."},
+  {tag:"ARENA 13", nome:"Areia Vermelha",            img:"assets/arena-13.webp", min:12200, acc:"#fb923c", bg:"linear-gradient(165deg,#2b0d05,#9a3412)", desc:"Cânions vermelhos, templos de pedra e um oásis escondido."},
+  {tag:"ARENA 14", nome:"Bambu Samurai",             img:"assets/arena-14.webp", min:13000, acc:"#4ade80", bg:"linear-gradient(165deg,#052e16,#166534)", desc:"Floresta de bambu, templos samurai e o portal torii."},
+  {tag:"ARENA 15", nome:"Vulcão Verde",              img:"assets/arena-15.webp", min:14000, acc:"#84cc16", bg:"linear-gradient(165deg,#14240a,#3f6212)", desc:"O vulcão verde coberto de selva, ruínas e cachoeiras."},
+  {tag:"ARENA 16", nome:"Reino Relógio",             img:"assets/arena-16.webp", min:14500, acc:"#facc15", bg:"linear-gradient(165deg,#1c1503,#92600a)", desc:"O castelo onde todos os relógios marcam a hora da batalha."},
+  {tag:"ARENA 17", nome:"Cidade Coral",              img:"assets/arena-17.webp", min:15500, acc:"#22d3ee", bg:"linear-gradient(165deg,#04202b,#0e7490)", desc:"Palácios de coral e cachoeiras no meio do mar turquesa."},
+  {tag:"ARENA 18", nome:"Fortaleza Vento",           img:"assets/arena-18.webp", min:16200, acc:"#60a5fa", bg:"linear-gradient(165deg,#0a1a33,#2563eb)", desc:"A fortaleza flutuante dos moinhos, acima das nuvens."},
+  {tag:"ARENA 19", nome:"Templo Lua",                img:"assets/arena-19.webp", min:17000, acc:"#c4b5fd", bg:"linear-gradient(165deg,#141033,#4c1d95)", desc:"O templo da lua crescente e o lago das estrelas."},
+  {tag:"ARENA 20", nome:"Cristal Negro",             img:"assets/arena-20.webp", min:18500, acc:"#a855f7", bg:"linear-gradient(165deg,#12041f,#581c87)", desc:"A arena final: o castelo sombrio cercado de cristais negros e correntes guarda o topo do arquipélago."}
 ];
 /* Sistema de torres do jogo todo, pronto para ligar no código-fonte e
    no online: a vida/dano BASE das torres sobe conforme a arena e é
@@ -34,7 +43,17 @@ var TOWER_ARENA_BASE = [
   {arena:7, label:"Arena 7", rei:{hp:4100, dmg:80}, princesa:{hp:2360, dmg:80}},
   {arena:8, label:"Arena 8", rei:{hp:4500, dmg:87}, princesa:{hp:2580, dmg:87}},
   {arena:9, label:"Arena 9", rei:{hp:4950, dmg:94}, princesa:{hp:2820, dmg:94}},
-  {arena:10, label:"Arena 10", rei:{hp:5450, dmg:102}, princesa:{hp:3080, dmg:102}}
+  {arena:10, label:"Arena 10", rei:{hp:5450, dmg:102}, princesa:{hp:3080, dmg:102}},
+  {arena:11, label:"Arena 11", rei:{hp:5950, dmg:111}, princesa:{hp:3360, dmg:111}},
+  {arena:12, label:"Arena 12", rei:{hp:6500, dmg:121}, princesa:{hp:3670, dmg:121}},
+  {arena:13, label:"Arena 13", rei:{hp:7100, dmg:132}, princesa:{hp:4000, dmg:132}},
+  {arena:14, label:"Arena 14", rei:{hp:7750, dmg:144}, princesa:{hp:4370, dmg:144}},
+  {arena:15, label:"Arena 15", rei:{hp:8450, dmg:157}, princesa:{hp:4770, dmg:157}},
+  {arena:16, label:"Arena 16", rei:{hp:9200, dmg:171}, princesa:{hp:5200, dmg:171}},
+  {arena:17, label:"Arena 17", rei:{hp:10000, dmg:186}, princesa:{hp:5680, dmg:186}},
+  {arena:18, label:"Arena 18", rei:{hp:10900, dmg:203}, princesa:{hp:6200, dmg:203}},
+  {arena:19, label:"Arena 19", rei:{hp:11900, dmg:221}, princesa:{hp:6770, dmg:221}},
+  {arena:20, label:"Arena 20", rei:{hp:13000, dmg:241}, princesa:{hp:7390, dmg:241}}
 ];
 var TOWER_LEVEL_MULT = [1.0, 1.1, 1.21, 1.331, 1.464, 1.611, 1.772, 1.949, 2.144, 2.358, 2.594, 2.853, 3.138, 3.452, 3.797];
 function towerStatsFor(level, arenaIdx){
@@ -91,31 +110,43 @@ var CARD_NAME = {
   sylvaris:"Sylvaris",ignivar:"Ignivar",nerith:"Nerith",ventara:"Ventara",
   aurelion:"Aurelion",nocthar:"Nocthar"
 };
-/* Cartas por arena, igual ao Clash Royale: cada arena libera seu conjunto
-   de 4 cartas (40 cartas / 10 arenas), com a raridade crescendo conforme
-   a arena sobe. Carta de arena acima da atual fica bloqueada com cadeado
-   e não cai em baú nem aparece comprável na loja; ao subir de arena, o
-   conjunto dela entra no sorteio dos baús e nas ofertas. O jogador novo
-   começa só com as 4 cartas da Arena 1; o baralho completa conforme ele
-   sobe de arena e desbloqueia os próximos conjuntos. */
+/* Cartas por arena/pool, igual ao Clash Royale: alcançar uma arena
+   LIBERA as cartas dela para aparecerem em baús e na loja; não entrega
+   cópia direto na coleção. Cópia só vem de baú, compra ou recompensa
+   explícita. Raridades são as do catálogo, sem exceção inventada.
+   Tutorial/Treinamento: as 5 Comuns. Arena 1 · Reino das Cerejeiras
+   (a arena da Sakura): Sakura, Hina e Teleporte liberam ali — é
+   chegando nela que as cópias das três entram no pool de baús/loja.
+   O baralho inicial de 8 (INITIAL_DECK, já na coleção do jogador
+   novo) continua o mesmo: as 5 Comuns + as 3 da Arena 1, para o
+   tutorial ter baralho completo. Carta NOVA segue a régua do
+   Gabriel: Rara nova a partir da Arena 2, Épica da Arena 3,
+   Lendária só da Arena 7 em diante (2 na Arena 7, 2 na 8, 1 na 9 e
+   2 na 10) e Mítica só no fim (1 na Arena 8, 2 na Arena 9 e 2 na
+   Arena 10). Nas demais, a distribuição espalha as cartas pela
+   ilha/história de cada uma, sem padrão rígido (35 heróis + 5
+   poderes = 40; GOD fora do pool). */
+var INITIAL_DECK = ["ayumi","kenji","kaito","riku","goro","sakura","hina","teleporte"];
 var ARENA_CARDS = {
-  1:["ayumi","kenji","kaito","riku"],
-  2:["goro","sakura","hina","haru"],
-  3:["daiki","renji","reo","toma"],
-  4:["yuki","akira","luna","fumio"],
-  5:["daisuke","teleporte","vento-absoluto","kira"],
-  6:["mei","misa","yuri","reika"],
-  7:["reina","mayumi","nami","fogo-sombrio"],
-  8:["kael","elina","takeshi","kai"],
-  9:["raito","gabriel","raio-divino","ryuu"],
-  10:["rin","marin","momo","poder-celestial"]
+  0:["ayumi","kenji","kaito","riku","goro"],
+  1:["sakura","hina","teleporte"],
+  2:["akira","haru","luna","vento-absoluto"],
+  3:["misa","reika","mayumi","fogo-sombrio"],
+  4:["fumio","renji","mei","kira"],
+  5:["reina","yuri"],
+  6:["reo","yuki","nami"],
+  7:["daiki","toma","daisuke","kael","gabriel"],
+  8:["marin","kai","raito"],
+  9:["rin","momo","takeshi"],
+  10:["ryuu","poder-celestial","elina","raio-divino"]
 };
 var CARD_ARENA = {}, CARD_RARITY = {
   ayumi:"comum",kenji:"comum",kaito:"comum",riku:"comum",goro:"comum",
-  sakura:"rara",hina:"rara",haru:"rara",daiki:"rara",renji:"rara",reo:"rara",
-  toma:"rara",yuki:"rara",akira:"rara",luna:"rara",fumio:"rara",daisuke:"rara",
-  teleporte:"rara","vento-absoluto":"rara",
-  kira:"epica",mei:"epica",misa:"epica",yuri:"epica",reika:"epica",reina:"epica",
+  sakura:"rara",hina:"rara",akira:"rara",misa:"epica",teleporte:"rara",
+  haru:"rara",daiki:"rara",renji:"rara",reo:"rara",
+  toma:"rara",yuki:"rara",luna:"rara",fumio:"rara",daisuke:"rara",
+  "vento-absoluto":"rara",
+  kira:"epica",mei:"epica",yuri:"epica",reika:"epica",reina:"epica",
   mayumi:"epica",nami:"epica","fogo-sombrio":"epica",
   kael:"lendaria",elina:"lendaria",takeshi:"lendaria",kai:"lendaria",
   raito:"lendaria",gabriel:"lendaria","raio-divino":"lendaria",
@@ -126,6 +157,7 @@ Object.keys(ARENA_CARDS).forEach(function(i){
   ARENA_CARDS[i].forEach(function(id){ CARD_ARENA[id] = Number(i); });
 });
 window.__ARENA_CARDS = ARENA_CARDS;
+window.__INITIAL_DECK = INITIAL_DECK;
 window.__CARD_ARENA = CARD_ARENA;
 window.__CARD_RARITY = CARD_RARITY;
 window.__CARD_NAME = CARD_NAME;
@@ -210,7 +242,17 @@ var ARENA_ENTRY = {
   7:{gems:150,chest:"especial"},       /* Arena 7 · 3500 */
   8:{gems:180,chest:"especial"},       /* Arena 8 · 4500 */
   9:{gems:220,chest:"especial"},       /* Arena 9 · 5800 */
-  10:{gems:300,chest:"especial"}       /* Arena 10 · 7500 */
+  10:{gems:300,chest:"especial"},      /* Arena 10 · 7500 */
+  11:{gems:350,chest:"especial"},      /* Arena 11 · 10800 */
+  12:{gems:400,chest:"especial"},      /* Arena 12 · 11500 */
+  13:{gems:450,chest:"especial"},      /* Arena 13 · 12200 */
+  14:{gems:500,chest:"especial"},      /* Arena 14 · 13000 */
+  15:{gems:550,chest:"especial"},      /* Arena 15 · 14000 */
+  16:{gems:600,chest:"especial"},      /* Arena 16 · 14500 */
+  17:{gems:650,chest:"especial"},      /* Arena 17 · 15500 */
+  18:{gems:700,chest:"especial"},      /* Arena 18 · 16200 */
+  19:{gems:750,chest:"especial"},      /* Arena 19 · 17000 */
+  20:{gems:800,chest:"especial"}       /* Arena 20 · 18500 */
 };
 /* equipamentos especiais de cada arena (índice em ARENAS): aparecem na
    respectiva arena da Trilha e desbloqueiam na Coleção ao alcançar os
@@ -229,53 +271,67 @@ function arenaGearItems(i){
     return window.__EQ.ITEMS.filter(function(it){ return it.name === name; })[0];
   }).filter(Boolean);
 }
-/* estado conforme os troféus: alcançou a arena, o especial desbloqueia
-   na Coleção; abaixo dos troféus da arena, volta a aparecer bloqueado */
+/* Alcançar a arena só coloca o especial no POOL de baús/loja.
+   Ele NÃO entra direto na mochila: quantidade só vem de baú/compra/
+   recompensa explícita (window.__EQ.grant). */
 function syncArenaGear(){
   if (!window.__EQ) return;
   var changed = false;
   Object.keys(ARENA_GEAR).forEach(function(i){
     var should = arenaReached(Number(i));
     arenaGearItems(i).forEach(function(it){
-      if (it.unlocked !== should){ it.unlocked = should; changed = true; }
+      it.arenaPool = Number(i);
+      if (it.pool !== should){ it.pool = should; changed = true; }
     });
   });
   if (changed) window.__EQ.refresh();
 }
 window.__syncArenaGear = syncArenaGear;
-var TRAIL_END = 10000;   /* topo da trilha, acima da Arena 10 (7500) */
+var TRAIL_END = 20000;   /* topo da trilha, acima da Arena 20 (18500) */
 var TROPHY_ROAD = [
   /* Arena 1 · 0 a 300 — cartas da Arena 1 */
-  {at:20,coins:100},{at:80,card:["kenji",2]},{at:140,card:["kaito",2]},
-  {at:200,chest:"comum"},{at:260,card:["riku",6]},
+  {at:20,coins:100},{at:80,card:["sakura",1]},{at:140,card:["hina",1]},
+  {at:200,chest:"comum"},{at:260,card:["ayumi",6]},
   /* Arena 2 · 300 a 700 — cartas até a Arena 2 */
-  {at:350,card:["goro",2]},{at:430,gems:15},{at:510,card:["sakura",2]},
-  {at:590,chest:"raro"},{at:670,card:["hina",2]},
+  {at:350,card:["haru",2]},{at:430,gems:15},{at:510,card:["luna",1]},
+  {at:590,chest:"raro"},{at:670,card:["haru",4]},
   /* Arena 3 · 700 a 1200 — cartas até a Arena 3 */
-  {at:760,card:["daiki",2]},{at:860,coins:400},{at:960,card:["renji",1]},
-  {at:1060,chest:"epico"},{at:1160,card:["reo",6]},
+  {at:760,card:["reika",1]},{at:860,coins:400},{at:960,card:["fogo-sombrio",1]},
+  {at:1060,chest:"epico"},{at:1160,card:["reika",2]},
   /* Arena 4 · 1200 a 1800 — cartas até a Arena 4 */
-  {at:1260,card:["yuki",1]},{at:1360,gems:30},{at:1460,card:["akira",1]},
-  {at:1560,chest:"epico"},{at:1660,card:["luna",1]},{at:1760,card:["fumio",3]},
+  {at:1260,card:["mei",1]},{at:1360,gems:30},{at:1460,card:["renji",2]},
+  {at:1560,chest:"epico"},{at:1660,card:["fumio",3]},{at:1760,card:["yuri",1]},
   /* Arena 5 · 1800 a 2600 — cartas até a Arena 5 */
-  {at:1900,card:["daisuke",2]},{at:2025,coins:800},{at:2150,card:["teleporte",2]},
-  {at:2275,chest:"lendario"},{at:2400,card:["vento-absoluto",1]},{at:2525,card:["kira",1]},
+  {at:1900,card:["yuri",1]},{at:2025,coins:800},{at:2150,card:["reina",1]},
+  {at:2275,chest:"lendario"},{at:2400,card:["mei",1]},{at:2525,card:["kira",1]},
   /* Arena 6 · 2600 a 3500 — cartas até a Arena 6 */
-  {at:2700,card:["mei",2]},{at:2880,gems:60},{at:3060,card:["misa",1]},
-  {at:3240,chest:"lendario"},{at:3420,card:["yuri",1]},
+  {at:2700,card:["yuki",2]},{at:2880,gems:60},{at:3060,card:["reo",2]},
+  {at:3240,chest:"lendario"},{at:3420,card:["nami",1]},
   /* Arena 7 · 3500 a 4500 — cartas até a Arena 7 */
-  {at:3620,card:["reina",1]},{at:3820,coins:1500},{at:4020,card:["mayumi",1]},
-  {at:4220,chest:"especial"},{at:4420,card:["nami",1]},
-  /* Arena 8 · 4500 a 5800 — cartas até a Arena 8 (lendárias) */
-  {at:4620,card:["kael",1]},{at:4840,gems:100},{at:5060,card:["elina",1]},
-  {at:5280,chest:"especial"},{at:5500,card:["takeshi",3]},{at:5720,card:["kai",3]},
-  /* Arena 9 · 5800 a 7500 — cartas até a Arena 9 (míticas) */
-  {at:5960,card:["raito",3]},{at:6240,coins:3000},{at:6520,card:["gabriel",3]},
-  {at:6800,chest:"especial"},{at:7080,card:["raio-divino",2]},{at:7360,card:["ryuu",2]},
-  /* Arena 10 · 7500 até o topo em 10000 */
-  {at:8000,card:["rin",2]},{at:8400,gems:200},{at:8800,card:["marin",2]},
-  {at:9200,card:["momo",1]},{at:9600,card:["poder-celestial",1]},
-  {at:10000,coins:10000,chest:"especial"}
+  {at:3620,card:["daiki",2]},{at:3820,coins:1500},{at:4020,card:["toma",2]},
+  {at:4220,chest:"especial"},{at:4420,card:["kael",1]},
+  /* Arena 8 · 4500 a 5800 — Marin (mítica) entra no pool */
+  {at:4620,card:["nami",1]},{at:4840,gems:100},{at:5060,card:["kai",1]},
+  {at:5280,chest:"especial"},{at:5500,card:["marin",1]},{at:5720,card:["daisuke",2]},
+  /* Arena 9 · 5800 a 7500 — Rin e Momo (míticas) entram no pool */
+  {at:5960,card:["rin",1]},{at:6240,coins:3000},{at:6520,card:["momo",1]},
+  {at:6800,chest:"especial"},{at:7080,card:["takeshi",1]},{at:7360,card:["fogo-sombrio",1]},
+  /* Arena 10 · 7500 a 10800 — Ryuu e Poder Celestial */
+  {at:8000,card:["poder-celestial",1]},{at:8400,gems:200},{at:8800,card:["elina",1]},
+  {at:9200,card:["raio-divino",1]},{at:9600,card:["ryuu",1]},
+  {at:10000,coins:10000,chest:"especial"},
+  /* Arenas 11-20 · extensao da trilha (copias das cartas mais raras) */
+  {at:11000,card:["marin",1]},{at:11300,gems:150},
+  {at:11750,chest:"especial"},{at:12000,card:["rin",1]},
+  {at:12450,coins:5000},{at:12750,card:["momo",1]},
+  {at:13250,gems:200},{at:13600,card:["ryuu",1]},{at:13850,chest:"especial"},
+  {at:14200,card:["poder-celestial",1]},{at:14400,coins:6000},
+  {at:14800,card:["elina",1]},{at:15200,gems:250},
+  {at:15800,chest:"especial"},{at:16050,card:["raio-divino",1]},
+  {at:16500,coins:8000},{at:16800,card:["marin",1]},
+  {at:17300,gems:300},{at:17700,card:["rin",1]},{at:18100,chest:"especial"},
+  {at:19000,card:["ryuu",1]},{at:19500,gems:400},
+  {at:20000,coins:20000,chest:"especial"}
 ];
 /* marcos vazios entre as recompensas: nesses troféus não ganha nada */
 var EMPTY_MARKS = [
@@ -288,7 +344,8 @@ var EMPTY_MARKS = [
   3720,3920,4120,4320,            /* Arena 7 */
   4730,4950,5170,5390,5610,       /* Arena 8 */
   6100,6380,6660,6940,7220,       /* Arena 9 */
-  7800,8200,8600,9000,9400,9800   /* Arena 10 até o topo */
+  7800,8200,8600,9000,9400,9800,  /* Arena 10 */
+  11150,11880,12600,13420,14300,15000,15920,16650,17500,17900,19250,19750
 ];
 var claimedRewards = {};   /* jogador novo: nada coletado ainda */
 function fmtNum(n){ return n.toLocaleString("pt-BR"); }
@@ -345,16 +402,21 @@ function collectReward(key, at, r){
 }
 
 /* Jogador novo comeca na Arena Tutorial (Academia), contra uma IA bem
-   fraca (a programacao da IA vem depois). A Arena Tutorial tem uma
+   fraca. O TUTORIAL INICIAL guiado (escolha Noob) e uma PARTIDA A
+   PARTE: nao faz parte de marco nenhum, nao faz parte da trilha e nao
+   da recompensa -- igual a escolha Pro Player, que tambem nao da nada.
+   A trilha comeca depois, vencendo batalhas na Academia pelo BATALHAR:
    TRILHA DE RECOMPENSAS com 5 MARCOS, igual a trilha das outras arenas:
    nao sao niveis de desbloqueio, sao marcos com premio. Cada marco da
-   XP + recompensa; o marco 3 da a Moldura da Academia (madeira) e o
-   marco 5 da um Bau Comum (abre na animacao de bau) e fecha a trilha,
-   chegando a Arena 1 e liberando a moldura das Cerejeiras. */
+   XP + recompensa; o marco 1 da o Banner de Boas-Vindas, o marco 3 da
+   a Moldura da Academia (madeira) e o marco 5 da um Bau Comum (abre
+   na animacao de bau) e fecha a trilha, chegando a Arena 1 e liberando
+   a moldura das Cerejeiras. O Bau Alpha NAO entra aqui: fica escondido
+   no codigo para uma aba futura. */
 var TUTORIAL_LEVELS = 5; /* total de marcos da trilha do tutorial */
 var TUTORIAL_REWARDS = [
-  {xp:25, ryo:50, welcome:true, img:"assets/banners/banner-boas-vindas.webp",
-   nome:"50 Ryōs de Ouro + Banner de Boas-Vindas 🌸 + Baú Alpha", curto:"Banner +<br>Baú 🌸"},
+  {xp:25, ryo:50, banner:true, img:"assets/banners/banner-boas-vindas.webp",
+   nome:"50 Ryōs de Ouro + Banner de Boas-Vindas 🌸", curto:"Banner<br>🌸"},
   {xp:30, ryo:75,  img:"assets/ryo.webp", nome:"75 Ryōs de Ouro", curto:"75 Ryōs"},
   {xp:35, frame:"moldura-00-academia", img:"assets/molduras/moldura-00-academia.webp",
    nome:"Moldura da Academia (madeira)", curto:"Moldura<br>madeira"},
@@ -394,7 +456,7 @@ window.__tutorialState = function(){
     xpRewards:TUTORIAL_XP.slice(),
     rewards:TUTORIAL_REWARDS.map(function(r, i){
       return { marco:i + 1, xp:r.xp, ryo:r.ryo || 0, frame:r.frame || null,
-        welcome:!!r.welcome,
+        banner:!!r.banner,
         chest:r.chest || null, img:r.img, nome:r.nome, curto:r.curto,
         label:tutorialRewardLabel(i + 1),
         estado: tutorialDone || i + 1 < tutorialLevel ? "feito"
@@ -413,7 +475,7 @@ function tutorialLevelsHtml(){
       : lv === tutorialLevel ? "now" : "locked";
     var stTxt = st === "feito" ? "Coletado ✓" : st === "now" ? "Próximo marco" : "Bloqueado";
     html += '<button class="tut-lv ' + st +
-      (r.welcome ? " special-welcome" : r.frame ? " special-frame" : r.chest ? " special-chest" : "") +
+      (r.banner ? " special-banner" : r.frame ? " special-frame" : r.chest ? " special-chest" : "") +
       '" type="button" data-tut-lv="' + lv + '"' +
       ' aria-label="Marco ' + lv + " da trilha do tutorial: " + tutorialRewardLabel(lv) +
       ". " + stTxt + '">' +
@@ -456,7 +518,7 @@ window.__completeTutorialLevel = function(){
   var st = window.__tutorialState();
   st.marco = marco;
   st.reward = { marco:marco, xp:r.xp, ryo:r.ryo || 0, frame:r.frame || null,
-    welcome:!!r.welcome,
+    banner:!!r.banner,
     chest:r.chest || null, img:r.img, nome:r.nome, label:tutorialRewardLabel(marco) };
   st.xpReward = r.xp;
   st.playerLevel = ganho ? ganho.level : null;
@@ -514,49 +576,33 @@ function progressPct(){
   return Math.max(3, Math.min(100, Math.round((trophies - cur.min) / (hi - cur.min) * 100)));
 }
 
-/* ---------- lobby: arena atual do jogador ---------- */
+/* ---------- lobby: arena atual do jogador ----------
+   No lobby fica só o símbolo de troféu com o número; nome da arena,
+   progresso e marcos do tutorial moram dentro da Trilha de Troféus. */
 var img = document.getElementById('arenaImg');
-var title = document.getElementById('arenaTitle');
 var trof = document.getElementById('arenaTrof');
-var bar = document.getElementById('arenaBar');
 var sub = document.getElementById('battleSub');
 
 function renderLobby(){
-  var a = ARENAS[currentIdx()], nxt = nextArena();
+  var a = ARENAS[currentIdx()];
   document.documentElement.style.setProperty('--acc', a.acc);
-  title.textContent = a.tag + ' · ' + a.nome;
+  /* antes de fechar o tutorial inicial guiado (Noob, ou ainda sem
+     escolha), o BATALHAR abre essa partida a parte -- nao e o marco 1.
+     Pro Player (ou tutorial inicial ja feito/pulado) vai direto pro
+     marco 1 da trilha. Nenhuma das duas escolhas da recompensa. */
+  var introPendente = !tutorialDone && tutorialConcluidos() === 0 &&
+    window.__animexEntryChoice !== "pro" && !window.__guidedTutorialDone;
   sub.textContent = tutorialDone
     ? 'Contra IA · ' + a.nome
+    : introPendente
+    ? 'Tutorial inicial com a Ayumi 🌸'
     : 'Contra IA fraca · Marco ' + tutorialLevel + '/' + TUTORIAL_LEVELS + ' da trilha';
   img.src = a.img;
   img.alt = 'Modelo da arena ' + a.nome + ' — toque para abrir a Trilha de Troféus';
-  trof.textContent = tutorialDone
-    ? fmtNum(trophies) + ' / ' + fmtNum(nxt ? nxt.min : TRAIL_END)
-    : 'Marco ' + tutorialLevel + ' / ' + TUTORIAL_LEVELS;
-  bar.style.width = progressPct() + '%';
-  /* mini trilha de recompensas do tutorial na faixa da arena */
-  var phone = document.getElementById('phone');
-  if (phone) phone.classList.toggle('tutorial', !tutorialDone);
-  var mini = document.getElementById('tutMini');
-  if (mini){
-    if (tutorialDone){ mini.style.display = 'none'; mini.innerHTML = ''; }
-    else {
-      mini.style.display = '';
-      var prox = TUTORIAL_REWARDS[tutorialLevel - 1];
-      mini.innerHTML =
-        '<span class="lbl"><span>Trilha do tutorial</span>' +
-        '<b>Marco ' + tutorialLevel + ': ' + prox.curto.replace(/<br>/g, " ") + '</b></span>' +
-        '<span class="nodes">' + TUTORIAL_REWARDS.map(function(r, i){
-          var lv = i + 1;
-          var st = lv < tutorialLevel ? 'feito' : lv === tutorialLevel ? 'now' : 'locked';
-          return '<span class="tut-node ' + st + '"><span class="dot">' +
-            '<img src="' + r.img + '" alt=""></span><small>' +
-            (st === 'feito' ? '✓ ' : '') + 'Marco ' + lv + '</small></span>';
-        }).join('') + '</span>';
-    }
-  }
+  trof.textContent = fmtNum(trophies);
   updateArenaBadge();
 }
+window.__renderLobby = renderLobby;
 
 /* ---------- trilha ---------- */
 var trail = document.getElementById('trail');
@@ -570,82 +616,93 @@ var road = document.getElementById('road');
    empurrada para baixo da tela (abria mostrando a arena seguinte). */
 var ARENA_MODEL_DIM = [
   [791,745],[755,851],[717,873],[763,860],[755,836],[655,852],
-  [791,852],[834,741],[762,755],[620,853],[782,833]
+  [791,852],[834,741],[762,755],[620,853],[782,833],
+  [560,623],[560,616],[560,609],[560,633],[560,606],
+  [560,615],[560,613],[560,600],[560,614],[560,617]
 ];
 
+/* Pedaço de terra de cada arena na estrada: as 21 artes do catálogo
+   (assets/trilha/pedaco-NN.webp, recortadas com fundo transparente),
+   uma por arena — Academia, Cerejeiras, Floresta, Vulcânico, Cyberpunk,
+   Celestial, Gelo, Deserto, Pirata, Abismo e Dragão Sombrio. O pedaço
+   só aparece onde ganha recompensa, com o prêmio pequeno em cima. */
+function platStyle(arenaIdx){
+  return '--ac:' + ARENAS[arenaIdx].acc;
+}
+function slabSrc(arenaIdx){
+  return 'assets/trilha/pedaco-' + (arenaIdx < 10 ? '0' : '') + arenaIdx + '.webp';
+}
+/* item da recompensa em cima da plataforma: nossa carta com ×N, nosso
+   baú, Ryōs de Ouro ou Cristal com a quantidade — igual ao formato da
+   referência, com as artes do Animex Royal */
+function rewardItemHtml(r){
+  var h = '';
+  if (r.card){
+    h += '<span class="rw-card"><img src="assets/carta/' + r.card[0] +
+      '.webp" alt="" loading="lazy"><span class="x">×' + r.card[1] + '</span></span>';
+  }
+  if (r.chest){
+    h += '<img src="assets/bau-' + r.chest + '.webp" alt="" loading="lazy"' +
+      (r.coins || r.gems ? ' class="small"' : '') + '>';
+  }
+  if (r.gems){
+    h += '<img src="assets/cristal.webp" alt="" loading="lazy" class="small">' +
+      '<span class="rw-amt">' + fmtNum(r.gems) + '</span>';
+  }
+  if (r.coins){
+    h += '<img src="assets/ryo.webp" alt="" loading="lazy" class="small">' +
+      '<span class="rw-amt">' + fmtNum(r.coins) + '</span>';
+  }
+  return h;
+}
+function platRow(o){
+  var el = document.createElement('div');
+  el.className = 't-row';
+  var badge = o.state === 'claimed' ? '<span class="st-badge">' + CHECK + '</span>'
+    : o.state === 'locked' ? '<span class="st-badge">' + LOCK + '</span>' : '';
+  var tag = o.state === 'available' ? '<span class="collect-tag">Coletar!</span>' : '';
+  el.innerHTML =
+    '<span class="t-num">' + o.num + '</span>' +
+    '<button class="plat ' + (o.side === 0 ? 'side-l' : 'side-r') + ' ' + (o.state || '') +
+      '" style="' + platStyle(o.arenaIdx) + '" aria-label="' + o.aria + '">' +
+      '<img class="slab-img" src="' + slabSrc(o.arenaIdx) + '" alt="" loading="lazy">' +
+      (o.item ? '<span class="rw-item">' + o.item + '</span>' : '') +
+      (o.label ? '<span class="rw-label">' + o.label + '</span>' : '') +
+      badge + tag +
+    '</button>';
+  el.querySelector('.plat').addEventListener('click', o.onClick);
+  return el;
+}
+
+var GATE_CROWN = '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 72L8 32l24 18L50 20l18 30 24-18-4 40z" fill="#f5c542" stroke="#c98a12" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="74" width="76" height="10" rx="4" fill="#f5c542" stroke="#c98a12" stroke-width="4"/></svg>';
+
+/* Portão da arena, igual à referência: modelo da nossa arena, nome dela,
+   faixa com ARENA N + troféus e "Cartas desbloqueadas:" com as nossas
+   cartas daquela arena (cinzas com cadeado enquanto não chegou nela).
+   Sem blocos de informação: torres/equipamentos ficam nas telas deles. */
 function arenaCard(a, i){
   var cur = currentIdx();
   var locked = i > 0 && !arenaReached(i);
   var el = document.createElement('section');
   el.className = 't-arena' + (locked ? ' locked' : '') + (i === cur ? ' current' : '') + (i < cur ? ' done-arena' : '');
   el.style.setProperty('--ac', a.acc);
-  el.style.background = a.bg;
   el.id = 't-arena-' + i;
-  var chip = a.min === null ? 'Trilha · 5 marcos' : TROPHY + fmtNum(a.min);
   var nxt = nextArena();
   var markSub = !tutorialDone
-    ? 'Feche a trilha do tutorial (5 marcos) para chegar à Arena 1 e liberar a moldura das Cerejeiras'
+    ? 'Feche a trilha do tutorial (5 marcos) para chegar à Arena 1'
     : nxt
     ? 'Faltam ' + fmtNum(nxt.min - trophies) + ' troféus para a ' + nxt.tag.toLowerCase().replace('arena', 'Arena')
     : (trophies >= TRAIL_END
       ? 'Topo da trilha alcançado!'
       : 'Faltam ' + fmtNum(TRAIL_END - trophies) + ' troféus para o topo da trilha');
-  var entry = ARENA_ENTRY[i], entryHtml = '';
-  if (entry){
-    var est = rewardState('a' + i, a.min);
-    var estTxt = est === 'claimed' ? 'Coletado' : (est === 'available' ? 'Coletar!' : 'Bloqueado');
-    var estSub = est === 'claimed' ? 'Recompensa de entrada já coletada'
-      : (est === 'available' ? 'Recompensa por chegar nesta arena'
-      : 'Chegue a ' + fmtNum(a.min) + ' troféus para coletar');
-    entryHtml =
-      '<button class="entry-rw ' + est + '" aria-label="Recompensa de entrada da ' + a.nome + ': ' +
-        rewardLabel(entry) + '. ' + estTxt + '">' +
-        '<span class="imgs">' + rewardImgs(entry).map(function(src){
-          return '<img src="' + src + '" alt="">';
-        }).join('') + '</span>' +
-        '<span class="grow"><b>' + rewardLabel(entry) + '</b><span>' + estSub + '</span></span>' +
-        '<span class="st">' + estTxt + '</span>' +
-      '</button>';
-  }
-  var gear = arenaGearItems(i), gearHtml = '';
-  if (gear.length){
-    var gearOpen = gear.filter(function(it){ return arenaReached(i); }).length;
-    gearHtml =
-      '<div class="arena-gear">' +
-        '<div class="ag-head"><b>Equipamentos especiais desta arena</b>' +
-          '<span class="ag-count">' + gearOpen + '/' + gear.length + ' desbloqueados</span></div>' +
-        '<div class="ag-grid" style="grid-template-columns:repeat(' + gear.length + ',1fr)">' +
-        gear.map(function(it){
-          var open = arenaReached(i);
-          var rar = window.__EQ.RARITIES[it.rar];
-          return '<button class="ag-tile' + (open ? '' : ' locked') + '" data-gear="' + it.name + '"' +
-            ' style="--rc:' + rar.color + '"' +
-            ' aria-label="' + it.name + ', ' + rar.name + ', equipamento especial da ' + a.nome + '. ' +
-              (open ? 'Desbloqueado, já está na Coleção'
-                    : i === 1 ? 'Bloqueado, feche a trilha de recompensas do tutorial para chegar nesta arena'
-                    : 'Bloqueado, requer ' + fmtNum(a.min) + ' troféus') + '">' +
-            '<span class="ag-art"><img src="' + it.img + '" alt="" loading="lazy">' +
-              (open ? '' : '<span class="ag-lock">' + LOCK + '</span>') + '</span>' +
-            '<span class="ag-name">' + it.name + '</span>' +
-            '<span class="ag-state">' + (open
-              ? CHECK + 'Desbloqueado'
-              : LOCK + (i === 1 ? 'Tutorial' : fmtNum(a.min) + ' troféus')) + '</span>' +
-            '<span class="ag-rar">' + rar.name + '</span>' +
-          '</button>';
-        }).join('') +
-        '</div>' +
-      '</div>';
-  }
   var arenaCards = ARENA_CARDS[i] || [], cardsHtml = '';
   if (arenaCards.length){
-    var cardsOpen = arenaCards.filter(function(id){
-      return window.__cardOwned && window.__cardOwned(id);
-    }).length;
+    var cols = Math.min(arenaCards.length, 5);
     cardsHtml =
+      '<div class="gate-cards-label">Cartas desbloqueadas:</div>' +
       '<div class="arena-cards">' +
-        '<div class="ac-head"><b>Cartas desta arena</b>' +
-          '<span class="ac-count">' + cardsOpen + '/' + arenaCards.length + ' na coleção</span></div>' +
-        '<div class="ac-grid">' +
+        '<div class="ac-grid" style="grid-template-columns:repeat(' + cols + ',1fr);max-width:' +
+          (cols * 86) + 'px">' +
         arenaCards.map(function(id){
           var rar = CARD_RARITY_META[CARD_RARITY[id]];
           var owned = !!(window.__cardOwned && window.__cardOwned(id));
@@ -657,86 +714,39 @@ function arenaCard(a, i){
               (owned ? 'Já está na sua coleção'
                 : future && i === 1 ? 'Bloqueada, desbloqueia ao fechar a trilha do tutorial e chegar nesta arena'
                 : future ? 'Bloqueada, desbloqueia com ' + fmtNum(a.min) + ' troféus'
-                : 'Arena alcançada, pode vir em baús e na loja') + '">' +
+                : 'Liberada no pool: pode vir em baús e na loja, não entra direto na coleção') + '">' +
             '<span class="frame"><img src="assets/carta/' + id + '.webp" alt="" loading="lazy">' +
               (lockedCard ? '<span class="lockov">' + LOCK + '</span>' : '') +
-              (owned ? '<span class="owned">' + CHECK + '</span>' : '') + '</span>' +
-            '<span class="meta">' + CARD_NAME[id] + '<small>' + rar.nome + '</small></span>' +
+              (owned ? '<span class="owned">' + CHECK + '</span>' : '') +
+              '<span class="ac-name">' + CARD_NAME[id] + '</span></span>' +
+            '<span class="ac-unlock">' + (owned ? 'Na coleção' : lockedCard ? 'Desbloquear' : 'No pool') + '</span>' +
           '</button>';
         }).join('') +
         '</div>' +
       '</div>';
   }
-  var tutHtml = '';
-  if (i === 0){
-    var feitos = tutorialConcluidos();
-    var proxR = tutorialDone ? null : TUTORIAL_REWARDS[tutorialLevel - 1];
-    tutHtml =
-      '<div class="tut-box">' +
-        '<div class="tut-head"><b>Trilha de recompensas do tutorial</b>' +
-          '<span class="tut-count">' + feitos + ' / ' + TUTORIAL_LEVELS + ' marcos</span></div>' +
-        '<div class="tut-levels">' + tutorialLevelsHtml() + '</div>' +
-        '<p class="tut-note">' + (tutorialDone
-          ? 'Trilha do tutorial fechada: você coletou os 5 marcos, abriu o <b>Baú Comum</b>, chegou à <b>Arena 1 · Reino das Cerejeiras</b> e liberou a <b>moldura das Cerejeiras</b>. A <b>Moldura da Academia</b> (madeira, marco 3) fica no perfil.'
-          : 'Igual à trilha das outras arenas: <b>5 marcos com recompensa</b> (não são níveis). ' +
-            'O <b>marco 1</b> dá o <b>Banner de Boas-Vindas 🌸</b> e o <b>Baú Alpha</b> fechado ao voltar pro lobby (dentro: carta, Ryōs, Cristal, banner dos 3 personagens e o fone Ultra de testador). ' +
-            'O <b>marco 3</b> (metade do caminho) dá a <b>Moldura da Academia</b>, de madeira, e <b>libera os equipamentos de madeira</b> da Academia (6 comuns, 1 por espaço). O <b>marco 5</b> dá um <b>Baú Comum</b> e fecha a trilha na <b>Arena 1</b>, liberando a <b>moldura das Cerejeiras</b>. Cada marco avança <b>vencendo uma batalha</b> na Arena Tutorial.') + '</p>' +
-      '</div>';
-  }
-  var pLevel = window.__playerProfile ? window.__playerProfile().level : 1;
-  var tw = towerStatsFor(pLevel, i);
-  var towersHtml =
-    '<div class="arena-towers">' +
-      '<div class="at-head"><b>Torres nesta arena</b>' +
-        '<span class="at-count">Seu nível ' + tw.level + '</span></div>' +
-      '<div class="at-grid">' +
-        '<div class="at-card"><div class="nm">Torre do Rei</div>' +
-          '<div class="vals"><b>' + fmtNum(tw.rei.hp) + '</b> de vida<br><b>' +
-          fmtNum(tw.rei.dmg) + '</b> de dano</div></div>' +
-        '<div class="at-card"><div class="nm">Torres Princesas</div>' +
-          '<div class="vals"><b>' + fmtNum(tw.princesa.hp) + '</b> de vida<br><b>' +
-          fmtNum(tw.princesa.dmg) + '</b> de dano</div></div>' +
-      '</div>' +
-      '<p class="at-note">Base da arena × nível do jogador. A <b>IA</b> joga equilibrada: ' +
-        'torres no mesmo nível e arena, com os <b>mesmos valores</b>.</p>' +
-    '</div>';
+  var ribbon = i === 0
+    ? '<span class="crown-n">' + GATE_CROWN + '</span> ARENA TUTORIAL ' +
+      '<span class="trophy-n">' + TROPHY + TUTORIAL_LEVELS + ' marcos</span>'
+    : '<span class="crown-n">' + GATE_CROWN + i + '</span> ARENA ' + i +
+      ' <span class="trophy-n">' + TROPHY + fmtNum(a.min) + '</span>';
   el.innerHTML =
-    '<div class="ribbon">' + (i === 0 ? 'ETAPA INICIAL' : 'ARENA ATUAL') + '</div>' +
     '<span class="done">' + CHECK + 'Concluída</span>' +
     '<img class="model" src="' + a.img + '" alt="Modelo da arena ' + a.nome + '" loading="lazy"' +
       ' width="' + ARENA_MODEL_DIM[i][0] + '" height="' + ARENA_MODEL_DIM[i][1] + '">' +
-    '<div class="aname"><b>' + a.tag + ' · ' + a.nome + '</b><span class="chip">' + chip + '</span></div>' +
-    '<p>' + a.desc + '</p>' +
-    tutHtml +
-    towersHtml +
-    entryHtml +
+    '<div class="gate-name">' + a.nome + '</div>' +
+    '<div class="gate-ribbon">' + ribbon + '</div>' +
     cardsHtml +
-    gearHtml +
     '<div class="player-mark">' +
-      '<img src="assets/avatares/avatar-00-inicial.webp" alt="Seu avatar">' +
+      '<img src="assets/avatares/avatar-00-inicial.webp?v=2026.12.16.6" alt="Seu avatar">' +
       '<div class="grow">' +
         '<div class="who">Você está aqui · ' + (tutorialDone
           ? fmtNum(trophies) + ' troféus'
-          : 'marco ' + tutorialLevel + ' de ' + TUTORIAL_LEVELS + ' da trilha') + '</div>' +
+          : 'marco ' + tutorialLevel + ' de ' + TUTORIAL_LEVELS) + '</div>' +
         '<div class="sub">' + markSub + '</div>' +
         '<div class="bar"><i style="width:' + progressPct() + '%"></i></div>' +
       '</div>' +
-    '</div>' +
-    (locked
-      ? (i === 1
-        ? '<div class="lock">' + LOCK + '<b>Feche a trilha do tutorial</b><span>5 marcos de recompensa na Academia · próximo: marco ' + tutorialLevel + '</span></div>'
-        : '<div class="lock">' + LOCK + '<b>Requer ' + fmtNum(a.min) + ' troféus</b><span>Faltam ' + fmtNum(a.min - trophies) + ' troféus</span></div>')
-      : '');
-  el.querySelectorAll('[data-tut-lv]').forEach(function(tile){
-    tile.addEventListener('click', function(){
-      tutorialRewardToast(+tile.getAttribute('data-tut-lv'));
-    });
-  });
-  if (entry){
-    el.querySelector('.entry-rw').addEventListener('click', function(){
-      collectReward('a' + i, a.min, entry);
-    });
-  }
+    '</div>';
   el.querySelectorAll('.ac-tile').forEach(function(tile){
     tile.addEventListener('click', function(){
       var id = tile.getAttribute('data-card');
@@ -753,88 +763,61 @@ function arenaCard(a, i){
       }
     });
   });
-  el.querySelectorAll('.ag-tile').forEach(function(tile){
-    tile.addEventListener('click', function(){
-      var name = tile.getAttribute('data-gear');
-      if (arenaReached(i)){
-        if (window.__openCollection) window.__openCollection('equipamentos');
-        showToast(name + ' desbloqueado — está na Coleção, aba Equipamentos');
-      } else {
-        showToast(i === 1
-          ? name + ' bloqueado — feche a trilha de recompensas do tutorial para chegar à Arena 1 · ' + a.nome
-          : name + ' bloqueado — faltam ' + fmtNum(a.min - trophies) +
-            ' troféus para desbloquear na ' + a.nome);
-      }
-    });
-  });
   return el;
 }
 
-function rewardRow(r, side){
+function rewardRow(r, side, arenaIdx){
   var st = rewardState('r' + r.at, r.at);
-  var el = document.createElement('div');
-  el.className = 't-reward ' + st;
   var stTxt = st === 'claimed' ? 'Coletado' : (st === 'available' ? 'Coletar!' :
     'Faltam ' + fmtNum(r.at - trophies) + ' troféus');
-  var card = '<div class="rcard"><b>' + TROPHY + fmtNum(r.at) + '</b><span>' +
-    rewardLabel(r) + ' · ' + stTxt + '</span></div>';
-  var img = rewardImgs(r)[0];
-  el.innerHTML =
-    '<div class="side-l">' + (side === 0 ? card : '') + '</div>' +
-    '<button class="dot" aria-label="Recompensa de ' + fmtNum(r.at) + ' troféus: ' +
-      rewardLabel(r) + '. ' + stTxt + '">' +
-      '<img src="' + img + '" alt="" loading="lazy"' + (img.indexOf('assets/carta/') === 0 ? ' class="card-art"' : '') + '>' +
-      (st === 'locked' ? '<span class="mini-lock">' + LOCK + '</span>' : '') +
-      (st === 'claimed' ? '<span class="mini-check">' + CHECK + '</span>' : '') +
-    '</button>' +
-    '<div class="side-r">' + (side === 1 ? card : '') + '</div>';
-  el.querySelector('.dot').addEventListener('click', function(){
-    collectReward('r' + r.at, r.at, r);
+  return platRow({
+    num: fmtNum(r.at), side: side, arenaIdx: arenaIdx, state: st,
+    item: rewardItemHtml(r), label: rewardLabel(r),
+    aria: 'Recompensa de ' + fmtNum(r.at) + ' troféus: ' + rewardLabel(r) + '. ' + stTxt,
+    onClick: function(){ collectReward('r' + r.at, r.at, r); }
   });
-  return el;
+}
+
+/* recompensa de entrada da arena: plataforma logo acima do portão dela,
+   nos troféus em que a arena abre — coletável igual às outras */
+function entryRow(i, side){
+  var a = ARENAS[i], entry = ARENA_ENTRY[i];
+  var st = rewardState('a' + i, a.min);
+  var stTxt = st === 'claimed' ? 'Coletado' : (st === 'available' ? 'Coletar!' :
+    'Chegue a ' + fmtNum(a.min) + ' troféus para coletar');
+  return platRow({
+    num: fmtNum(a.min), side: side, arenaIdx: i, state: st,
+    item: rewardItemHtml(entry), label: rewardLabel(entry),
+    aria: 'Recompensa de entrada da ' + a.nome + ': ' + rewardLabel(entry) + '. ' + stTxt,
+    onClick: function(){ collectReward('a' + i, a.min, entry); }
+  });
 }
 
 function tutorialRewardRow(lv, side){
   var r = TUTORIAL_REWARDS[lv - 1];
   var st = tutorialDone || lv < tutorialLevel ? 'claimed'
-    : lv === tutorialLevel ? 'next' : 'locked';
-  var stTxt = st === 'claimed' ? 'Coletado' : st === 'next' ? 'Próximo marco' : 'Bloqueado';
-  var el = document.createElement('div');
-  el.className = 't-reward ' + st;
-  var card = '<div class="rcard"><b>Marco ' + lv + ' · Tutorial</b><span>' +
-    tutorialRewardLabel(lv) + ' · ' + stTxt + '</span></div>';
-  el.innerHTML =
-    '<div class="side-l">' + (side === 0 ? card : '') + '</div>' +
-    '<button class="dot" aria-label="Marco ' + lv + ' da trilha do tutorial: ' +
-      tutorialRewardLabel(lv) + '. ' + stTxt + '">' +
-      '<img src="' + r.img + '" alt="" loading="lazy"' +
-        (r.frame ? ' class="frame-art"' : '') + '>' +
-      (st === 'locked' ? '<span class="mini-lock">' + LOCK + '</span>' : '') +
-      (st === 'claimed' ? '<span class="mini-check">' + CHECK + '</span>' : '') +
-    '</button>' +
-    '<div class="side-r">' + (side === 1 ? card : '') + '</div>';
-  el.querySelector('.dot').addEventListener('click', function(){
-    tutorialRewardToast(lv);
+    : lv === tutorialLevel ? 'available' : 'locked';
+  var stTxt = st === 'claimed' ? 'Coletado' : st === 'available' ? 'Próximo marco' : 'Bloqueado';
+  var item = r.banner
+    ? '<img class="wide" src="' + r.img + '" alt="" loading="lazy">'
+    : '<img src="' + r.img + '" alt="" loading="lazy">';
+  if (r.ryo) item += '<span class="rw-amt">' + r.ryo + '</span>';
+  return platRow({
+    num: 'M' + lv, side: side, arenaIdx: 0,
+    state: st === 'available' ? 'next' : st,
+    item: item, label: r.nome.replace(' 🌸', ''),
+    aria: 'Marco ' + lv + ' da trilha do tutorial: ' +
+      tutorialRewardLabel(lv) + '. ' + stTxt,
+    onClick: function(){ tutorialRewardToast(lv); }
   });
-  return el;
 }
 
-function emptyRow(at, side){
-  var reached = trophies >= at;
-  var el = document.createElement('button');
-  el.className = 't-empty' + (reached ? ' reached' : '');
-  el.setAttribute('aria-label', 'Marco de ' + fmtNum(at) + ' troféus, sem recompensa' +
-    (reached ? '. Já alcançado' : '. Faltam ' + fmtNum(at - trophies) + ' troféus'));
-  var label = '<span class="elabel">' + TROPHY + fmtNum(at) + ' · sem prêmio</span>';
-  el.innerHTML =
-    '<span class="side-l">' + (side === 0 ? label : '') + '</span>' +
-    '<span class="edot"><i></i></span>' +
-    '<span class="side-r">' + (side === 1 ? label : '') + '</span>';
-  el.addEventListener('click', function(){
-    showToast(reached
-      ? 'Marco de ' + fmtNum(at) + ' troféus — aqui não ganha nada, continue subindo!'
-      : 'Faltam ' + fmtNum(at - trophies) + ' troféus para o marco de ' + fmtNum(at) + ' (sem prêmio)');
-  });
+/* espaço onde não ganha nada: sem pedaço de terra e sem número de
+   troféu — só o respiro entre os pedaços, pra trilha ficar bonita */
+function emptyRow(){
+  var el = document.createElement('div');
+  el.className = 't-gap';
+  el.setAttribute('aria-hidden', 'true');
   return el;
 }
 
@@ -843,7 +826,9 @@ function trailTop(){
   var done = trophies >= TRAIL_END;
   el.className = 'trail-top' + (done ? '' : ' locked');
   el.innerHTML = TROPHY +
-    '<b>Topo da Trilha · ' + fmtNum(TRAIL_END) + ' troféus</b>' +
+    '<b>Topo da Trilha</b>' +
+    '<div class="gate-ribbon"><span class="crown-n">' + GATE_CROWN + '</span> TOPO ' +
+      '<span class="trophy-n">' + TROPHY + fmtNum(TRAIL_END) + '</span></div>' +
     '<span>' + (done
       ? 'Você chegou ao topo — campeão do Animex Royal VAlpha Fechada!'
       : 'Faltam ' + fmtNum(TRAIL_END - trophies) + ' troféus para o prêmio final') + '</span>';
@@ -864,9 +849,15 @@ function renderTrail(){
     nodes.filter(function(n){ return n.at > lo && n.at < hi || (i === ARENAS.length - 1 && n.at === TRAIL_END); })
       .sort(function(x, y){ return y.at - x.at; })
       .forEach(function(n){
-        road.appendChild(n.empty ? emptyRow(n.at, side) : rewardRow(n.reward, side));
-        side = 1 - side;
+        /* marco vazio não consome a alternância: a recompensa troca de
+           lado a cada plataforma, igual à referência */
+        road.appendChild(n.empty ? emptyRow() : rewardRow(n.reward, side, i));
+        if (!n.empty) side = 1 - side;
       });
+    if (ARENA_ENTRY[i]){
+      road.appendChild(entryRow(i, side));
+      side = 1 - side;
+    }
     road.appendChild(arenaCard(ARENAS[i], i));
     if (i === 1){
       /* trilha de recompensas da Arena Tutorial: 5 marcos na estrada,
@@ -881,14 +872,12 @@ function renderTrail(){
   document.getElementById('trailCount').textContent = fmtNum(trophies);
   var nxt = nextArena(), can = claimableCount();
   document.getElementById('trailNext').innerHTML = (!tutorialDone
-    ? 'Você está na <b>Arena Tutorial · Academia</b> — próximo é o <b>marco ' + tutorialLevel + ' de ' + TUTORIAL_LEVELS +
-      '</b> da trilha de recompensas (' + tutorialRewardLabel(tutorialLevel) +
-      '); o marco 3 dá a <b>Moldura da Academia</b> e o marco 5, um <b>Baú Comum</b>'
+    ? '<b>Academia</b> · marco <b>' + tutorialLevel + ' de ' + TUTORIAL_LEVELS + '</b>'
     : nxt
-    ? 'Você está na <b>' + ARENAS[currentIdx()].nome + '</b> — faltam <b>' + fmtNum(nxt.min - trophies) + ' troféus</b> para a <b>' + nxt.nome + '</b>'
+    ? '<b>' + ARENAS[currentIdx()].nome + '</b> · faltam <b>' + fmtNum(nxt.min - trophies) + '</b> para a <b>' + nxt.tag.toLowerCase().replace('arena', 'Arena') + '</b>'
     : (trophies >= TRAIL_END
-      ? 'Você alcançou o <b>topo da trilha</b>, com <b>' + fmtNum(TRAIL_END) + ' troféus</b>!'
-      : 'Você está na <b>arena máxima</b> — faltam <b>' + fmtNum(TRAIL_END - trophies) + ' troféus</b> para o <b>topo da trilha</b>')) +
+      ? '<b>Topo da trilha</b> alcançado!'
+      : '<b>Arena máxima</b> · faltam <b>' + fmtNum(TRAIL_END - trophies) + '</b> para o topo')) +
     (can ? ' · <b>' + can + (can === 1 ? ' recompensa' : ' recompensas') + ' para coletar</b>' : '');
   document.getElementById('trailBar').style.width = progressPct() + '%';
   updateArenaBadge();
@@ -942,7 +931,7 @@ function closeTrail(){
 }
 
 document.getElementById('arenaBtn').addEventListener('click', openTrail);
-document.getElementById('stripBtn').addEventListener('click', openTrail);
+document.getElementById('trophyBtn').addEventListener('click', openTrail);
 document.getElementById('trailBack').addEventListener('click', closeTrail);
 document.addEventListener('keydown', function(e){
   if (e.key === 'Escape' && trail.classList.contains('open')) closeTrail();
@@ -987,18 +976,18 @@ var CHAPTERS = [
 /* [nome, retrato, baralho do inimigo, carta desbloqueada] — STAGE_DEFS do original,
    com os nomes novos (Davi→Daiki, Victor→Takeshi) e artes novas das cartas */
 var STAGE_DEFS = [
-  ["Jardineiro Haru","haru",["haru","kenji","riku","yuri","fogo-sombrio","kenji","haru","riku"],"misa"],
-  ["Arqueira Yuri","yuri",["yuri","riku","kenji","haru","sakura","raio-divino","yuri","kenji"],"vento-absoluto"],
-  ["Mestre Kenji","kenji",["kenji","haru","kael","yuri","sakura","fogo-sombrio","riku","ayumi"],"kael"],
-  ["Hina da Floresta","hina",["hina","yuri","kenji","luna","raio-divino","haru","riku","sakura"],"hina"],
+  ["Jardineiro Haru","haru",["haru","kenji","riku","yuri","fogo-sombrio","kenji","haru","riku"],"sakura"],
+  ["Arqueira Yuri","yuri",["yuri","riku","kenji","haru","sakura","raio-divino","yuri","kenji"],"hina"],
+  ["Mestre Kenji","kenji",["kenji","haru","kael","yuri","sakura","fogo-sombrio","riku","ayumi"],"ayumi"],
+  ["Hina da Floresta","hina",["hina","yuri","kenji","luna","raio-divino","haru","riku","sakura"],"haru"],
   ["Luna, a Sábia","luna",["luna","kael","haru","sakura","teleporte","kenji","yuri","vento-absoluto"],"luna"],
-  ["Necromante Reina","reina",["reina","kael","luna","hina","sakura","fogo-sombrio","ayumi","kenji"],"teleporte"],
-  ["Ayumi das Cinzas","ayumi",["ayumi","riku","nami","kael","fogo-sombrio","haru","yuri","raio-divino"],"nami"],
-  ["Nami Explosiva","nami",["nami","sakura","kael","ayumi","fogo-sombrio","raio-divino","kenji","hina"],"daiki"],
-  ["Ryuu, o Demônio","ryuu",["ryuu","kael","nami","sakura","fogo-sombrio","raio-divino","ayumi","luna"],"poder-celestial"],
-  ["Daiki Estrategista","daiki",["daiki","misa","kael","nami","sakura","raio-divino","ayumi","vento-absoluto"],"takeshi"],
-  ["Misa Hacker","misa",["misa","daiki","takeshi","hina","sakura","vento-absoluto","teleporte","nami"],"reina"],
-  ["Takeshi, o Defensor","takeshi",["takeshi","kael","daiki","luna","sakura","fogo-sombrio","ayumi","nami"],"ryuu"],
+  ["Necromante Reina","reina",["reina","kael","luna","hina","sakura","fogo-sombrio","ayumi","kenji"],"haru"],
+  ["Ayumi das Cinzas","ayumi",["ayumi","riku","nami","kael","fogo-sombrio","haru","yuri","raio-divino"],"reika"],
+  ["Nami Explosiva","nami",["nami","sakura","kael","ayumi","fogo-sombrio","raio-divino","kenji","hina"],"fogo-sombrio"],
+  ["Ryuu, o Demônio","ryuu",["ryuu","kael","nami","sakura","fogo-sombrio","raio-divino","ayumi","luna"],"reika"],
+  ["Daiki Estrategista","daiki",["daiki","misa","kael","nami","sakura","raio-divino","ayumi","vento-absoluto"],"mei"],
+  ["Misa Hacker","misa",["misa","daiki","takeshi","hina","sakura","vento-absoluto","teleporte","nami"],"renji"],
+  ["Takeshi, o Defensor","takeshi",["takeshi","kael","daiki","luna","sakura","fogo-sombrio","ayumi","nami"],"fumio"],
   ["Sakura Celestial","sakura",["sakura","nami","hina","kael","luna","poder-celestial","raio-divino","yuri"],null],
   ["Kael Divino","kael",["kael","takeshi","ryuu","sakura","daiki","poder-celestial","fogo-sombrio","ayumi"],null],
   ["Lorde Celestial","poder-celestial",["ryuu","takeshi","reina","sakura","nami","poder-celestial","raio-divino","fogo-sombrio"],null],
@@ -1146,9 +1135,9 @@ function nextStage(){
 }
 function stageRewardChips(st){
   var r = st.reward, h = "";
-  h += '<span class="rw-chip"><img src="assets/ryo.webp" alt="">' + fmtNum(r.coins) + ' Ryōs</span>';
+  h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.6" alt="">' + fmtNum(r.coins) + ' Ryōs</span>';
   h += '<span class="rw-chip"><span class="xp-star">' + starSvg(true) + '</span>' + r.xp + ' XP</span>';
-  if (r.gems) h += '<span class="rw-chip"><img src="assets/cristal.webp" alt="">' + r.gems + ' Cristais</span>';
+  if (r.gems) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.6" alt="">' + r.gems + ' Cristais</span>';
   h += '<span class="rw-chip"><img src="assets/bau-' + r.chest + '.webp" alt="">' + CHEST_NAME[r.chest] + '</span>';
   if (st.unlockCard) h += '<span class="rw-chip"><img class="card-mini" src="assets/carta/' +
     st.unlockCard + '.webp" alt="">Carta: ' + CARD_NAME[st.unlockCard] + '</span>';
@@ -1467,7 +1456,9 @@ var ITEMS = [
           base:row[4]||null, bonus:row[5]||null, initial:inicial,
           desc:row[6]||null, habilidade:row[7]||null,
           passe:!!row[6] && !row[8], alpha:!!row[8],
-          unlocked:false};
+          /* pool = pode aparecer em baú/loja; qty = instâncias na mochila.
+             unlocked fica só como espelho legado de qty>0. */
+          pool:false, qty:0, unlocked:false};
 });
 /* sistema de equipamentos: bloqueado ate a metade da trilha do
    tutorial; ao coletar o marco 3 libera junto com a Moldura da
@@ -1478,10 +1469,40 @@ function equipmentState(){
   return { unlocked: feitos >= 3, marcosFeitos: feitos, marcoNecessario: 3 };
 }
 function equipmentUnlocked(){ return equipmentState().unlocked; }
-function effectiveUnlocked(it){ return equipmentUnlocked() && !!it.unlocked; }
+var POOL_ARENA_BY_RAR = [1,2,4,6,8,10,99];
+var equippedNames = {}; /* idx -> [nomes das cartas equipando] */
+var initialGranted = false;
+function playerArenaNum(){ return window.__player ? window.__player().arena : 0; }
+function poolUnlocked(it){
+  if (!equipmentUnlocked() || it.passe || it.alpha) return false;
+  if (it.initial) return true;
+  if (it.base) return !!it.pool; /* especial: arena alcançada (syncArenaGear) */
+  return playerArenaNum() >= POOL_ARENA_BY_RAR[it.rar];
+}
+function qtyOf(it){ return Math.max(0, Math.round(Number(it && it.qty) || 0)); }
+function equippedCount(it){
+  var idx = ITEMS.indexOf(it);
+  return (equippedNames[idx] || []).length;
+}
+function freeQty(it){ return Math.max(0, qtyOf(it) - equippedCount(it)); }
+function effectiveUnlocked(it){ return equipmentUnlocked() && qtyOf(it) > 0; }
+function grantItem(it, qty){
+  if (typeof it === "string") it = ITEMS.filter(function(x){ return x.name === it; })[0];
+  if (!it) return null;
+  qty = Math.max(1, Math.round(Number(qty) || 1));
+  it.qty = qtyOf(it) + qty;
+  it.unlocked = true;
+  if (window.__SAVE) window.__SAVE.markDirty();
+  renderGrid();
+  return {item:it, qty:it.qty, novo:it.qty === qty};
+}
 function syncEquipment(){
-  if (equipmentUnlocked())
-    ITEMS.forEach(function(it){ if (it.initial) it.unlocked = true; });
+  if (equipmentUnlocked() && !initialGranted){
+    /* marco 3: conjunto de madeira entra 1 instância de cada na mochila */
+    ITEMS.forEach(function(it){ if (it.initial && qtyOf(it) < 1){ it.qty = 1; it.unlocked = true; } });
+    initialGranted = true;
+    if (window.__SAVE) window.__SAVE.markDirty();
+  }
   var st = equipmentState();
   var banner = document.getElementById("eqLockBanner");
   if (banner){
@@ -1525,7 +1546,7 @@ var SPECIAL_ARENA = {
   "Coração do Reino":"Arena 10 · Trono do Dragão Sombrio"
 };
 function unlockHint(it){
-  if(it.alpha) return "Vem <b>dentro do Baú Alpha</b> (1ª fase do tutorial) e vai direto pro seu <b>inventário</b> — ele não aparece no catálogo. Selo de testador da <b>Alpha Fechada 0.1.0</b>.";
+  if(it.alpha) return "Vem <b>dentro do Baú Alpha</b> e vai direto pro seu <b>inventário</b> — ele não aparece no catálogo. Selo de testador da <b>Alpha Fechada 0.1.0</b>.";
   if(it.passe) return "Exclusivo do <b>Passe Sakura</b> — colete na trilha do passe (ícone da flor no lobby). " + it.desc;
   if(!equipmentUnlocked()){
     var st = equipmentState();
@@ -1536,15 +1557,15 @@ function unlockHint(it){
   if(it.base){
     var arena = SPECIAL_ARENA[it.name];
     return arena
-      ? "Recompensa da <b>" + arena + "</b> — avance na Trilha de Troféus para desbloquear."
-      : "Recompensa das <b>arenas mais altas</b> da Trilha de Troféus — suba de arena para desbloquear.";
+      ? (poolUnlocked(it) ? "Liberado no <b>pool</b> da <b>" + arena + "</b>: pode vir em <b>baús</b> e na <b>loja</b>. Alcançar a arena não entrega o item direto na mochila." : "Especial da <b>" + arena + "</b> — alcance essa arena para liberar no <b>pool</b> de baús/loja (não entra direto na mochila).")
+      : "Especial de arena — suba na Trilha de Troféus para liberar no <b>pool</b> de baús/loja.";
   }
-  if(it.rar === 0) return "Pode vir <b>abrindo baús</b> (Baú Comum: <b>15%</b> de chance) ou no <b>Baú de Equip. Comum</b> da loja, que garante <b>2–3</b> equipamentos.";
-  if(it.rar === 1) return "Pode vir <b>abrindo baús</b> ou no <b>Baú de Equip. Incomum</b> da loja (Arena 2), que garante <b>3</b> equipamentos incomuns ou acima.";
-  if(it.rar === 2) return "Pode vir no <b>Baú Raro</b> (30% de chance de equipamento), em baús melhores ou no <b>Baú de Equip. Raro</b> da loja (Arena 4), que garante <b>4</b> equipamentos raros ou acima.";
-  if(it.rar === 3) return "Pode vir no <b>Baú Épico</b> (45% de chance de equipamento), em baús melhores ou no <b>Baú de Equip. Épico</b> da loja (Arena 6), que garante <b>5</b> equipamentos épicos ou acima.";
-  if(it.rar === 4) return "Pode vir no <b>Baú Lendário</b> (65% de chance de equipamento), no Baú Especial ou no <b>Baú de Equip. Lendário</b> da loja (Arena 8), que garante <b>6</b> equipamentos lendários ou acima.";
-  return "Pode vir no <b>Baú Especial</b> (80% de chance de equipamento), no Baú Lendário ou no <b>Baú de Equip. Mítico</b> da loja (Arena 10), que garante <b>7</b> equipamentos míticos.";
+  if(it.rar === 0) return "Pool liberado na <b>Arena 1</b>. Pode vir <b>abrindo baús</b> (Baú Comum: <b>15%</b> de chance) ou no <b>Baú de Equip. Comum</b> da loja, que garante <b>2–3</b> equipamentos.";
+  if(it.rar === 1) return "Pool liberado na <b>Arena 2</b>. Pode vir <b>abrindo baús</b> ou no <b>Baú de Equip. Incomum</b> da loja (Arena 2), que garante <b>3</b> equipamentos incomuns ou acima.";
+  if(it.rar === 2) return "Pool liberado na <b>Arena 4</b>. Pode vir no <b>Baú Raro</b> (30% de chance de equipamento), em baús melhores ou no <b>Baú de Equip. Raro</b> da loja (Arena 4), que garante <b>4</b> equipamentos raros ou acima.";
+  if(it.rar === 3) return "Pool liberado na <b>Arena 6</b>. Pode vir no <b>Baú Épico</b> (45% de chance de equipamento), em baús melhores ou no <b>Baú de Equip. Épico</b> da loja (Arena 6), que garante <b>5</b> equipamentos épicos ou acima.";
+  if(it.rar === 4) return "Pool liberado na <b>Arena 8</b>. Pode vir no <b>Baú Lendário</b> (65% de chance de equipamento), no Baú Especial ou no <b>Baú de Equip. Lendário</b> da loja (Arena 8), que garante <b>6</b> equipamentos lendários ou acima.";
+  return "Pool liberado na <b>Arena 10</b>. Pode vir no <b>Baú Especial</b> (80% de chance de equipamento), no Baú Lendário ou no <b>Baú de Equip. Mítico</b> da loja (Arena 10), que garante <b>7</b> equipamentos míticos.";
 }
 function unlockHintText(it){ return unlockHint(it).replace(/<\/?b>/g, ""); }
 function typeLabel(it){ return slotOf(it.base || it.slot).singular; }
@@ -1565,7 +1586,13 @@ function bonusRows(it){
 window.__EQ = {ITEMS:ITEMS, SLOTS:SLOTS, RARITIES:RARITIES, bonusRows:bonusRows,
   unlockHint:unlockHint, unlockHintText:unlockHintText,
   systemUnlocked:equipmentUnlocked, systemState:equipmentState,
-  effectiveUnlocked:effectiveUnlocked, lockToast:equipmentLockToast,
+  effectiveUnlocked:effectiveUnlocked, poolUnlocked:poolUnlocked,
+  qty:qtyOf, freeQty:freeQty, equippedCount:equippedCount,
+  equippedNames:function(it){ return (equippedNames[ITEMS.indexOf(it)] || []).slice(); },
+  setEquippedNames:function(map){ equippedNames = map || {}; },
+  grant:grantItem, lockToast:equipmentLockToast,
+  get initialGranted(){ return initialGranted; },
+  set initialGranted(v){ initialGranted = !!v; },
   refresh:function(){ syncEquipment(); renderGrid(); }};
 var slotFilter = "todos", rarFilter = -1, statusFilter = "todos";
 var current = -1;
@@ -1580,21 +1607,22 @@ function renderGrid(){
   var shown = 0;
   ITEMS.forEach(function(it, idx){
     if(it.alpha) return; /* fone Ultra: direto pro inventario, fora do catalogo */
-    if(statusFilter === "desbloqueados" && !effectiveUnlocked(it)) return;
-    if(statusFilter === "bloqueados" && effectiveUnlocked(it)) return;
+    if(statusFilter === "mochila" && qtyOf(it) < 1) return;
+    if(statusFilter === "desbloqueados" && !poolUnlocked(it)) return;
+    if(statusFilter === "bloqueados" && poolUnlocked(it)) return;
     if(slotFilter !== "todos" && it.slot !== slotFilter) return;
     if(rarFilter >= 0 && it.rar !== rarFilter) return;
     shown++;
     var r = RARITIES[it.rar];
     var card = document.createElement("button");
-    card.className = "eq-card" + (effectiveUnlocked(it) ? "" : " locked");
+    card.className = "eq-card" + (qtyOf(it) > 0 || poolUnlocked(it) ? "" : " locked");
     card.style.setProperty("--rc", r.color);
-    card.setAttribute("aria-label", it.name+", "+r.name+", "+typeLabel(it)+(it.base ? ", especial de arena" : "")+(effectiveUnlocked(it) ? ", desbloqueado" : ", bloqueado. "+unlockHintText(it)));
+    card.setAttribute("aria-label", it.name+", "+r.name+", "+typeLabel(it)+(it.base ? ", especial de arena" : "")+(qtyOf(it) > 0 ? ", na mochila, " + qtyOf(it) + " instância(s), " + freeQty(it) + " livre(s)" : poolUnlocked(it) ? ", liberado no pool, ainda sem instância na mochila" : ", fora do pool. "+unlockHintText(it)));
     card.innerHTML =
       '<span class="art"><img src="'+it.img+'" alt="" loading="lazy">' +
-        (effectiveUnlocked(it) ? "" : '<span class="lockov">'+LOCK+'</span>') + '</span>' +
+        (qtyOf(it) > 0 || poolUnlocked(it) ? "" : '<span class="lockov">'+LOCK+'</span>') + '</span>' +
       '<span class="nm">'+it.name+'</span>' +
-      '<span class="rr">'+r.name+(effectiveUnlocked(it) ? "" : " · Bloqueado")+'</span>';
+      '<span class="rr">'+r.name+(qtyOf(it) > 0 ? " · Mochila ×" + qtyOf(it) + (freeQty(it) ? " (" + freeQty(it) + " livre)" : " (tudo equipado)") : poolUnlocked(it) ? " · No pool" : " · Bloqueado")+'</span>';
     card.addEventListener("click", function(){ openSheet(idx); });
     grid.appendChild(card);
   });
@@ -1604,8 +1632,9 @@ function renderGrid(){
       : "Nenhum item com esse filtro.") + '</p>';
   }
   var catalogo = ITEMS.filter(function(it){ return !it.alpha; });
-  var unlockedTotal = catalogo.filter(function(it){ return effectiveUnlocked(it); }).length;
-  count.textContent = shown + (shown === 1 ? " item" : " itens") + " · " + unlockedTotal + " desbloqueados";
+  var unlockedTotal = catalogo.filter(function(it){ return poolUnlocked(it); }).length;
+  var bagTotal = catalogo.reduce(function(n,it){ return n + qtyOf(it); }, 0);
+  count.textContent = shown + (shown === 1 ? " item" : " itens") + " · " + unlockedTotal + " no pool · mochila ×" + bagTotal;
   document.getElementById("eqUnlockCount").textContent = unlockedTotal + " / " + catalogo.length;
   document.getElementById("eqUnlockBar").style.width = Math.round(unlockedTotal / catalogo.length * 100) + "%";
 }
@@ -1621,7 +1650,7 @@ function chip(label, on, dotColor, fn){
 function renderChips(){
   var stc = document.getElementById("eqStatusChips");
   stc.innerHTML = "";
-  [["todos","Todos"],["desbloqueados","Desbloqueados"],["bloqueados","Bloqueados"]].forEach(function(o){
+  [["todos","Todos"],["mochila","Mochila"],["desbloqueados","No pool"],["bloqueados","Bloqueados"]].forEach(function(o){
     stc.appendChild(chip(o[1], statusFilter === o[0], null, function(){
       statusFilter = o[0]; renderChips(); renderGrid();
     }));
@@ -1654,8 +1683,8 @@ function openSheet(idx){
   sheet.style.setProperty("--rc", r.color);
   var img = document.getElementById("eqSheetImg");
   img.src = it.img; img.alt = it.name;
-  document.getElementById("eqSheetHero").classList.toggle("locked", !effectiveUnlocked(it));
-  document.getElementById("eqSheetLock").innerHTML = effectiveUnlocked(it) ? "" : LOCK;
+  document.getElementById("eqSheetHero").classList.toggle("locked", qtyOf(it) < 1 && !poolUnlocked(it));
+  document.getElementById("eqSheetLock").innerHTML = qtyOf(it) > 0 || poolUnlocked(it) ? "" : LOCK;
   document.getElementById("eqSheetName").textContent = it.name;
   document.getElementById("eqSheetSub").innerHTML =
     "<b>" + r.name + "</b> · " + typeLabel(it) +
@@ -1663,12 +1692,16 @@ function openSheet(idx){
       it.passe ? '<span class="tag">Exclusivo do Passe Sakura</span>' :
       it.base ? '<span class="tag">Especial de arena</span>' : '') +
     (it.initial ? '<span class="tag">Madeira da Academia</span>' : '') +
-    (effectiveUnlocked(it) ? '' : '<span class="tag">Bloqueado</span>');
+    (qtyOf(it) > 0 ? '<span class="tag">Mochila ×' + qtyOf(it) + '</span>' : poolUnlocked(it) ? '<span class="tag">No pool</span>' : '<span class="tag">Bloqueado</span>');
   document.getElementById("eqSheetNote").innerHTML =
     ((it.passe || it.alpha) ? it.desc + "<br><b>" + it.habilidade + "</b><br>" : "") +
-    (effectiveUnlocked(it)
-    ? "Este equipamento é equipado <b>na carta do personagem</b>, na tela da carta."
-    : "<b>Bloqueado.</b> " + unlockHint(it));
+    (qtyOf(it) > 0
+    ? "Você tem <b>×" + qtyOf(it) + "</b> na mochila (" + freeQty(it) + " livre(s)" +
+      (equippedCount(it) ? ", equipado em <b>" + (equippedNames[idx] || []).join(", ") + "</b>" : "") +
+      "). Cada instância equipa em <b>um personagem só</b>; duplicata de baú/loja/recompensa libera outro."
+    : poolUnlocked(it)
+    ? "<b>Liberado no pool</b>, mas ainda <b>sem instância na mochila</b>. " + unlockHint(it)
+    : "<b>Fora do pool.</b> " + unlockHint(it));
   document.getElementById("eqSheetBonus").innerHTML = bonusRows(it).map(function(b){
     return '<div class="row"><span>'+b.label+'</span>' +
       '<span class="track"><i style="width:'+b.pct+'%"></i></span>' +
@@ -1722,8 +1755,10 @@ var RAR = {
   epica:{nome:"Épica",cor:"#b26bff"}, lendaria:{nome:"Lendária",cor:"#ffb02e"},
   mitica:{nome:"Mítica",cor:"#ff5da2"}, god:{nome:"GOD",cor:"#22d3ee"}
 };
-/* [id, nome, raridade, classe, custo de energia] — só as 4 da Arena 1
-   desbloqueadas (jogador novo). As 6 GOD (6o item "god") sao dos deuses:
+/* [id, nome, raridade, classe, custo de energia] — as 8 do baralho
+   inicial (5 Comuns do Tutorial + Sakura, Hina e Teleporte, as
+   cartas da Arena 1) já vêm na coleção do jogador novo; as demais
+   só entram por cópia de baú/loja/recompensa. As 6 GOD (6o item "god") sao dos deuses:
    aparecem na Colecao/Catalogo bloqueadas com selo EM BREVE, sem arena,
    sem cair em bau/loja e sem entrar no baralho nem na batalha ainda. */
 var CARDS = [
@@ -1755,14 +1790,17 @@ var CARDS = [
   ["ventara","Ventara","god","Divindade",6,"god"],
   ["aurelion","Aurelion","god","Divindade",7,"god"],
   ["nocthar","Nocthar","god","Demônio",8,"god"]
-].map(function(c,i){ return {id:c[0],nome:c[1],rar:c[2],classe:c[3],custo:c[4],
-  img:"assets/carta/"+c[0]+".webp", unlocked:i<4, nivel:1, copias:i<4?1:0,
+ ].map(function(c,i){
+  var inicial = (window.__INITIAL_DECK||[]).indexOf(c[0]) >= 0;
+  return {id:c[0],nome:c[1],rar:c[2],classe:c[3],custo:c[4],
+  img:"assets/carta/"+c[0]+".webp", unlocked:inicial, nivel:1, copias:inicial?1:0,
   god:c[5]==="god",
-  arena:c[5]==="god"?0:((window.__CARD_ARENA||{})[c[0]]||1)}; });
+  arena:c[5]==="god"?0:(((window.__CARD_ARENA||{})[c[0]]===undefined)?1:(window.__CARD_ARENA||{})[c[0]])}; });
 /* arena atual do jogador (1 a 10) e dados da arena de uma carta */
 function playerArena(){ return window.__player ? window.__player().arena : 1; }
 function arenaOf(c){ return (window.__ARENAS||[])[c.arena] || {tag:"ARENA "+c.arena,nome:"",min:0}; }
 function arenaFuture(c){ return c.arena > playerArena(); }
+function arenaCardLabel(c){ return c.arena === 0 ? "Treinamento" : "Arena " + c.arena; }
 var byId = {}; CARDS.forEach(function(c){ byId[c.id]=c; });
 /* biografias da história oficial (Arquipélago das Sakuras): ilha de
    origem, lado na guerra dos cristais e prévia da bio de cada carta */
@@ -2141,7 +2179,7 @@ function updateUpgradeBadges(){
 }
 
 /* abas */
-var SUBS = {cartas:"Cartas desbloqueadas 4/46", baralho:"Monte seu baralho de 8 cartas",
+var SUBS = {cartas:"Cartas na coleção 8/46", baralho:"Monte seu baralho de 8 cartas",
   equipamentos:"Equipamentos bloqueados até o marco 3 do tutorial", catalogo:"Todas as 46 cartas · 6 GOD em breve"};
 function setTab(tab){
   if(window.__colTools) window.__colTools.closeAll();
@@ -2156,8 +2194,8 @@ function setTab(tab){
   document.getElementById("colSub").textContent = tab === "equipamentos"
     ? (EQ.systemUnlocked && !EQ.systemUnlocked()
         ? "Equipamentos bloqueados até o marco 3 do tutorial"
-        : "Equipamentos desbloqueados " +
-          EQ.ITEMS.filter(function(it){ return !it.alpha && EQ.effectiveUnlocked(it); }).length + "/" +
+        : "Mochila ×" + EQ.ITEMS.reduce(function(n,it){ return n + EQ.qty(it); },0) +
+          " · pool " + EQ.ITEMS.filter(function(it){ return !it.alpha && EQ.poolUnlocked(it); }).length + "/" +
           EQ.ITEMS.filter(function(it){ return !it.alpha; }).length)
     : SUBS[tab];
   document.getElementById("colScroll").scrollTop = 0;
@@ -2183,6 +2221,19 @@ var SLOT_ICONS = {
 function gearOf(c){
   if(!equippedByCard[c.id]) equippedByCard[c.id] = {};
   return equippedByCard[c.id];
+}
+function syncEquippedRegistry(){
+  var map = {};
+  Object.keys(equippedByCard).forEach(function(id){
+    var g = equippedByCard[id] || {};
+    Object.keys(g).forEach(function(slot){
+      var idx = g[slot];
+      if (idx === undefined) return;
+      if (!map[idx]) map[idx] = [];
+      map[idx].push(byId[id] ? byId[id].nome : id);
+    });
+  });
+  if (EQ.setEquippedNames) EQ.setEquippedNames(map);
 }
 function gearCount(c){
   var g = equippedByCard[c.id] || {}, n = 0;
@@ -2262,6 +2313,7 @@ function slotSingular(id){
 }
 function renderPicker(){
   var c = currentCard; if(!c) return;
+  syncEquippedRegistry();
   var gear = gearOf(c);
   document.getElementById("pickTitle").textContent = "Equipar em " + c.nome;
   document.getElementById("pickSub").innerHTML =
@@ -2289,6 +2341,7 @@ function renderPicker(){
       '<button class="unequip-btn" id="pickUnequip" type="button">Desequipar</button></div>';
     document.getElementById("pickUnequip").addEventListener("click", function(){
       delete gear[pickSlot];
+      syncEquippedRegistry();
       closePicker(); renderGear(c); refreshCardTiles();
       showToast(cur.name + " desequipado de " + c.nome);
     });
@@ -2314,22 +2367,33 @@ function renderPicker(){
     .sort(function(a, b){ return (a.it.rar - b.it.rar) || ((a.it.base ? 1 : 0) - (b.it.base ? 1 : 0)); })
     .forEach(function(x){
       var it = x.it, r = EQ.RARITIES[it.rar], isEq = curIdx === x.idx;
+      var livre = EQ.freeQty(it), podeEquipar = isEq || livre > 0;
       var card = document.createElement("button");
-      card.className = "eq-card" + (isEq ? " is-equipped" : "") + (EQ.effectiveUnlocked(it) ? "" : " locked");
+      card.className = "eq-card" + (isEq ? " is-equipped" : "") + (podeEquipar ? "" : " locked");
       card.style.setProperty("--rc", r.color);
-      card.setAttribute("aria-label", EQ.effectiveUnlocked(it)
-        ? (isEq ? "Equipado: " : "Equipar ") + it.name + ", " + r.name + ", " + bonusText(it)
-        : "Bloqueado: " + it.name + ", " + r.name + ". " + EQ.unlockHintText(it));
+      card.setAttribute("aria-label", podeEquipar
+        ? (isEq ? "Equipado: " : "Equipar ") + it.name + ", " + r.name + ", mochila " + EQ.qty(it) + ", " + bonusText(it)
+        : EQ.qty(it) > 0
+          ? it.name + ": todas as " + EQ.qty(it) + " instância(s) já equipadas em " + EQ.equippedNames(it).join(", ") + ". Ganhe duplicata em baú, loja ou recompensa para equipar em outro personagem."
+          : "Sem instância na mochila: " + it.name + ", " + r.name + ". " + EQ.unlockHintText(it));
       card.innerHTML = (isEq ? '<span class="equipped-tag">Equipado</span>' : "") +
         '<span class="art"><img src="' + it.img + '" alt="" loading="lazy">' +
-          (EQ.effectiveUnlocked(it) ? "" : '<span class="lockov">' + LOCK_SVG + '</span>') + '</span>' +
+          (podeEquipar ? "" : '<span class="lockov">' + LOCK_SVG + '</span>') + '</span>' +
         '<span class="nm">' + it.name + '</span>' +
-        '<span class="rr">' + r.name + (it.alpha ? " · Testador Alpha 0.1.0" : it.base ? " · Especial" : "") + (EQ.effectiveUnlocked(it) ? "" : " · Bloqueado") + '</span>' +
+        '<span class="rr">' + r.name + (it.alpha ? " · Testador Alpha 0.1.0" : it.base ? " · Especial" : "") +
+          (EQ.qty(it) > 0 ? " · Mochila ×" + EQ.qty(it) + (livre ? " (" + livre + " livre)" : " (tudo equipado)")
+            : EQ.poolUnlocked(it) ? " · No pool" : " · Bloqueado") + '</span>' +
         '<span class="pick-bonus">' + bonusText(it) + '</span>';
       card.addEventListener("click", function(){
-        if(!EQ.effectiveUnlocked(it)){ showToast("Bloqueado — " + EQ.unlockHintText(it)); return; }
+        if(!podeEquipar){
+          showToast(EQ.qty(it) > 0
+            ? it.name + " já está equipado em " + EQ.equippedNames(it).join(", ") + " — ganhe uma duplicata em baú/loja/recompensa para usar em outro personagem"
+            : "Sem instância na mochila — " + EQ.unlockHintText(it));
+          return;
+        }
         if(isEq){ closePicker(); return; }
         gear[pickSlot] = x.idx;
+        syncEquippedRegistry();
         closePicker(); renderGear(c); refreshCardTiles();
         showToast(it.name + " equipado em " + c.nome);
       });
@@ -2407,7 +2471,7 @@ function renderUpgrade(c){
   btn.innerHTML = st.max ? "Nível máximo"
     : !c.unlocked ? "Desbloqueie para melhorar"
     : "▲ Melhorar para o Nv. " + (c.nivel + 1) +
-      ' <img src="assets/ryo.webp" alt="">' + fmtUp(cost.ryo);
+      ' <img src="assets/ryo.webp?v=2026.12.16.6" alt="">' + fmtUp(cost.ryo);
   btn.setAttribute("aria-label", st.can
     ? "Melhorar " + c.nome + " para o nível " + (c.nivel + 1) + " gastando " +
       cost.copias + " cópias e " + fmtUp(cost.ryo) + " Ryōs de Ouro"
@@ -2558,13 +2622,16 @@ function openCard(c){
     c.god
       ? "Carta <b>GOD</b> bloqueada — <b>em breve</b> no Animex Royal VAlpha Fechada. A estrutura de batalha dela já está definida no código (tipo, movimento, alvo e habilidade), com números provisórios: ela entra em campo quando o modelo 3D ficar pronto. Por enquanto não entra no <b>baralho</b>, não cai em <b>baús</b> nem aparece na <b>loja</b>."
       : (!c.unlocked && future)
-      ? "Carta bloqueada — ela é da <b>"+ar.tag+" · "+ar.nome+"</b> e desbloqueia com <b>"+
-        ar.min.toLocaleString("pt-BR")+" troféus</b>. Antes disso ela não cai em baú nem aparece na loja."
+      ? "Desbloqueia na <b>"+ar.tag+" · "+ar.nome+"</b> · <b>"+
+        ar.min.toLocaleString("pt-BR")+" troféus</b>."
       : !c.unlocked
-        ? "Arena alcançada! Esta carta já pode vir abrindo <b>baús</b> ou comprando na <b>loja</b>."
+        ? "No pool — baús e loja."
         : (future
-          ? "Carta do <b>baralho inicial</b>. Novas cópias dela vêm quando você alcançar a <b>"+
-            ar.tag+" · "+ar.nome+"</b> ("+ar.min.toLocaleString("pt-BR")+" troféus)."
+          ? ((window.__INITIAL_DECK||[]).indexOf(c.id) >= 0
+              ? "Carta do <b>baralho inicial</b>. Novas cópias no pool vêm na <b>"+
+                ar.tag+" · "+ar.nome+"</b>."
+              : "Carta já na sua coleção por recompensa/save antigo. Novas cópias no pool vêm quando você alcançar a <b>"+
+                ar.tag+" · "+ar.nome+"</b> ("+ar.min.toLocaleString("pt-BR")+" troféus).")
           : c.classe==="Poder"
             ? "Poder pronto para o baralho. Toque em <b>Baralho</b> para montar sua estratégia."
             : gearSystemLocked()
@@ -2598,27 +2665,27 @@ function tile(c, opts){
     ? c.nome+", carta GOD, "+c.classe+", custo "+c.custo+
       ", bloqueada, em breve. Toque para conhecer a história."
     : c.nome+", "+r.nome+", "+c.classe+", custo "+c.custo+
-      ", carta da Arena "+c.arena+", nível máximo "+maxLevel(c)+
+      ", carta de "+arenaCardLabel(c)+", nível máximo "+maxLevel(c)+
       (c.unlocked?", desbloqueada, nível "+c.nivel+" de "+maxLevel(c)+", "+
           c.copias+" cópias"+(cost?" de "+cost.copias+" para melhorar":"")+
           (ready?", pronta para melhorar":maxed?", nível máximo":"")
-        : future?", bloqueada, desbloqueia na Arena "+c.arena
+        : future?", bloqueada, entra no pool em "+arenaCardLabel(c)
         :", bloqueada, já pode vir em baús e na loja"));
   b.innerHTML='<span class="frame"><img src="'+c.img+'" alt="" loading="lazy">'+
     (!c.unlocked?'<span class="lockov">'+(c.god?GOD_LOCK_SVG:LOCK_SVG)+'</span>':'')+
     (ready?'<span class="up-ready">▲ Melhorar</span>':'')+
     (c.god?'<span class="god-badge">EM BREVE</span>'
       :c.unlocked?'<span class="lvl">Nv. '+c.nivel+'/'+maxLevel(c)+(maxed?' MAX':'')+'</span>'
-      :'<span class="arena-badge">Arena '+c.arena+'</span>')+
+      :'<span class="arena-badge">'+arenaCardLabel(c)+'</span>')+
     (gearCount(c)?'<span class="eqbadge">Eq. '+gearCount(c)+'/6</span>':'')+'</span>'+
     '<span class="meta">'+c.nome+'<small>'+r.nome+' · '+c.custo+' de Mana Sakura</small>'+
     (c.unlocked
       ? '<span class="copy-progress" aria-hidden="true"><i style="width:'+pct+'%"></i></span>'+
         '<small class="copy-label">'+(maxed?"Nível máximo · ×"+c.copias+" guardadas"
-          :"×"+c.copias+"/"+cost.copias+" cópias · Arena "+c.arena)+'</small>'
+          :"×"+c.copias+"/"+cost.copias+" cópias · "+arenaCardLabel(c))+'</small>'
       : '<small class="arena-tag">'+(c.god?((CARD_LORE[c.id]||{}).titulo||"Em breve")
-          :future?"Desbloqueia na Arena "+c.arena
-          :"Arena "+c.arena+" alcançada")+'</small>')+'</span>';
+          :future?"Entra no pool em "+arenaCardLabel(c)
+          :arenaCardLabel(c)+" · no pool")+'</small>')+'</span>';
   b.addEventListener("click",function(){ (opts.onTap||openCard)(c); });
   return b;
 }
@@ -2670,7 +2737,7 @@ function renderCards(){
 }
 
 /* aba Baralho: 8 espaços, troca por toque */
-var deck = CARDS.slice(0,4).map(function(c){ return c.id; });
+var deck = (window.__INITIAL_DECK||[]).slice(0,8);
 var selDeck=-1, selAvail=null;
 function renderDeck(){
   var dg=document.getElementById("deckGrid"); dg.innerHTML="";
@@ -2684,8 +2751,7 @@ function renderDeck(){
       else { selDeck=(selDeck===i?-1:i); renderDeck(); }
     }}));
   });
-  /* espaços vazios: mostram as cartas da próxima arena, bloqueadas
-     (no tutorial o baralho inicial já é o da Arena 1) */
+  /* espaços vazios (só se o save antigo tinha menos de 8): próxima arena */
   var nextArenaNum=Math.max(1,playerArena())+1;
   var nextIds=((window.__ARENA_CARDS||{})[nextArenaNum]||[]);
   for(var slot=deck.length; slot<8; slot++){
@@ -2695,7 +2761,7 @@ function renderDeck(){
     empty.setAttribute("aria-label","Espaço vazio do baralho. Desbloqueie cartas subindo de arena para completar o baralho.");
     empty.innerHTML='<span class="frame">'+(nid
       ? '<img src="assets/carta/'+nid+'.webp" alt="" loading="lazy"><span class="lockov">'+LOCK_SVG+'</span>'
-      : '<img src="assets/carta/ayumi.webp" alt="" loading="lazy" style="opacity:0"><span class="lockov">'+LOCK_SVG+'</span>')+
+      : '<img src="assets/carta/ayumi.webp?v=2026.12.16.6" alt="" loading="lazy" style="opacity:0"><span class="lockov">'+LOCK_SVG+'</span>')+
       '<span class="arena-badge">'+(nextArenaNum<=10?'Arena '+nextArenaNum:'Vazio')+'</span></span>'+
       '<span class="meta">Espaço vazio<small>Suba de arena</small>'+
       '<small class="arena-tag">para completar o baralho</small></span>';
@@ -2705,7 +2771,7 @@ function renderDeck(){
           (playerArena()===0 ? "feche a trilha do tutorial, chegue à Arena 1 e depois suba para a Arena "+nextArenaNum
                              : "suba para a Arena "+nextArenaNum) +
           " e desbloqueie as cartas dela em baús e na loja"
-        : "Baralho com "+deck.length+"/8 cartas — desbloqueie cartas em baús e na loja");
+        : "Baralho com "+deck.length+"/8 cartas — ganhe cartas em baús e na loja");
     });
     dg.appendChild(empty);
   }
@@ -2718,7 +2784,7 @@ function renderDeck(){
     : "Toque numa carta do baralho e depois numa disponível para trocar.";
   var av=document.getElementById("deckAvail"); av.innerHTML="";
   var rest=CARDS.filter(function(c){ return c.unlocked&&deck.indexOf(c.id)<0; });
-  if(!rest.length) av.innerHTML='<p class="eq-empty">Todas as suas cartas desbloqueadas já estão no baralho. Suba de arena para liberar o próximo conjunto de 4 cartas.</p>';
+  if(!rest.length) av.innerHTML='<p class="eq-empty">Sem cartas fora do baralho.</p>';
   rest.forEach(function(c){
     av.appendChild(tile(c,{sel:selAvail===c.id,onTap:function(){
       if(selDeck>=0){ swap(selDeck,c.id); }
@@ -2746,15 +2812,17 @@ function refreshCounts(){
   var total=CARDS.filter(function(c){ return c.unlocked; }).length;
   document.getElementById("unlockCount").textContent=total+" / 46";
   document.getElementById("unlockBar").style.width=Math.round(total/46*100)+"%";
-  SUBS.cartas="Cartas desbloqueadas "+total+"/46";
+  SUBS.cartas="Cartas na coleção "+total+"/46";
   var pa=playerArena(), ar=arenaOf({arena:pa}), nxt=(window.__ARENAS||[])[pa+1];
   var info=document.getElementById("colArenaInfo");
+  var nextCardArena=null;
+  for(var na=pa+1;na<=10;na++){ if((((window.__ARENA_CARDS||{})[na]||[]).length)){ nextCardArena=na; break; } }
+  var nextCardData=nextCardArena===null?null:(window.__ARENAS||[])[nextCardArena];
   if(info) info.innerHTML=pa===0
-    ? "Você está na <b>ARENA TUTORIAL · Academia</b> com o baralho inicial da Arena 1. "+
-      "Feche a trilha de recompensas do tutorial (5 marcos) para chegar à <b>ARENA 1 · Reino das Cerejeiras</b>."
-    : "Você está na <b>"+ar.tag+" · "+ar.nome+"</b>: baús e loja só trazem cartas das arenas alcançadas."+
-      (nxt?" Subindo para a <b>"+nxt.tag+" · "+nxt.nome+"</b> ("+nxt.min.toLocaleString("pt-BR")+
-        " troféus), 4 cartas novas entram no jogo.":" Você alcançou a arena máxima: todas as 40 cartas das arenas podem vir. As 6 cartas GOD chegam em breve.");
+    ? "<b>Arena Tutorial</b> · 8 cartas iniciais"
+    : "<b>"+ar.tag+" · "+ar.nome+"</b>"+
+      (nextCardData?" · próximas cartas na <b>"+nextCardData.tag+"</b>"
+        :" · todas as 40 cartas liberadas");
   var sub=document.getElementById("colSub");
   var cartasOn=document.getElementById("pane-cartas").classList.contains("on");
   if(sub && cartasOn) sub.textContent=SUBS.cartas;
@@ -2814,9 +2882,12 @@ if (window.__SAVE) window.__SAVE.register("colecao", {
       Object.keys(s).forEach(function(k){ if (s[k] !== undefined){ o[k] = s[k]; n++; } });
       if (n) g[id] = o;
     });
-    var it = [];
-    EQ.ITEMS.forEach(function(x, i){ if (x.unlocked) it.push(i); });
-    return { c:c, d:deck.slice(), g:g, i:it };
+    var it = [], q = {};
+    EQ.ITEMS.forEach(function(x, i){
+      if (EQ.qty(x) > 0){ it.push(i); q[i] = EQ.qty(x); }
+    });
+    /* q = mochila (instâncias); i mantido p/ compatibilidade antiga */
+    return { c:c, d:deck.slice(), g:g, i:it, q:q, eqInit:EQ.initialGranted ? 1 : 0 };
   },
   set: function(d){
     var U = window.__SAVE.util;
@@ -2827,30 +2898,58 @@ if (window.__SAVE) window.__SAVE.register("colecao", {
       x.copias = Math.round(U.num(e[1], x.copias, 0, 1e9));
       x.nivel = Math.round(U.num(e[2], 1, 1, maxLevel(x) || 1));
     });
-    if (Array.isArray(d.i)){
-      EQ.ITEMS.forEach(function(x){ x.unlocked = false; });
-      d.i.forEach(function(i){ if (typeof i === "number" && EQ.ITEMS[i]) EQ.ITEMS[i].unlocked = true; });
+    /* Migração segura da mochila:
+       - save novo: q[idx]=quantidade de instâncias;
+       - save antigo: i[] era só "desbloqueado" -> vira 1 instância;
+       - item equipado em N personagens no save antigo ganha qty>=N,
+         para ninguém perder equipamento nem ficar com instância fantasma. */
+    EQ.ITEMS.forEach(function(x){ x.qty = 0; x.unlocked = false; });
+    if (U.isObj(d.q)){
+      Object.keys(d.q).forEach(function(k){
+        var idx = Number(k);
+        if (EQ.ITEMS[idx]) EQ.ITEMS[idx].qty = Math.round(U.num(d.q[k], 0, 0, 1e6));
+      });
+    } else if (Array.isArray(d.i)){
+      d.i.forEach(function(i){
+        if (typeof i === "number" && EQ.ITEMS[i]) EQ.ITEMS[i].qty = Math.max(1, EQ.ITEMS[i].qty);
+      });
     }
+    EQ.initialGranted = d.eqInit === 1 || (!U.isObj(d.q) && Array.isArray(d.i) && d.i.length > 0);
     if (U.isObj(d.g)){
-      var ng = {};
+      var ng = {}, need = {};
       Object.keys(d.g).forEach(function(id){
         if (!byId[id] || !U.isObj(d.g[id])) return;
         var o = {};
         GEAR_SLOTS.forEach(function(s){
           var idx = d.g[id][s.id], it = (typeof idx === "number") ? EQ.ITEMS[idx] : null;
-          if (it && it.unlocked && (it.slot === s.id || it.base === s.id)) o[s.id] = idx;
+          if (it && (it.slot === s.id || it.base === s.id)){
+            o[s.id] = idx;
+            need[idx] = (need[idx] || 0) + 1;
+          }
         });
         ng[id] = o;
       });
       equippedByCard = ng;
+      Object.keys(need).forEach(function(idx){
+        if (EQ.ITEMS[idx]) EQ.ITEMS[idx].qty = Math.max(EQ.ITEMS[idx].qty, need[idx]);
+      });
     }
+    EQ.ITEMS.forEach(function(x){ x.unlocked = EQ.qty(x) > 0; });
+    syncEquippedRegistry();
     if (Array.isArray(d.d)){
       var nd = [];
       d.d.forEach(function(id){
         if (byId[id] && byId[id].unlocked && nd.indexOf(id) < 0 && nd.length < 8) nd.push(id);
       });
       if (nd.length){ deck.length = 0; nd.forEach(function(id){ deck.push(id); }); }
+      /* migração: completa até 8 com cartas iniciais já possuídas, sem tirar nada */
+      (window.__INITIAL_DECK||[]).forEach(function(id){
+        if (deck.length < 8 && deck.indexOf(id) < 0 && byId[id] && byId[id].unlocked) deck.push(id);
+      });
     }
+    (window.__INITIAL_DECK||[]).forEach(function(id){
+      if (byId[id] && !byId[id].unlocked){ byId[id].unlocked = true; byId[id].copias = Math.max(1, byId[id].copias); }
+    });
     selDeck = -1; selAvail = null;
     EQ.refresh();
     refreshAllCards();
@@ -2917,8 +3016,10 @@ var CARD_RARITIES = {
       equip:{ chance:80, raridades:{ 3:45, 4:40, 5:15 } } },
     { id:"diario", nome:"Baú Diário", img:"assets/bau-diario.webp", cor:"#ff7eb6", diario:true, cartas:3,
       ess:{ chance:65, qtd:[25,60] } },
-    /* Bau Alpha: recompensa da 1a fase do tutorial, FECHADO e com a
-       mesma animacao de abertura dos outros baus. Conteudo FIXO (sem
+    /* Bau Alpha: ESCONDIDO no codigo para uma aba futura -- por
+       enquanto nada entrega esse bau (nem tutorial inicial, nem
+       trilha, nem loja). FECHADO e com a mesma animacao de abertura
+       dos outros baus quando a aba dele existir. Conteudo FIXO (sem
        probabilidade): carta da Ayumi, Ryos, Cristal, o banner dos 3
        personagens (Sakura, Kenji e Ayumi) e o Fone Alpha Ultra com
        selo de testador, direto pro inventario e fora do catalogo. */
@@ -2964,21 +3065,24 @@ var CARD_RARITIES = {
   /* Bau Diario: raridade das cartas conforme a arena do jogador
      (indice 1 = Arena 1 ... 10 = Arena 10). Trofeus baixos: cartas
      comuns/raras; subindo de arena, as raridades possiveis aumentam. */
+  /* régua: Sakura/Hina/Teleporte na Arena 1; carta nova Rara Arena 2+,
+     Épica 3+, Lendária 7+, Mítica 8+ (no tutorial só Comum no pool) */
   var DIARIO_PESOS = {
+    0:{ comum:70, rara:30 },
     1:{ comum:70, rara:30 },
-    2:{ comum:50, rara:45, epica:5 },
-    3:{ comum:35, rara:50, epica:14, lendaria:1 },
-    4:{ comum:20, rara:50, epica:27, lendaria:3 },
-    5:{ rara:45, epica:42, lendaria:12, mitica:1 },
-    6:{ rara:35, epica:45, lendaria:17, mitica:3 },
-    7:{ rara:25, epica:48, lendaria:22, mitica:5 },
-    8:{ epica:50, lendaria:40, mitica:10 },
-    9:{ epica:42, lendaria:45, mitica:13 },
-    10:{ epica:35, lendaria:47, mitica:18 }
+    2:{ comum:55, rara:45 },
+    3:{ comum:35, rara:45, epica:20 },
+    4:{ comum:20, rara:45, epica:35 },
+    5:{ rara:45, epica:55 },
+    6:{ rara:38, epica:62 },
+    7:{ rara:25, epica:43, lendaria:32 },
+    8:{ epica:45, lendaria:40, mitica:15 },
+    9:{ epica:40, lendaria:42, mitica:18 },
+    10:{ epica:35, lendaria:42, mitica:23 }
   };
   function diarioInfo(){
     var pl = window.__player ? window.__player() : { trofeus:20, arena:1, arenaTag:"ARENA 1", arenaNome:"Reino das Cerejeiras" };
-    var arena = Math.max(1, Math.min(10, pl.arena));
+    var arena = Math.max(0, Math.min(10, pl.arena));
     return { jogador:pl, arena:arena, pesos:DIARIO_PESOS[arena],
       moedas:[100 + arena*40, 200 + arena*70],
       gemas:[2 + arena, 5 + arena*2] };
@@ -3018,6 +3122,9 @@ function renderWallet(bump){
 
 var current = null, currentTitle = "", rewards = [], step = 0, phase = "idle", timers = [];
 var currentSlot = -1, currentOnce = false;
+/* oferta especial da loja: arte/cor do pacote e Ryōs fixos do pacote,
+   abertos na mesma animação do baú de dentro (sem mexer no baú base) */
+var currentImg = "", currentCor = "", currentExtraRyo = 0;
 function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
 function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
 
@@ -3033,8 +3140,21 @@ function drawRarity(pesos){
    superior nunca cai antes de subir; a garantia do baú vale até a
    maior raridade que já existe nas arenas alcançadas. */
 function playerArenaIdx(){
-  var pl = window.__player ? window.__player() : { arena:1 };
-  return Math.max(1, Math.min(10, pl.arena));
+  var pl = window.__player ? window.__player() : { arena:0 };
+  return Math.max(0, Math.min(10, pl.arena));
+}
+function equipPool(rar){
+  if (window.__syncArenaGear) window.__syncArenaGear();
+  /* só entra no sorteio item liberado no pool pela arena alcançada;
+     especial de arena entra junto, passe/alpha nunca. Duplicata é
+     permitida e vira outra instância na mochila. */
+  for (var r = rar; r >= 0; r--){
+    var pool = window.__EQ.ITEMS.filter(function(it){
+      return it.rar === r && window.__EQ.poolUnlocked(it);
+    });
+    if (pool.length) return pool;
+  }
+  return [];
 }
 function cardReached(c){
   var a = (window.__CARD_ARENA || {})[c.id];
@@ -3072,14 +3192,15 @@ function rollEquipChestRewards(ch){
   var seen = {};
   for (var i = 0; i < total; i++){
     var rar = Number(drawRarity(ec.raridades));
-    var pool = window.__EQ.ITEMS.filter(function(it){ return !it.base && it.rar === rar; });
+    var pool = equipPool(rar);
     var fresh = pool.filter(function(it){ return !seen[it.name]; });
     if (fresh.length) pool = fresh;
-    var locked = pool.filter(function(it){ return !it.unlocked; });
-    if (locked.length) pool = locked;
+    var semInstancia = pool.filter(function(it){ return window.__EQ.qty(it) < 1; });
+    if (semInstancia.length) pool = semInstancia;
     var item = pool[Math.floor(Math.random()*pool.length)];
-    list.push({ tipo:"equipamento", item:item,
-      novo:!item.unlocked && !seen[item.name], repetido:!!seen[item.name] });
+    list.push({ tipo:"equipamento", item:item, granted:false,
+      novo:window.__EQ.qty(item) < 1 && !seen[item.name],
+      repetido:!!seen[item.name] || window.__EQ.qty(item) > 0 });
     seen[item.name] = true;
   }
   /* moedas e essência primeiro; equipamentos do mais comum ao mais raro */
@@ -3100,7 +3221,7 @@ function rollAlphaRewards(){
     novo: !info || !info.copias, copiasDepois:(info ? info.copias : 0) + 1, granted:false });
   list.push({ tipo:"banner", bannerId:"banner-animex-royal",
     nome:"AnimeX Royal", img:"assets/banners/banner-animex-royal.webp", granted:false });
-  if (fone) list.push({ tipo:"equipamento", item:fone, novo:!fone.unlocked, alpha:true });
+  if (fone) list.push({ tipo:"equipamento", item:fone, novo:window.__EQ.qty(fone) < 1, alpha:true, granted:false });
   return list;
 }
 function rollRewards(ch){
@@ -3159,11 +3280,13 @@ function rollEquipment(ch){
   if (window.__EQ.systemUnlocked && !window.__EQ.systemUnlocked()) return null;
   if (Math.random()*100 >= ch.equip.chance) return null;
   var rar = Number(drawRarity(ch.equip.raridades));
-  var pool = window.__EQ.ITEMS.filter(function(it){ return !it.base && it.rar === rar; });
-  var locked = pool.filter(function(it){ return !it.unlocked; });
-  if (locked.length) pool = locked;
+  var pool = equipPool(rar);
+  if (!pool.length) return null;
+  var semInstancia = pool.filter(function(it){ return window.__EQ.qty(it) < 1; });
+  if (semInstancia.length) pool = semInstancia;
   var item = pool[Math.floor(Math.random()*pool.length)];
-  return { tipo:"equipamento", item:item, novo:!item.unlocked };
+  return { tipo:"equipamento", item:item, granted:false,
+    novo:window.__EQ.qty(item) < 1, repetido:window.__EQ.qty(item) > 0 };
 }
 function equipChipsHtml(raridades){
   return Object.keys(raridades).map(function(r){
@@ -3186,10 +3309,10 @@ function cardChipsHtml(pesos){
 function arenaPoolNote(){
   var pl = window.__player ? window.__player() : { arena:1, arenaTag:"ARENA 1", arenaNome:"Reino das Cerejeiras" };
   if (pl.arena === 0)
-    return 'No tutorial os baús trazem as cartas do <b>baralho inicial</b>. ' +
-      'Fechar a trilha do tutorial (5 marcos) libera a <b>Arena 1 · Reino das Cerejeiras</b>.';
+    return 'No tutorial os baús trazem as <b>Comuns</b>. ' +
+      'A <b>Arena 1 · Reino das Cerejeiras</b> libera <b>Sakura, Hina e Teleporte</b> no pool.';
   return 'As cartas vêm só das arenas alcançadas (até a <b>' + pl.arenaTag + ' · ' +
-    pl.arenaNome + '</b>). Subindo de arena, 4 cartas novas entram nos baús.';
+    pl.arenaNome + '</b>). Subindo de arena, as cartas dela entram no pool dos baús (sem entregar cópia direto).';
 }
 function arenaChip(){
   var pl = window.__player ? window.__player() : { arena:1, arenaTag:"ARENA 1" };
@@ -3292,23 +3415,39 @@ function startOpening(ch, title, opts){
   current = ch; currentTitle = title || ch.nome;
   currentSlot = opts && typeof opts.slot === "number" ? opts.slot : -1;
   currentOnce = !!(opts && (opts.once || currentSlot >= 0)) || !!ch.diario;
+  currentImg = opts && opts.img ? opts.img : ch.img;
+  currentCor = opts && opts.cor ? opts.cor : ch.cor;
+  /* extraRyo já caiu na carteira na compra (regra antiga do pacote);
+     aqui ele só entra no ouro exibido na abertura, sem creditar 2x */
+  currentExtraRyo = opts && opts.extraRyo > 0 ? Math.round(opts.extraRyo) : 0;
   $("chestAgain").style.display = currentOnce ? "none" : "";
   rewards = rollRewards(ch);
+  if (currentExtraRyo > 0){
+    /* Ryōs fixos do pacote entram junto do ouro do baú, num pop só */
+    var ryoReward = rewards.filter(function(r){ return r.tipo === "ryo"; })[0];
+    if (ryoReward){
+      ryoReward.valor += currentExtraRyo;
+      ryoReward.pacoteExtra = currentExtraRyo;
+    } else {
+      rewards.unshift({ tipo:"ryo", valor:currentExtraRyo, pacoteExtra:currentExtraRyo });
+    }
+  }
   step = 0; phase = "waiting";
   var stage = $("chestStage");
-  stage.style.setProperty("--c", ch.cor);
+  stage.style.setProperty("--c", currentCor);
   stage.className = "chest-stage on";
   $("chestTitle").textContent = currentTitle;
   var hint = $("chestHint");
   hint.textContent = "Toque no baú para abrir!";
   hint.className = "chest-hint pulse";
   $("chestZone").style.display = "grid";
-  $("bigChestImg").src = ch.img;
+  $("bigChestImg").src = currentImg;
   $("bigChestImg").alt = currentTitle;
   $("bigChest").setAttribute("aria-label", "Abrir o " + currentTitle);
+  /* sem painel de explicacao/chances na abertura: so o bau para tocar */
   var chances = $("chestChances");
-  chances.innerHTML = chancesHtml(ch);
-  chances.style.display = "block";
+  chances.innerHTML = "";
+  chances.style.display = "none";
   $("rewardZone").className = "reward-zone";
   $("chestSummary").className = "chest-summary";
   document.body.style.overflow = "hidden";
@@ -3357,7 +3496,7 @@ $("bigChest").addEventListener("click", function(){
     currentSlot = -1;
     var flash = $("chestFlash");
     flash.classList.remove("go"); void flash.offsetWidth; flash.classList.add("go");
-    burstParticles(current.cor);
+    burstParticles(currentCor);
     later(function(){
       $("chestZone").style.display = "none";
       $("chestChances").style.display = "none";
@@ -3403,6 +3542,8 @@ function showReward(){
       '<div class="reward-pop">' +
         '<img class="currency-icon" src="assets/' + (isRyo ? "ryo" : "cristal") + '.webp" alt="' + (isRyo ? "Ryō de Ouro" : "Cristal") + '">' +
         '<div class="reward-amount"><span class="num">+0</span><small>' + (isRyo ? "Ryōs de Ouro" : "Cristais") + "</small></div>" +
+        (r.pacoteExtra ? '<div class="reward-sub">Inclui <b>+' + fmt(r.pacoteExtra) +
+          " Ryōs</b> fixos do pacote</div>" : "") +
       "</div>";
     countUp(slot.querySelector(".num"), r.valor);
     burstParticles(isRyo ? "#ffc93c" : "#ff7eb6");
@@ -3430,7 +3571,7 @@ function showReward(){
     var bonus = window.__EQ.bonusRows(it).map(function(b){
       return "<b>+" + b.val + b.suffix + "</b> " + b.label;
     }).join(" · ");
-    if (!it.unlocked){ it.unlocked = true; window.__EQ.refresh(); }
+    if (!r.granted){ r.granted = true; window.__EQ.grant(it, 1); }
     if (it.alpha){
       window.__alphaUnlocks = window.__alphaUnlocks || { banner:false, fone:false };
       window.__alphaUnlocks.fone = true;
@@ -3450,11 +3591,10 @@ function showReward(){
               ? ' (os equipamentos liberam no <b>marco 3</b> do tutorial — ele já fica guardado pra você).'
               : '.') + '</div>'
           : r.novo
-          ? '<div class="novo-tag">NOVO EQUIPAMENTO DESBLOQUEADO!</div>' +
-            '<div class="reward-sub">Já está na Coleção, na aba Equipamentos — equipe na carta do personagem.</div>'
-          : r.repetido
-            ? '<div class="reward-sub">Item repetido neste baú — ele já entrou na sua Coleção.</div>'
-            : '<div class="reward-sub">Você já tinha este equipamento desbloqueado.</div>') +
+          ? '<div class="novo-tag">NOVO NA MOCHILA!</div>' +
+            '<div class="reward-sub">Instância ×' + window.__EQ.qty(it) + ' na mochila — equipe na carta do personagem.</div>'
+          : '<div class="novo-tag">DUPLICATA NA MOCHILA ×' + window.__EQ.qty(it) + '!</div>' +
+            '<div class="reward-sub">Outra instância: agora dá para equipar em outro personagem também.</div>') +
       "</div>";
     later(function(){ burstParticles(erar.color); }, 350);
   } else {
@@ -3500,6 +3640,7 @@ function showSummary(){
       banners.push(r);
     }
     else if (r.tipo === "equipamento"){
+      if (!r.granted){ r.granted = true; window.__EQ.grant(r.item, 1); }
       if (r.item.alpha){
         window.__alphaUnlocks = window.__alphaUnlocks || { banner:false, fone:false };
         window.__alphaUnlocks.fone = true;
@@ -3511,17 +3652,15 @@ function showSummary(){
       cards.push(r);
     }
   });
-  wallet.ryo += ryo; wallet.cristal += cristal;
+  wallet.ryo += ryo - currentExtraRyo; wallet.cristal += cristal;
   renderWallet(true);
   /* essência de pet: veio do sorteio de porcentagem do baú (rollEssencia) */
   if (essGanho > 0 && window.__addEssencia) window.__addEssencia(essGanho);
   /* garante o desbloqueio mesmo pulando direto para o resumo */
-  var unlockedNew = false;
-  equips.forEach(function(r){ if (!r.item.unlocked){ r.item.unlocked = true; unlockedNew = true; } });
-  if (unlockedNew && window.__EQ) window.__EQ.refresh();
+  if (window.__EQ) window.__EQ.refresh();
   $("sumCurrency").innerHTML =
-    (ryo > 0 ? '<div class="pill gold"><img src="assets/ryo.webp" alt="Ryō de Ouro">+' + fmt(ryo) + "</div>" : "") +
-    (cristal > 0 ? '<div class="pill gem"><img src="assets/cristal.webp" alt="Cristal">+' + fmt(cristal) + "</div>" : "") +
+    (ryo > 0 ? '<div class="pill gold"><img src="assets/ryo.webp?v=2026.12.16.6" alt="Ryō de Ouro">+' + fmt(ryo) + "</div>" : "") +
+    (cristal > 0 ? '<div class="pill gem"><img src="assets/cristal.webp?v=2026.12.16.6" alt="Cristal">+' + fmt(cristal) + "</div>" : "") +
     (current && current.equipChest && ryo === 0
       ? '<div class="pill gold">Tudo em itens! ' + equips.length + " equipamentos, sem ouro</div>" : "") +
     (essGanho > 0

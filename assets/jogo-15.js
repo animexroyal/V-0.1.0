@@ -1,4 +1,3 @@
-
 /* ---------- Passe Sakura ----------
    Mecânica nova, sem alterar o lobby nem os sistemas existentes:
    ícone simples no lobby abre a aba; pétalas caindo só nela.
@@ -226,8 +225,8 @@ window.__closePasse = closePass;
 /* ---------- trilha ---------- */
 function rewardIcon(r){
   if (r.img) return '<img class="art' + (r.wide ? " wide" : "") + '" src="' + r.img + '" alt="" loading="lazy">';
-  if (r.type === "ryos") return '<img class="art" src="assets/ryo.webp" alt="" loading="lazy">';
-  if (r.type === "cristal") return '<img class="art" src="assets/cristal.webp" alt="" loading="lazy">';
+  if (r.type === "ryos") return '<img class="art" src="assets/ryo.webp?v=2026.12.16.6" alt="" loading="lazy">';
+  if (r.type === "cristal") return '<img class="art" src="assets/cristal.webp?v=2026.12.16.6" alt="" loading="lazy">';
   if (r.type === "carta") return '<span class="ico carta" style="--rc:' + RAR_COR[r.rar] + '"></span>';
   if (r.type === "essencia") return '<span class="ico essencia">✿</span>';
   if (r.type === "titulo") return '<span class="ico titulo">★</span>';
@@ -325,13 +324,19 @@ function addPetalas(amount){
 
 /* ---------- coletar: entrega de verdade nos sistemas do jogo ---------- */
 function grantCardCopies(r){
-  var arena = window.__player ? Math.max(1, window.__player().arena) : 1;
+  var arena = window.__player ? Math.max(0, window.__player().arena) : 0;
   var pool = [];
   var rar = window.__CARD_RARITY || {}, byArena = window.__ARENA_CARDS || {};
-  for (var a = 1; a <= arena; a++)
+  for (var a = 0; a <= arena; a++)
     (byArena[a] || []).forEach(function(id){ if (rar[id] === r.rar) pool.push(id); });
-  if (!pool.length)
-    Object.keys(rar).forEach(function(id){ if (rar[id] === r.rar) pool.push(id); });
+  if (!pool.length){
+    /* raridade ainda fora do pool da arena: entrega a maior raridade
+       já liberada (nunca fura a régua Rara 2+/Épica 3+/Lendária 7+/Mítica 8+) */
+    var ordem = ["comum","rara","epica","lendaria","mitica"];
+    for (var oi = ordem.indexOf(r.rar) - 1; oi >= 0 && !pool.length; oi--)
+      for (var a2 = 0; a2 <= arena; a2++)
+        (byArena[a2] || []).forEach(function(id){ if (rar[id] === ordem[oi]) pool.push(id); });
+  }
   if (!pool.length || !window.__grantCard) return r.name;
   var id = pool[Math.floor(Math.random() * pool.length)];
   var res = window.__grantCard(id, r.val || 1);
@@ -352,9 +357,9 @@ function grant(r){
     case "equip":
       if (window.__EQ){
         var it = window.__EQ.ITEMS.filter(function(x){ return x.name === r.name; })[0];
-        if (it){ it.unlocked = true; window.__EQ.refresh(); }
+        if (it) window.__EQ.grant(it, 1); /* recompensa = +1 instância na mochila */
       }
-      return r.name + " (Coleção › Equipamentos)";
+      return r.name + " (+1 na mochila)";
     case "avatar": unlocks.avatar = true; return r.name + " (catálogo de Avatares)";
     case "moldura": unlocks.frames[r.frameId] = true; return r.name + " (Perfil › Molduras)";
     case "banner": unlocks.banners[r.bannerId] = true; return r.name + " (Perfil › Banner)";
@@ -398,12 +403,11 @@ $("psGoFinal").addEventListener("click", function(){ scrollToRow(80); });
 
 /* ---------- detalhe ---------- */
 function defaultDesc(r){
-  if (r.type === "carta") return "Cópias de carta " + RAR_NAME[r.rar].toLowerCase() +
-    " pra melhorar suas cartas na Coleção. A carta sorteada é das arenas que você já alcançou. A raridade sobe conforme o nível e a trilha: comum no começo, rara no meio, épica roxa mais pra frente e lendária só no Premium.";
+  if (r.type === "carta") return "Carta " + RAR_NAME[r.rar].toLowerCase() + " das suas arenas.";
   if (r.type === "essencia") return "Essência de Pet é a comida dos pets — é um item só, sem comida separada. Alimenta e evolui qualquer pet, incluindo a Hanami.";
   if (r.type === "ryos") return "Ryōs de Ouro pra melhorar cartas e comprar na loja.";
   if (r.type === "cristal") return "Cristal de volta ao longo da trilha — ajuda a pagar o próximo passe.";
-  if (r.type === "bau") return "Abre clicando em cima do baú, igual aos outros. As chances seguem a raridade do baú e as cartas da sua arena.";
+  if (r.type === "bau") return "Baú das suas arenas.";
   return "";
 }
 function openDetail(track, lv){
@@ -416,8 +420,8 @@ function openDetail(track, lv){
   else if (r.type === "carta") body += '<div class="ps-detail-icon"><span class="ico" style="--rc:' + RAR_COR[r.rar] + '"></span></div>';
   else if (r.type === "essencia") body += '<div class="ps-detail-icon" style="font-size:64px">✿</div>';
   else if (r.type === "titulo") body += '<div class="ps-detail-icon" style="font-size:64px">★</div>';
-  else if (r.type === "ryos") body += '<img src="assets/ryo.webp" alt="Ryōs de Ouro">';
-  else if (r.type === "cristal") body += '<img src="assets/cristal.webp" alt="Cristal">';
+  else if (r.type === "ryos") body += '<img src="assets/ryo.webp?v=2026.12.16.6" alt="Ryōs de Ouro">';
+  else if (r.type === "cristal") body += '<img src="assets/cristal.webp?v=2026.12.16.6" alt="Cristal">';
   if (r.type === "moldura")
     body += '<span class="empty-note"><span class="sil">◯</span>centro vazio<br>entra o avatar escolhido</span>';
   body += "</div>";

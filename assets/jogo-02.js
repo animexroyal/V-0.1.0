@@ -1,4 +1,3 @@
-
 /* ---------- Save completo no aparelho (localStorage) ----------
    Uma chave só ("animex-royal-save-v1") guarda o progresso de todos os
    sistemas. Cada sistema se registra aqui com get() (o que salvar) e

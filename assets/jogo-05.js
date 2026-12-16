@@ -1,4 +1,3 @@
-
 (function(){
   var modes=document.getElementById("modes");
   function openModes(){

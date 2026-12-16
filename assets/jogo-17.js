@@ -1,4 +1,3 @@
-
 /* ---------- save: objetos globais (Baú Alpha, desbloqueios do passe, tutorial guiado) e carga final ----------
    Esta é a última coisa a rodar: todos os sistemas já se registraram. */
 (function(){
@@ -33,6 +32,7 @@
         });
       }
       window.__guidedTutorialDone = d.gt === true;
+      if (window.__renderLobby) window.__renderLobby();
     }
   }, 15);
   S.loadAll();

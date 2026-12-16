@@ -1,4 +1,3 @@
-
 /* ---------- perfil e configurações ----------
    Mantém as ideias do perfil antigo (viewProfile/openSettings): avatar
    trocável pelo ícone de editar sobre ele, nome editável, nível/XP,
@@ -24,7 +23,7 @@ var ICONS = {
   play:'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="#2563eb" stroke="#bae6fd" stroke-width="3"/><path d="M19 15l14 9-14 9z" fill="#fff"/></svg>',
   pct:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M38 8L10 40" stroke="#4ade80" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="14" r="7" fill="none" stroke="#4ade80" stroke-width="4.5"/><circle cx="34" cy="34" r="7" fill="none" stroke="#4ade80" stroke-width="4.5"/></svg>',
   tower:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 42V16l-3-8h8l2 5h10l2-5h8l-3 8v26z" fill="#a78bfa" stroke="#ddd6fe" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 42V32a4 4 0 0 1 8 0v10z" fill="#2a1450"/><circle cx="24" cy="22" r="3" fill="#ffc93c"/></svg>',
-  chest:'<img src="assets/bau-comum.webp" alt="">',
+  chest:'<img src="assets/bau-comum.webp?v=2026.12.16.6" alt="">',
   music:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V12l20-4v22" fill="none" stroke="#ff9ec7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="13" cy="37" r="6" fill="#ec4899" stroke="#fbcfe8" stroke-width="2.5"/><circle cx="33" cy="31" r="6" fill="#a855f7" stroke="#ddd6fe" stroke-width="2.5"/></svg>',
   vol:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 19v10h8l13 11V8L16 19z" fill="#38bdf8" stroke="#bae6fd" stroke-width="2.5" stroke-linejoin="round"/><path d="M34 17c3 4 3 10 0 14M38.5 13c5 6.5 5 15.5 0 22" fill="none" stroke="#7dd3fc" stroke-width="3.5" stroke-linecap="round"/></svg>',
   sfx:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 4L10 28h11l-3 16 18-26H24z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/></svg>',
@@ -38,7 +37,7 @@ var ICONS = {
    Texto unico, pronto para copiar e colar: o que aparece na folha e
    exatamente o que o botao Copiar coloca na area de transferencia. */
 var GAME_VERSION = "0.1.0";
-var PATCH_NOTES_010 = "🌸 ANIMEX ROYAL VALPHA FECHADA — VERSÃO 0.1.0 🌸\nNotas da versão (patch notes)\n\nA versão antiga era a 0.0.2, alpha aberta. Esta é a 0.1.0, alpha fechada.\n\nComparando com a 0.0.2 (alpha aberta) — que tinha 35 heróis, 5 poderes, 5 arenas e a campanha com 15 fases em 5 capítulos — a 0.1.0 (alpha fechada) chega com lobby novo, identidade própria e um monte de sistema novo. Tudo que foi adicionado e mudado está aqui:\n\n━━━━━━━━━━━━━━━━━━━━\n🏠 LOBBY NOVO E IDENTIDADE\n━━━━━━━━━━━━━━━━━━━━\n• Lobby totalmente novo, com identidade própria: roxo, rosa sakura e dourado.\n• A arena atual fica no centro do lobby, igual ao Clash Royale. Tocando nela, abre a Trilha de Troféus.\n• Logo novo (o desenho antigo, mais 3D e nas cores do HUD novo) na tela de carregamento, com barra rosa sakura de 5 segundos.\n• Menu inferior novo: Início, Pets, Coleção, História, Loja e Perfil.\n• Botões laterais no lobby: Baú Diário e Eventos.\n• Moedas com nome e arte próprios: Ryōs de Ouro e Cristal (a gema rosa lapidada).\n• O jogo agora se chama Animex Royal VAlpha Fechada, inclusive no arquivo baixado.\n• Dá para baixar/instalar o jogo como aplicativo, com ícone na tela inicial do aparelho.\n• Configurações com tela cheia, música (liga/desliga e volume) e volume dos efeitos de batalha.\n\n━━━━━━━━━━━━━━━━━━━━\n🌸 COMEÇO DO JOGO E TUTORIAL\n━━━━━━━━━━━━━━━━━━━━\n• Na primeira abertura (ou depois de apagar o progresso), a Ayumi pergunta: Pro Player ou Noob?\n• Quem escolhe Noob entra na batalha tutorial guiada, com a Ayumi explicando passo a passo (o jogo pausa enquanto ela explica).\n• Arena Tutorial (Academia) contra uma IA bem fraca, com trilha de recompensas de 5 marcos: Ryōs de Ouro, a Moldura da Academia no marco 3 e um Baú Comum no marco 5, que libera a Arena 1.\n• Jogador novo começa só com as 4 cartas da Arena 1 e com 0 de Essência de Pet.\n\n━━━━━━━━━━━━━━━━━━━━\n🏆 ARENAS E TRILHA DE TROFÉUS\n━━━━━━━━━━━━━━━━━━━━\n• De 5 arenas, agora são 11: a Arena Tutorial (Academia) + 10 arenas.\n• Arena 1 · Reino das Cerejeiras (0 troféus)\n• Arena 2 · Floresta Mística (300)\n• Arena 3 · Reino Vulcânico (700)\n• Arena 4 · Cidade Cyberpunk (1.200)\n• Arena 5 · Templo Celestial (1.800)\n• Arena 6 · Reino de Gelo Eterno (2.600)\n• Arena 7 · Deserto das Pirâmides Douradas (3.500)\n• Arena 8 · Ilha Pirata Tempestuosa (4.500)\n• Arena 9 · Abismo Submarino Luminoso (5.800)\n• Arena 10 · Trono do Dragão Sombrio (7.500)\n• Trilha de Troféus alongada até 10.000 troféus, com recompensas espaçadas e marcos vazios entre os prêmios, igual à trilha do Clash Royale.\n• Cada arena tem arte própria no lobby, na trilha e no campo de batalha (decoração rica nas bordas, centro jogável limpo, rio e pontes no tema da arena).\n• Arena bloqueada aparece com cadeado; ao subir de arena, libera as cartas, os pets, os equipamentos especiais e a moldura daquela arena.\n• Temporada das arenas de 15 dias: na virada, os troféus das arenas descem conforme a faixa (abaixo de 1.200 não desce). Só as arenas descem — Modo História, cartas, equipamentos e conquistas não resetam.\n• As torres sobem de nível junto com o jogador (XP = nível do jogador = nível das torres, até o nível 15), e a vida/dano base das torres também sobe conforme a arena. A IA joga equilibrada, no mesmo nível e na mesma arena.\n\n━━━━━━━━━━━━━━━━━━━━\n🃏 CARTAS: DE 40 PARA 46\n━━━━━━━━━━━━━━━━━━━━\n• Continuam os 35 heróis e os 5 poderes (40 cartas), agora com arte nova em pose de ação de batalha, fundo temático e moldura pela raridade (sem número, sem classe escrita, só o nome e o selo de custo de Mana Sakura).\n• NOVA raridade GOD: 6 cartas dos deuses (Sylvaris, Ignivar, Nerith, Ventara, Aurelion e Nocthar), com moldura celestial ciano-violeta-rosa, cadeado celestial e selo EM BREVE. Total: 46 cartas.\n• Cada arena libera seu conjunto de 4 cartas (40 cartas / 10 arenas), igual ao Clash Royale: carta de arena acima da sua fica bloqueada com cadeado, não cai em baú e não aparece comprável na loja. Ao subir de arena, o conjunto dela entra no sorteio dos baús e nas ofertas.\n• Raridades das cartas: Comum, Rara, Épica, Lendária, Mítica e GOD. Quanto maior a arena, mais raras as cartas do conjunto.\n• Alguns nomes foram trocados por nomes de anime: Daiki, Takeshi, Renji, Elina, Daisuke, Reo, Fumio, Reika, Yuki, Raito, Marin, Toma, Rin, Goro, Momo e Kai. O mestre lendário continua se chamando Gabriel, em homenagem ao criador do jogo.\n• Coleção nova e mais limpa: abas de Cartas, Baralho, Equipamentos e Catálogo, com botão Filtro (rosinha sakura) e botão ? com as informações e porcentagens dos baús.\n• Baralho de 8 cartas, montado tocando nas cartas da coleção.\n• Detalhe completo de cada carta, rolando para baixo: custo de Mana Sakura, vida, dano, velocidade, alcance, ritmo de ataque, tipo, movimento, alvo, forma de ataque/arma, habilidade, os 6 espaços de equipamento, botão Melhorar e a biografia do personagem na história.\n• Sistema de melhorar cartas: cópias + Ryōs de Ouro sobem o nível, com teto por raridade igual ao Clash Royale — Comum até 14, Rara até 12, Épica até 10, Lendária até 8, Mítica até 6 e GOD até 4. O nível aparece como selo sobre a arte da carta.\n\n━━━━━━━━━━━━━━━━━━━━\n👑 CARTAS GOD (EM BREVE)\n━━━━━━━━━━━━━━━━━━━━\nAs 6 cartas GOD já estão no jogo bloqueadas, com a estrutura de batalha definida no código (tipo, movimento, alvo, vida, dano, velocidade e habilidade, com números provisórios). Elas entram em campo quando os modelos 3D ficarem prontos — por enquanto não entram no baralho, não caem em baús e não aparecem na loja:\n• Sylvaris, a deusa árvore: construção enraizada, não anda e não ataca. Gera +1 de Mana Sakura a cada 7 segundos enquanto estiver de pé (dura até 42s).\n• Ignivar, o dragão: voador, cospe fogo em área. Atravessa o rio e as torres pelo céu; só quem alcança o céu (tropa à distância, voadora ou torre) acerta ele.\n• Ventara, a fênix: voadora e rápida, penas de vento e raio em área, cruzando o campo pelo céu.\n• Nerith, a baleia: foca só nas torres, ignora as tropas. Quando começa a bater numa torre, trava nela e não troca para outra até ela cair.\n• Aurelion, o kirin solar: papel provisório de tropa terrestre de alcance médio; habilidade final ainda vai ser definida.\n• Nocthar, o demônio: conceito em definição — forma ancestral que, ao ser destruída, se divide em dois avatares/demônios menores (estilo Golem), ou invocador de demônios. A decisão vem nas próximas versões.\n\n━━━━━━━━━━━━━━━━━━━━\n⚔️ BATALHA\n━━━━━━━━━━━━━━━━━━━━\n• A energia de batalha agora se chama Mana Sakura (nada de elixir), com HUD estilo Clash Royale e identidade própria.\n• Personagens são bonecos 3D em pé no campo, cada um com as cores e a estética próprias do arquivo original (azul/vermelho só nos personagens das torres principais), sem sombra/plataforma escura embaixo.\n• Campo de batalha com a arte temática da arena atual, torres integradas ao tema e o Rei (com o pet ao lado) em cima da torre principal, de costas para você, virado para o inimigo.\n• Movimentação livre em qualquer direção e ângulo, pelo sistema antigo — nada de grade/modo xadrez. Habilidades, estratégias e IA seguem o código antigo; só o visual novo por cima.\n• Lógica de combate estilo Clash Royale: tropa batendo na torre continua nela mesmo com tropa atrás; a torre do Rei só ataca e só vira alvo depois que uma torre lateral cai.\n• Torre de pé tem física: a tropa contorna, não atravessa. Torre destruída vira escombros compactos, libera a passagem por cima e libera mais área para invocar cartas.\n• Equilíbrio estilo Clash Royale, sem baixar o dano das torres (as cartas é que estavam fortes demais).\n• No minuto final da batalha, a Mana Sakura carrega em dobro (×2) para os dois lados, com anúncio no campo e selo ×2 na barra de mana.\n• Carta pode ser invocada na ponte, mas não na água do rio.\n• Otimização de desempenho: jogo leve e suave mesmo em aparelho intermediário/fraco, inclusive com muita tropa em campo. As texturas dos bonecos 3D carregam no lobby e na tela de carregamento, sem travar a batalha, e o peso morto de arquivos antigos saiu do jogo.\n\n━━━━━━━━━━━━━━━━━━━━\n🛡️ EQUIPAMENTOS (NOVO)\n━━━━━━━━━━━━━━━━━━━━\n• Sistema de equipamentos com 6 espaços por personagem: arma, armadura, elmo, luvas, botas e acessório. Equipar é na carta, pelo detalhe dela.\n• 50 equipamentos no total: 36 normais (6 espaços × 6 raridades: comum, incomum, raro, épico, lendário e mítico) + 14 especiais de arena (recompensas das arenas; os normais vêm nos baús).\n• Bônus de vida, ataque, defesa, velocidade e velocidade de ataque.\n• Inventário compartilhado entre todos os personagens, com artes chibi no padrão das cartas.\n• Equipamento ainda não desbloqueado aparece com cadeado, igual às cartas bloqueadas. Na primeira vez que o jogo abre, os equipamentos ficam bloqueados e desbloqueiam conforme a progressão de abrir baús e subir de arena.\n\n━━━━━━━━━━━━━━━━━━━━\n🎁 BAÚS\n━━━━━━━━━━━━━━━━━━━━\n• 5 baús de raridade com arte 2D anime nova: Comum, Raro, Épico, Lendário e Especial. O baú abre clicando em cima dele, sem botão, com animação de abertura e as cartas reais saindo uma a uma.\n• NOVO Baú Diário (o sexto baú), com ícone próprio em estilo de presente: entrega carta com raridade de acordo com o nível de troféus/arena do jogador. Ele não dá equipamentos e abre só 1 vez a cada 24 horas.\n• Toda vitória entrega um baú: além do prêmio da Trilha de Troféus, vencer sempre rende um baú, e a raridade dele é sorteada — quanto maior a sua arena, maior a chance de vir baú de raridade alta (Épico, Lendário, Especial).\n• Chance de vir equipamento nos baús de raridade: Comum 15%, Raro 30%, Épico 45%, Lendário 65% e Especial 80% — baú de raridade maior traz equipamento de raridade maior e desbloqueia o item na Coleção quando cai.\n• Baús também podem trazer Essência de Pet, com chance e quantidade conforme a raridade do baú.\n• Na loja, 6 Baús de Equipamentos (um por raridade), comprados com Cristal e desbloqueados pela arena, que garantem equipamentos daquela raridade ou acima.\n• Botão ? na Coleção mostra as chances e porcentagens de cada baú.\n\n━━━━━━━━━━━━━━━━━━━━\n🛒 LOJA\n━━━━━━━━━━━━━━━━━━━━\n• Loja reformulada: 6 espaços para comprar cartas, mais raras conforme o nível de arena do jogador (lendárias e míticas compradas com Cristal apenas nas arenas acima). Renova de 24h em 24h com outras cartas.\n• Ofertas especiais em pacotes (Safira, Quartzo e Ametista, cada um com sua cor): itens fixos, sem probabilidade, mostrando o valor X por Y, com limite de compra semanal — comprou o limite, só na semana seguinte de novo.\n• Baús, Baús de Equipamentos, Essência de Pet e troca de Cristal por Ryōs de Ouro.\n• Compra de Cristal com dinheiro real: em breve. Por enquanto, Cristal só se ganha jogando (baús, Baú Diário e Trilha de Troféus).\n\n━━━━━━━━━━━━━━━━━━━━\n🐾 PETS (NOVO)\n━━━━━━━━━━━━━━━━━━━━\n• Aba Pets nova (no lugar da aba Arenas; a arena abre pelo Início, tocando na arena atual).\n• 10 pets com ícone no padrão das cartas e modelo 3D no palco para girar e olhar: Neko, o Gato (Comum) · Panko, o Panda (Comum) · Mochi, o Axolote (Incomum) · Okami, o Lobo (Raro) · Luna, a Coruja (Raro) · Yuki, a Raposa (Épico) · Bolt, o Robô (Épico) · Ryuu, o Dragãozinho (Lendário) · Hana, o Unicórnio (Mítico) · Hinotori, a Fênix (Mítico).\n• Cada pet tem raridade, função (Ataque, Defesa, Suporte ou Controle), habilidade própria com recarga e arena de desbloqueio com cadeado.\n• O pet equipado aparece no lobby ao lado do avatar, no perfil e na batalha ao lado do Rei, com habilidade automática sem gastar Mana Sakura.\n• Nível do pet sobe alimentando com Essência de Pet (que vem de baús, loja, missões e recompensas).\n\n━━━━━━━━━━━━━━━━━━━━\n📖 MODO HISTÓRIA (CAMPANHA EXPANDIDA)\n━━━━━━━━━━━━━━━━━━━━\n• A campanha virou Modo História e cresceu: de 5 capítulos/15 fases para 10 capítulos e 30 fases, um capítulo por arena (capítulos 6 a 10 são novos).\n• História original do Animex Royal: o Arquipélago das Sakuras, o Coração Sakura, os Cristais Primordiais, os 5 deuses e o demônio Nocthar. Nem todos os personagens são amigos — alguns trabalham para o demônio.\n• Biografia de cada personagem no detalhe da carta, ligada ao enredo.\n• Cada fase mostra a historinha, os objetivos, o baralho do inimigo e a recompensa antes de batalhar.\n• O botão solto de Campanha saiu do lobby inicial; a história fica na aba própria do menu.\n\n━━━━━━━━━━━━━━━━━━━━\n🎯 EVENTOS, MISSÕES E CONQUISTAS\n━━━━━━━━━━━━━━━━━━━━\n• Tela de Eventos nova, aberta pelo botão lateral do lobby.\n• Missões diárias que reiniciam de 24h em 24h, com recompensas em Ryōs de Ouro, Cristal e XP.\n• 20 conquistas (as do jogo original, mais metas maiores de vitórias, troféus, baús e coleção): conquista feita não se perde, colete a recompensa quando quiser.\n• XP e nível do jogador: ganhar XP em batalhas, missões e conquistas sobe o nível — e o nível do jogador é o nível das torres.\n• Cada conquista também libera um avatar do perfil.\n\n━━━━━━━━━━━━━━━━━━━━\n👤 PERFIL E PERSONALIZAÇÃO\n━━━━━━━━━━━━━━━━━━━━\n• Perfil novo: nome editável, nível/XP, arena e troféus (atuais, pico da temporada e máximo da temporada anterior), temporada das arenas e estatísticas (vitórias, derrotas, partidas, % de vitórias, torres destruídas e baús abertos).\n• Avatar inicial + 20 avatares liberados nas conquistas.\n• 11 molduras de arena para o avatar (da Academia ao Trono do Dragão Sombrio), liberadas conforme a progressão.\n• Banners de perfil (NOVO): 10 banners de arena, liberados ao chegar em cada arena, editáveis no perfil e aparecendo no lobby atrás do avatar. Já vêm desbloqueados os banners Ilha de Treino e Animex Royal (com o logo do jogo); o banner com Sakura, Ayumi e o herói vem dentro do Baú Alpha. O Passe Sakura traz banners exclusivos da temporada.\n• Título de jogador exibido no perfil e no lobby.\n• Configurações: música, volume da música, volume dos efeitos de batalha, tela cheia e baixar aplicativo.\n• Apagar progresso com confirmação (volta a ser jogador novo, com a escolha Pro Player ou Noob).\n• Conta AnimeX e Continuar com Google: em breve, ainda não estão ativos.\n\n━━━━━━━━━━━━━━━━━━━━\n🌐 MODOS DE JOGO\n━━━━━━━━━━━━━━━━━━━━\n• Tela de modos nova pelo botão ao lado do BATALHAR: por enquanto só o modo Online, marcado como disponível em breve (o cartão 1v1 saiu).\n• Partidas clássicas como modo próprio e o online em tempo real vêm nas próximas versões, depois da base atual.\n\n━━━━━━━━━━━━━━━━━━━━\n🌸 PASSE SAKURA (NOVO)\n━━━━━━━━━━━━━━━━━━━━\n• Passe de temporada offline com três trilhas: Grátis (30 espaços, com espaços vazios igual passe de outros jogos), Passe Real (50 espaços) e Passe Real Premium (80 espaços, com todos os prêmios). Ícone no lobby abre a aba do passe, com pétalas de sakura caindo só nela.\n• Prêmios: cartas, Ryōs de Ouro, Cristal, Essência de Pet, equipamentos exclusivos com atributo especial/habilidade própria (inclusive um equipamento simples na trilha grátis), molduras premium sakura com dourado, avatar especial do passe (solto, vai pro catálogo de avatares), título de jogador e banner exclusivo da temporada.\n• Pet exclusivo do passe: Hanami, a Raposinha Sakura (Lendário, Suporte) — dá para tocar nela e ver o modelo 3D girando.\n• Baú Sakura exclusivo do Passe Real Premium.\n• Comprando o passe depois de já ter subido de nível, você libera todas as recompensas dos níveis que já alcançou — nada fica pra trás.\n\n━━━━━━━━━━━━━━━━━━━━\n🎁 BAÚ ALPHA (EXCLUSIVO DA ALPHA FECHADA)\n━━━━━━━━━━━━━━━━━━━━\n• Ao terminar a primeira fase do tutorial e voltar ao lobby, aparece a aba de boas-vindas da Alpha Fechada 0.1.0 liberando o Baú Alpha 🌸\n• O Baú Alpha vem fechado, nas cores do logo do jogo com o símbolo em 3D, e abre tocando nele, igual aos outros baús. Dentro: carta, Ryōs de Ouro, Cristal, o banner dos 3 personagens (Sakura, Ayumi e o herói) e um equipamento novo de alpha.\n• Equipamento Ultra (raridade nova, dourado e prata): fone de ouvido preto e vermelho em 3D, com selo de quem testou a Alpha Fechada 0.1.0. Ele vai direto pro inventário, fora do catálogo, e dá para ver o modelo 3D girando.\n\n━━━━━━━━━━━━━━━━━━━━\n🔜 EM BREVE / PRÓXIMAS VERSÕES\n━━━━━━━━━━━━━━━━━━━━\n• Cartas GOD jogáveis, com os modelos 3D dos deuses.\n• Modo Online em tempo real e partidas clássicas.\n• Conta AnimeX / login com Google para salvar o progresso.\n• Trilha de música nova do jogo.\n• Compra de Cristal na loja.\n• Check-up de habilidades de cada personagem (ex.: projéteis e bombas explodindo de verdade).\n\nObrigado por testar a alpha fechada! 🌸\n— Gabriel, criador do Animex Royal";
+var PATCH_NOTES_010 = "🌸 ANIMEX ROYAL VALPHA FECHADA — VERSÃO 0.1.0 🌸\nNotas da versão (patch notes)\n\nA versão antiga era a 0.0.2, alpha aberta. Esta é a 0.1.0, alpha fechada.\n\nComparando com a 0.0.2 (alpha aberta) — que tinha 35 heróis, 5 poderes, 5 arenas e a campanha com 15 fases em 5 capítulos — a 0.1.0 (alpha fechada) chega com lobby novo, identidade própria e um monte de sistema novo. Tudo que foi adicionado e mudado está aqui:\n\n━━━━━━━━━━━━━━━━━━━━\n🏠 LOBBY NOVO E IDENTIDADE\n━━━━━━━━━━━━━━━━━━━━\n• Lobby totalmente novo, com identidade própria: roxo, rosa sakura e dourado.\n• A arena atual fica no centro do lobby, igual ao Clash Royale. Tocando nela, abre a Trilha de Troféus.\n• Logo novo (o desenho antigo, mais 3D e nas cores do HUD novo) na tela de carregamento, com barra rosa sakura de 5 segundos.\n• Menu inferior novo: Início, Pets, Coleção, História, Loja e Perfil.\n• Botões laterais no lobby: Baú Diário e Eventos.\n• Moedas com nome e arte próprios: Ryōs de Ouro e Cristal (a gema rosa lapidada).\n• O jogo agora se chama Animex Royal VAlpha Fechada, inclusive no arquivo baixado.\n• Dá para baixar/instalar o jogo como aplicativo, com ícone na tela inicial do aparelho.\n• Configurações com tela cheia, música (liga/desliga e volume) e volume dos efeitos de batalha.\n\n━━━━━━━━━━━━━━━━━━━━\n🌸 COMEÇO DO JOGO E TUTORIAL\n━━━━━━━━━━━━━━━━━━━━\n• Na primeira abertura (ou depois de apagar o progresso), a Ayumi pergunta: Pro Player ou Noob?\n• Quem escolhe Noob entra no tutorial inicial guiado, com a Ayumi explicando passo a passo (o jogo pausa enquanto ela explica).\n• Escolher Pro Player não dá recompensa, e escolher Noob também não: o tutorial inicial é uma partida à parte, fora dos marcos e fora da trilha — ele só ensina a batalhar.\n• Depois dele (ou direto, para o Pro Player), a Arena Tutorial (Academia) contra uma IA bem fraca tem trilha de recompensas de 5 marcos: Banner de Boas-Vindas no marco 1, Ryōs de Ouro, a Moldura da Academia no marco 3 e um Baú Comum no marco 5, que libera a Arena 1.\n• Jogador novo começa só com as 4 cartas da Arena 1 e com 0 de Essência de Pet.\n\n━━━━━━━━━━━━━━━━━━━━\n🏆 ARENAS E TRILHA DE TROFÉUS\n━━━━━━━━━━━━━━━━━━━━\n• De 5 arenas, agora são 11: a Arena Tutorial (Academia) + 10 arenas.\n• Arena 1 · Reino das Cerejeiras (0 troféus)\n• Arena 2 · Floresta Mística (300)\n• Arena 3 · Reino Vulcânico (700)\n• Arena 4 · Cidade Cyberpunk (1.200)\n• Arena 5 · Templo Celestial (1.800)\n• Arena 6 · Reino de Gelo Eterno (2.600)\n• Arena 7 · Deserto das Pirâmides Douradas (3.500)\n• Arena 8 · Ilha Pirata Tempestuosa (4.500)\n• Arena 9 · Abismo Submarino Luminoso (5.800)\n• Arena 10 · Trono do Dragão Sombrio (7.500)\n• Trilha de Troféus alongada até 10.000 troféus, com recompensas espaçadas e marcos vazios entre os prêmios, igual à trilha do Clash Royale.\n• Cada arena tem arte própria no lobby, na trilha e no campo de batalha (decoração rica nas bordas, centro jogável limpo, rio e pontes no tema da arena).\n• Arena bloqueada aparece com cadeado; ao subir de arena, libera as cartas, os pets, os equipamentos especiais e a moldura daquela arena.\n• Temporada das arenas de 15 dias: na virada, os troféus das arenas descem conforme a faixa (abaixo de 1.200 não desce). Só as arenas descem — Modo História, cartas, equipamentos e conquistas não resetam.\n• As torres sobem de nível junto com o jogador (XP = nível do jogador = nível das torres, até o nível 15), e a vida/dano base das torres também sobe conforme a arena. A IA joga equilibrada, no mesmo nível e na mesma arena.\n\n━━━━━━━━━━━━━━━━━━━━\n🃏 CARTAS: DE 40 PARA 46\n━━━━━━━━━━━━━━━━━━━━\n• Continuam os 35 heróis e os 5 poderes (40 cartas), agora com arte nova em pose de ação de batalha, fundo temático e moldura pela raridade (sem número, sem classe escrita, só o nome e o selo de custo de Mana Sakura).\n• NOVA raridade GOD: 6 cartas dos deuses (Sylvaris, Ignivar, Nerith, Ventara, Aurelion e Nocthar), com moldura celestial ciano-violeta-rosa, cadeado celestial e selo EM BREVE. Total: 46 cartas.\n• Cada arena libera seu conjunto de 4 cartas (40 cartas / 10 arenas), igual ao Clash Royale: carta de arena acima da sua fica bloqueada com cadeado, não cai em baú e não aparece comprável na loja. Ao subir de arena, o conjunto dela entra no sorteio dos baús e nas ofertas.\n• Raridades das cartas: Comum, Rara, Épica, Lendária, Mítica e GOD. Quanto maior a arena, mais raras as cartas do conjunto.\n• Alguns nomes foram trocados por nomes de anime: Daiki, Takeshi, Renji, Elina, Daisuke, Reo, Fumio, Reika, Yuki, Raito, Marin, Toma, Rin, Goro, Momo e Kai. O mestre lendário continua se chamando Gabriel, em homenagem ao criador do jogo.\n• Coleção nova e mais limpa: abas de Cartas, Baralho, Equipamentos e Catálogo, com botão Filtro (rosinha sakura) e botão ? com as informações e porcentagens dos baús.\n• Baralho de 8 cartas, montado tocando nas cartas da coleção.\n• Detalhe completo de cada carta, rolando para baixo: custo de Mana Sakura, vida, dano, velocidade, alcance, ritmo de ataque, tipo, movimento, alvo, forma de ataque/arma, habilidade, os 6 espaços de equipamento, botão Melhorar e a biografia do personagem na história.\n• Sistema de melhorar cartas: cópias + Ryōs de Ouro sobem o nível, com teto por raridade igual ao Clash Royale — Comum até 14, Rara até 12, Épica até 10, Lendária até 8, Mítica até 6 e GOD até 4. O nível aparece como selo sobre a arte da carta.\n\n━━━━━━━━━━━━━━━━━━━━\n👑 CARTAS GOD (EM BREVE)\n━━━━━━━━━━━━━━━━━━━━\nAs 6 cartas GOD já estão no jogo bloqueadas, com a estrutura de batalha definida no código (tipo, movimento, alvo, vida, dano, velocidade e habilidade, com números provisórios). Elas entram em campo quando os modelos 3D ficarem prontos — por enquanto não entram no baralho, não caem em baús e não aparecem na loja:\n• Sylvaris, a deusa árvore: construção enraizada, não anda e não ataca. Gera +1 de Mana Sakura a cada 7 segundos enquanto estiver de pé (dura até 42s).\n• Ignivar, o dragão: voador, cospe fogo em área. Atravessa o rio e as torres pelo céu; só quem alcança o céu (tropa à distância, voadora ou torre) acerta ele.\n• Ventara, a fênix: voadora e rápida, penas de vento e raio em área, cruzando o campo pelo céu.\n• Nerith, a baleia: foca só nas torres, ignora as tropas. Quando começa a bater numa torre, trava nela e não troca para outra até ela cair.\n• Aurelion, o kirin solar: papel provisório de tropa terrestre de alcance médio; habilidade final ainda vai ser definida.\n• Nocthar, o demônio: conceito em definição — forma ancestral que, ao ser destruída, se divide em dois avatares/demônios menores (estilo Golem), ou invocador de demônios. A decisão vem nas próximas versões.\n\n━━━━━━━━━━━━━━━━━━━━\n⚔️ BATALHA\n━━━━━━━━━━━━━━━━━━━━\n• A energia de batalha agora se chama Mana Sakura (nada de elixir), com HUD estilo Clash Royale e identidade própria.\n• Personagens são bonecos 3D em pé no campo, cada um com as cores e a estética próprias do arquivo original (azul/vermelho só nos personagens das torres principais), sem sombra/plataforma escura embaixo.\n• Campo de batalha com a arte temática da arena atual, torres integradas ao tema e o Rei (com o pet ao lado) em cima da torre principal, de costas para você, virado para o inimigo.\n• Movimentação livre em qualquer direção e ângulo, pelo sistema antigo — nada de grade/modo xadrez. Habilidades, estratégias e IA seguem o código antigo; só o visual novo por cima.\n• Lógica de combate estilo Clash Royale: tropa batendo na torre continua nela mesmo com tropa atrás; a torre do Rei só ataca e só vira alvo depois que uma torre lateral cai.\n• Torre de pé tem física: a tropa contorna, não atravessa. Torre destruída vira escombros compactos, libera a passagem por cima e libera mais área para invocar cartas.\n• Equilíbrio estilo Clash Royale, sem baixar o dano das torres (as cartas é que estavam fortes demais).\n• No minuto final da batalha, a Mana Sakura carrega em dobro (×2) para os dois lados, com anúncio no campo e selo ×2 na barra de mana.\n• Carta pode ser invocada na ponte, mas não na água do rio.\n• Otimização de desempenho: jogo leve e suave mesmo em aparelho intermediário/fraco, inclusive com muita tropa em campo. As texturas dos bonecos 3D carregam no lobby e na tela de carregamento, sem travar a batalha, e o peso morto de arquivos antigos saiu do jogo.\n\n━━━━━━━━━━━━━━━━━━━━\n🛡️ EQUIPAMENTOS (NOVO)\n━━━━━━━━━━━━━━━━━━━━\n• Sistema de equipamentos com 6 espaços por personagem: arma, armadura, elmo, luvas, botas e acessório. Equipar é na carta, pelo detalhe dela.\n• 50 equipamentos no total: 36 normais (6 espaços × 6 raridades: comum, incomum, raro, épico, lendário e mítico) + 14 especiais de arena (recompensas das arenas; os normais vêm nos baús).\n• Bônus de vida, ataque, defesa, velocidade e velocidade de ataque.\n• Inventário compartilhado entre todos os personagens, com artes chibi no padrão das cartas.\n• Equipamento ainda não desbloqueado aparece com cadeado, igual às cartas bloqueadas. Na primeira vez que o jogo abre, os equipamentos ficam bloqueados e desbloqueiam conforme a progressão de abrir baús e subir de arena.\n\n━━━━━━━━━━━━━━━━━━━━\n🎁 BAÚS\n━━━━━━━━━━━━━━━━━━━━\n• 5 baús de raridade com arte 2D anime nova: Comum, Raro, Épico, Lendário e Especial. O baú abre clicando em cima dele, sem botão, com animação de abertura e as cartas reais saindo uma a uma.\n• NOVO Baú Diário (o sexto baú), com ícone próprio em estilo de presente: entrega carta com raridade de acordo com o nível de troféus/arena do jogador. Ele não dá equipamentos e abre só 1 vez a cada 24 horas.\n• Toda vitória entrega um baú: além do prêmio da Trilha de Troféus, vencer sempre rende um baú, e a raridade dele é sorteada — quanto maior a sua arena, maior a chance de vir baú de raridade alta (Épico, Lendário, Especial).\n• Chance de vir equipamento nos baús de raridade: Comum 15%, Raro 30%, Épico 45%, Lendário 65% e Especial 80% — baú de raridade maior traz equipamento de raridade maior e desbloqueia o item na Coleção quando cai.\n• Baús também podem trazer Essência de Pet, com chance e quantidade conforme a raridade do baú.\n• Na loja, 6 Baús de Equipamentos (um por raridade), comprados com Cristal e desbloqueados pela arena, que garantem equipamentos daquela raridade ou acima.\n• Botão ? na Coleção mostra as chances e porcentagens de cada baú.\n\n━━━━━━━━━━━━━━━━━━━━\n🛒 LOJA\n━━━━━━━━━━━━━━━━━━━━\n• Loja reformulada: 6 espaços para comprar cartas, mais raras conforme o nível de arena do jogador (lendárias e míticas compradas com Cristal apenas nas arenas acima). Renova de 24h em 24h com outras cartas.\n• Ofertas especiais em pacotes (Safira, Quartzo e Ametista, cada um com sua cor): itens fixos, sem probabilidade, mostrando o valor X por Y, com limite de compra semanal — comprou o limite, só na semana seguinte de novo.\n• Baús, Baús de Equipamentos, Essência de Pet e troca de Cristal por Ryōs de Ouro.\n• Compra de Cristal com dinheiro real: em breve. Por enquanto, Cristal só se ganha jogando (baús, Baú Diário e Trilha de Troféus).\n\n━━━━━━━━━━━━━━━━━━━━\n🐾 PETS (NOVO)\n━━━━━━━━━━━━━━━━━━━━\n• Aba Pets nova (no lugar da aba Arenas; a arena abre pelo Início, tocando na arena atual).\n• 10 pets com ícone no padrão das cartas e modelo 3D no palco para girar e olhar: Neko, o Gato (Comum) · Panko, o Panda (Comum) · Mochi, o Axolote (Incomum) · Okami, o Lobo (Raro) · Luna, a Coruja (Raro) · Yuki, a Raposa (Épico) · Bolt, o Robô (Épico) · Ryuu, o Dragãozinho (Lendário) · Hana, o Unicórnio (Mítico) · Hinotori, a Fênix (Mítico).\n• Cada pet tem raridade, função (Ataque, Defesa, Suporte ou Controle), habilidade própria com recarga e arena de desbloqueio com cadeado.\n• O pet equipado aparece no perfil e na batalha ao lado do Rei, com habilidade automática sem gastar Mana Sakura.\n• Nível do pet sobe alimentando com Essência de Pet (que vem de baús, loja, missões e recompensas).\n\n━━━━━━━━━━━━━━━━━━━━\n📖 MODO HISTÓRIA (CAMPANHA EXPANDIDA)\n━━━━━━━━━━━━━━━━━━━━\n• A campanha virou Modo História e cresceu: de 5 capítulos/15 fases para 10 capítulos e 30 fases, um capítulo por arena (capítulos 6 a 10 são novos).\n• História original do Animex Royal: o Arquipélago das Sakuras, o Coração Sakura, os Cristais Primordiais, os 5 deuses e o demônio Nocthar. Nem todos os personagens são amigos — alguns trabalham para o demônio.\n• Biografia de cada personagem no detalhe da carta, ligada ao enredo.\n• Cada fase mostra a historinha, os objetivos, o baralho do inimigo e a recompensa antes de batalhar.\n• O botão solto de Campanha saiu do lobby inicial; a história fica na aba própria do menu.\n\n━━━━━━━━━━━━━━━━━━━━\n🎯 EVENTOS, MISSÕES E CONQUISTAS\n━━━━━━━━━━━━━━━━━━━━\n• Tela de Eventos nova, aberta pelo botão lateral do lobby.\n• Missões diárias que reiniciam de 24h em 24h, com recompensas em Ryōs de Ouro, Cristal e XP.\n• 20 conquistas (as do jogo original, mais metas maiores de vitórias, troféus, baús e coleção): conquista feita não se perde, colete a recompensa quando quiser.\n• XP e nível do jogador: ganhar XP em batalhas, missões e conquistas sobe o nível — e o nível do jogador é o nível das torres.\n• Cada conquista também libera um avatar do perfil.\n\n━━━━━━━━━━━━━━━━━━━━\n👤 PERFIL E PERSONALIZAÇÃO\n━━━━━━━━━━━━━━━━━━━━\n• Perfil novo: nome editável, nível/XP, arena e troféus (atuais, pico da temporada e máximo da temporada anterior), temporada das arenas e estatísticas (vitórias, derrotas, partidas, % de vitórias, torres destruídas e baús abertos).\n• Avatar inicial + 20 avatares liberados nas conquistas.\n• 11 molduras de arena para o avatar (da Academia ao Trono do Dragão Sombrio), liberadas conforme a progressão.\n• Banners de perfil (NOVO): 10 banners de arena, liberados ao chegar em cada arena, editáveis no perfil e aparecendo no lobby atrás do avatar. Já vêm desbloqueados os banners Ilha de Treino e Animex Royal (com o logo do jogo); o banner com Sakura, Ayumi e o herói vem dentro do Baú Alpha. O Passe Sakura traz banners exclusivos da temporada.\n• Título de jogador exibido no perfil e no lobby.\n• Configurações: música, volume da música, volume dos efeitos de batalha, tela cheia e baixar aplicativo.\n• Apagar progresso com confirmação (volta a ser jogador novo, com a escolha Pro Player ou Noob).\n• Conta AnimeX e Continuar com Google: em breve, ainda não estão ativos.\n\n━━━━━━━━━━━━━━━━━━━━\n🌐 MODOS DE JOGO\n━━━━━━━━━━━━━━━━━━━━\n• Tela de modos nova pelo botão ao lado do BATALHAR: por enquanto só o modo Online, marcado como disponível em breve (o cartão 1v1 saiu).\n• Partidas clássicas como modo próprio e o online em tempo real vêm nas próximas versões, depois da base atual.\n\n━━━━━━━━━━━━━━━━━━━━\n🌸 PASSE SAKURA (NOVO)\n━━━━━━━━━━━━━━━━━━━━\n• Passe de temporada offline com três trilhas: Grátis (30 espaços, com espaços vazios igual passe de outros jogos), Passe Real (50 espaços) e Passe Real Premium (80 espaços, com todos os prêmios). Ícone no lobby abre a aba do passe, com pétalas de sakura caindo só nela.\n• Prêmios: cartas, Ryōs de Ouro, Cristal, Essência de Pet, equipamentos exclusivos com atributo especial/habilidade própria (inclusive um equipamento simples na trilha grátis), molduras premium sakura com dourado, avatar especial do passe (solto, vai pro catálogo de avatares), título de jogador e banner exclusivo da temporada.\n• Pet exclusivo do passe: Hanami, a Raposinha Sakura (Lendário, Suporte) — dá para tocar nela e ver o modelo 3D girando.\n• Baú Sakura exclusivo do Passe Real Premium.\n• Comprando o passe depois de já ter subido de nível, você libera todas as recompensas dos níveis que já alcançou — nada fica pra trás.\n\n━━━━━━━━━━━━━━━━━━━━\n🎁 BAÚ ALPHA (EXCLUSIVO DA ALPHA FECHADA)\n━━━━━━━━━━━━━━━━━━━━\n• O Baú Alpha chega depois, numa aba própria — ele não vem do tutorial inicial nem da trilha 🌸\n• Quando chegar, vem fechado, nas cores do logo do jogo com o símbolo em 3D, e abre tocando nele, igual aos outros baús. Dentro: carta, Ryōs de Ouro, Cristal, o banner dos 3 personagens (Sakura, Ayumi e o herói) e um equipamento novo de alpha.\n• Equipamento Ultra (raridade nova, dourado e prata): fone de ouvido preto e vermelho em 3D, com selo de quem testou a Alpha Fechada 0.1.0. Ele vai direto pro inventário, fora do catálogo, e dá para ver o modelo 3D girando.\n\n━━━━━━━━━━━━━━━━━━━━\n🔜 EM BREVE / PRÓXIMAS VERSÕES\n━━━━━━━━━━━━━━━━━━━━\n• Cartas GOD jogáveis, com os modelos 3D dos deuses.\n• Modo Online em tempo real e partidas clássicas.\n• Conta AnimeX / login com Google para salvar o progresso.\n• Trilha de música nova do jogo.\n• Compra de Cristal na loja.\n• Check-up de habilidades de cada personagem (ex.: projéteis e bombas explodindo de verdade).\n\nObrigado por testar a alpha fechada! 🌸\n— Gabriel, criador do Animex Royal";
 function openPatchNotes(){
   $("pfPatchText").textContent = PATCH_NOTES_010;
   $("pfPatchScrim").classList.add("open");
@@ -101,6 +100,8 @@ var season = { num:1, endsAt:Date.now() + SEASON_MS,
   best:record, prevBest:null };
 /* queda por marco: troféus atuais -> troféus no começo da nova temporada */
 var SEASON_DROP = [
+  {from:18500, to:16200}, {from:17000, to:14800}, {from:15500, to:13500},
+  {from:14000, to:12200}, {from:12200, to:10700}, {from:10800, to:9400},
   {from:9000, to:7800}, {from:7500, to:6400}, {from:5800, to:5000},
   {from:4500, to:3900}, {from:3500, to:3000}, {from:2600, to:2200},
   {from:1800, to:1500}, {from:1200, to:1200}
@@ -136,9 +137,13 @@ function seasonLeftFull(){
   return (l.d > 0 ? l.d + "d " : "") + l.h + "h " + (l.m < 10 ? "0" : "") + l.m + "m " +
     (l.s < 10 ? "0" : "") + l.s + "s";
 }
-function syncSeasonStrip(){
-  var t = $("seasonStripTxt"); if (!t) return;
-  t.innerHTML = "<b>Temporada " + season.num + "</b> · termina em " + seasonLeftShort();
+/* relógio da temporada: atualiza a aba em Eventos e o cartão do perfil
+   (não fica mais na frente do lobby) */
+function syncSeasonCountdown(){
+  var chip = $("evSeasonLeft");
+  if (chip) chip.textContent = "Termina em " + seasonLeftShort();
+  var ev = $("evSeasonCount");
+  if (ev) ev.textContent = seasonLeftFull();
   var c = $("pfSeasonCount");
   if (c) c.textContent = seasonLeftFull();
 }
@@ -150,8 +155,9 @@ function rollSeason(){
   season.endsAt = Date.now() + SEASON_MS; /* nova temporada de 15 dias */
   season.best = after;
   if (window.__setTrophies) window.__setTrophies(after);
-  syncSeasonStrip();
+  syncSeasonCountdown();
   if (el.classList.contains("open")) render(true);
+  if (window.__refreshEvents) window.__refreshEvents();
   showToast("Temporada " + season.num + " começou! Troféus: " + fmt(cur) + " → " + fmt(after) +
     " (" + arenaLabel(after) + "). Máximo da temporada anterior: " + fmt(season.prevBest) +
     ". A campanha não foi afetada.");
@@ -159,7 +165,7 @@ function rollSeason(){
 setInterval(function(){
   if (document.body.classList.contains("battle-open")) return;
   if (Date.now() >= season.endsAt) rollSeason();
-  else syncSeasonStrip();
+  else syncSeasonCountdown();
 }, 1000);
 
 function profile(){ return window.__playerProfile
@@ -237,11 +243,12 @@ function applyAvatar(){
   document.querySelectorAll(".player-mark img").forEach(function(im){ im.src = src; });
 }
 /* banners de perfil: Ilha de Treino liberado pra todo mundo, o de
-   Boas-Vindas da 1a fase do tutorial, o AnimeX Royal (logo com Sakura,
-   Kenji e Ayumi) DENTRO do Bau Alpha (nao e recompensa direta do
-   tutorial: so libera abrindo o bau), 10 das arenas e os exclusivos
-   do Passe Sakura. Editam aqui no perfil e aparecem atrás do avatar
-   no cartão do lobby e no herói do perfil. */
+   Boas-Vindas do marco 1 da trilha do tutorial (o tutorial inicial
+   guiado e partida a parte e nao libera nada), o AnimeX Royal (logo
+   com Sakura, Kenji e Ayumi) DENTRO do Bau Alpha (escondido no codigo
+   para uma aba futura: so libera abrindo o bau), 10 das arenas e os
+   exclusivos do Passe Sakura. Editam aqui no perfil e aparecem atrás
+   do avatar no cartão do lobby e no herói do perfil. */
 window.__alphaUnlocks = window.__alphaUnlocks || { banner:false, fone:false };
 window.__resetAlphaUnlocks = function(){
   window.__alphaUnlocks.banner = false; window.__alphaUnlocks.fone = false;
@@ -278,7 +285,7 @@ function bannerInfo(i){
     var tut = tutorialState();
     var feito = (tut.concluidos || 0) >= 1;
     return { id:b[0], nome:b[1], tutorial:true,
-      req:feito ? "1ª fase do tutorial concluída ✓" : "Termine a 1ª fase do tutorial",
+      req:feito ? "Marco 1 da trilha do tutorial ✓" : "Alcance o marco 1 da trilha do tutorial",
       liberado:feito };
   }
   if (!b[2]) return { id:b[0], nome:b[1], passe:true,
@@ -307,12 +314,13 @@ function applyBanner(){
     img.style.display = ""; shade.style.display = "";
   } else { img.style.display = "none"; shade.style.display = "none"; }
 }
-/* boas-vindas da 1a fase do tutorial: a batalha chama ao voltar pro
-   lobby; o banner de Boas-Vindas ja esta liberado (bannerInfo le o
-   marco 1) e o Bau Alpha vem FECHADO, abrindo na mesma animacao dos
-   outros baus. O banner dos 3 personagens NAO e recompensa direta:
-   ele vem DENTRO do Bau Alpha, junto com carta, Ryos, Cristal e o
-   fone Ultra de testador (que vai direto pro inventario). */
+/* boas-vindas + Bau Alpha: ESCONDIDO no codigo para uma aba futura.
+   Nada chama __showWelcomeReward por enquanto: o tutorial inicial nao
+   da recompensa e a trilha nao entrega o Bau Alpha. Quando a aba dele
+   existir, e daqui que ele abre (FECHADO, na mesma animacao dos
+   outros baus; dentro: banner dos 3 personagens, carta, Ryos, Cristal
+   e o fone Ultra de testador, direto pro inventario). O Banner de
+   Boas-Vindas em si e recompensa do marco 1 da trilha (bannerInfo). */
 function closeWelcome(){ $("welcomeScrim").classList.remove("open"); }
 function welcomeOpenChest(){
   closeWelcome();
@@ -376,8 +384,8 @@ function applyTitle(){
 }
 function rewardChips(r){
   var h = '<span class="rw-chips">';
-  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
-  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp" alt="">' + fmt(r.cristal) + ' Cristais</span>';
+  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.6" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
+  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.6" alt="">' + fmt(r.cristal) + ' Cristais</span>';
   return h + '</span>';
 }
 
@@ -450,7 +458,7 @@ function render(keepScroll){
   var tutLv = window.__tutorialLevelsHtml ? window.__tutorialLevelsHtml() : "";
   var proxR = tut.nextReward;
   h += '<div class="pf-tutorial">' +
-    '<div class="head"><img src="assets/arena-tutorial.webp" alt="">' +
+    '<div class="head"><img src="assets/arena-tutorial.webp?v=2026.12.16.6" alt="">' +
       '<span><b>Arena Tutorial · Academia</b>' +
       '<span>Trilha de recompensas com 5 marcos, igual à das outras arenas</span></span>' +
       '<span class="tut-count">' + tut.concluidos + ' / ' + tut.total + ' marcos</span></div>' +
@@ -526,13 +534,13 @@ function render(keepScroll){
     Math.round((1 - Math.max(0, season.endsAt - Date.now()) / SEASON_MS) * 100)));
   var dropRows = '<tr><td>Abaixo de 1.200</td><td>mantém os troféus</td></tr>' +
     SEASON_DROP.slice().reverse().map(function(g, i, arr){
-      var hi = i + 1 < arr.length ? arr[i + 1].from - 1 : 10000;
+      var hi = i + 1 < arr.length ? arr[i + 1].from - 1 : 20000;
       return '<tr><td>' + fmt(g.from) + ' – ' + fmt(hi) + '</td><td>volta para ' + fmt(g.to) + '</td></tr>';
     }).join("");
   h += '<div class="pf-season">' +
     '<div class="head">' + TROPHY +
       '<span><b>Temporada ' + season.num + ' das arenas</b>' +
-      '<span>A cada 15 dias os troféus das arenas descem, igual ao Clash Royale</span></span>' +
+      '<span>15 dias</span></span>' +
       '<span class="count"><b id="pfSeasonCount">' + seasonLeftFull() + '</b><span>para virar</span></span></div>' +
     '<div class="bar"><i style="width:' + seasonPct + '%"></i></div>' +
     '<div class="pf-season-rows">' +
@@ -543,9 +551,6 @@ function render(keepScroll){
       '<div class="pf-season-row">' + TROPHY + '<span class="grow">Se a temporada virasse agora</span><b>' +
         fmt(pl.trofeus) + ' → ' + fmt(afterDrop) + '</b></div>' +
     '</div>' +
-    '<p class="note">Na virada você começaria em <b>' + fmt(afterDrop) + ' troféus</b> (' +
-      esc(arenaLabel(afterDrop)) + '). Só as arenas descem: <b>o modo campanha não é afetado</b> — ' +
-      'fases, recompensas, cartas e equipamentos ficam como estão.</p>' +
     '<details><summary>Como funciona a queda de troféus</summary>' +
       '<table class="pf-drop-table">' + dropRows + '</table></details>' +
     '</div>';
@@ -588,7 +593,7 @@ function render(keepScroll){
       '<div class="grow"><div class="nm">Tela cheia</div>' +
       '<div class="desc" id="pfFullscreenDesc">Jogue ocupando a tela inteira, sem as barras do navegador.</div></div>' +
       '<button class="pf-switch" id="pfFullscreenToggle" role="switch" aria-checked="false" aria-label="Ligar ou desligar a tela cheia"><i></i></button></div>' +
-    '<div class="pf-set-row"><img class="pf-app-ic" src="assets/icone-app-192.png" alt="Ícone do Animex Royal VAlpha Fechada">' +
+    '<div class="pf-set-row"><img class="pf-app-ic" src="assets/icone-app-192.png?v=2026.12.16.6" alt="Ícone do Animex Royal VAlpha Fechada">' +
       '<div class="grow"><div class="nm">Baixar aplicativo</div>' +
       '<div class="desc" id="pfInstallDesc">Coloca o ícone do Animex Royal VAlpha Fechada na tela inicial do aparelho, igual a um app.</div></div>' +
       '<button class="pf-install-btn" id="pfInstallBtn" type="button">Baixar</button></div>' +
@@ -874,7 +879,7 @@ function renderBannerGrid(){
   $("pfAvatarTitle").textContent = "Escolher banner";
   $("pfAvatarSub").innerHTML =
     "<b>Ilha de Treino</b> já vem liberado, o de " +
-    "<b>Boas-Vindas 🌸</b> vem na 1ª fase do tutorial, o <b>AnimeX Royal</b> " +
+    "<b>Boas-Vindas 🌸</b> vem no marco 1 da trilha do tutorial, o <b>AnimeX Royal</b> " +
     "(Sakura, Kenji e Ayumi) vem <b>dentro do Baú Alpha</b>, um por arena ao chegar nela, " +
     "mais os exclusivos do <b>Passe Sakura</b>. O banner escolhido aparece atrás do seu avatar no lobby e aqui no perfil.<br>" +
     "<b>" + bannersLiberados() + " / " + BANNERS.length + "</b> banners liberados";
@@ -887,9 +892,9 @@ function renderBannerGrid(){
       ? '<span class="req free">' + (info.livre || info.tutorial || info.passe || info.alpha ? esc(info.req)
           : esc(info.arenaTag.charAt(0) + info.arenaTag.slice(1).toLowerCase()) + ' alcançada') + '</span>'
       : info.alpha
-        ? '<span class="req">Dentro do <b>Baú Alpha</b><br>abra o baú da 1ª fase 🌸</span>'
+        ? '<span class="req">Dentro do <b>Baú Alpha</b><br>em breve 🌸</span>'
         : info.tutorial
-        ? '<span class="req">' + esc(info.req) + '<br>e volte pro lobby 🌸</span>'
+        ? '<span class="req">' + esc(info.req) + ' 🌸</span>'
         : info.passe
         ? '<span class="req">' + esc(info.req) + '<br>colete no passe</span>'
         : info.arena === 1
@@ -901,7 +906,7 @@ function renderBannerGrid(){
       (info.liberado ? '' : ' locked') +
       '" data-banner="' + b[0] + '" data-nome="' + esc(b[1]) + '" type="button" ' +
       'aria-label="Banner ' + esc(b[1]) + (info.liberado ? '' :
-        info.alpha ? ', bloqueado. Vem dentro do Baú Alpha, abra o baú da 1ª fase do tutorial'
+        info.alpha ? ', bloqueado. Vem dentro do Baú Alpha, em breve'
         : info.tutorial ? ', bloqueado. ' + esc(info.req)
         : info.passe ? ', bloqueado. Libera no ' + esc(info.req)
         : ', bloqueado. Libera ao chegar na ' + esc(info.arenaTag)) + '">' +
@@ -918,9 +923,9 @@ function renderBannerGrid(){
         var info = bannerInfo(i);
         if (!info.liberado){
           showToast(info.alpha
-            ? "Banner " + nome + " bloqueado — ele vem dentro do Baú Alpha: termine a 1ª fase do tutorial, volte pro lobby e abra o baú 🌸"
+            ? "Banner " + nome + " bloqueado — ele vem dentro do Baú Alpha, que chega em breve 🌸"
             : info.tutorial
-            ? "Banner " + nome + " bloqueado — termine a 1ª fase do tutorial e volte pro lobby para ganhar ele + o Baú Alpha 🌸"
+            ? "Banner " + nome + " bloqueado — alcance o marco 1 da trilha do tutorial, vencendo uma batalha na Academia 🌸"
             : info.passe
             ? "Banner " + nome + " bloqueado — ele é exclusivo do passe (" + info.req + "). Colete na aba do passe."
             : "Banner " + nome + " bloqueado — chegue na " +
@@ -995,7 +1000,7 @@ $("pfDeleteConfirm").addEventListener("click", function(){
   record = 0;
   maxArena = 0;
   season = { num:1, endsAt:Date.now() + SEASON_MS, best:0, prevBest:null };
-  syncSeasonStrip();
+  syncSeasonCountdown();
   applyAvatar();
   applyFrame();
   applyBanner();
@@ -1032,7 +1037,6 @@ document.querySelectorAll(".nav-perfil").forEach(function(b){
   b.addEventListener("click", openProfile);
 });
 $("lobbyProfile").addEventListener("click", openProfile);
-$("seasonStrip").addEventListener("click", openProfile);
 $("pfBack").addEventListener("click", closeProfile);
 $("pfNavInicio").addEventListener("click", closeProfile);
 $("pfNavColecao").addEventListener("click", function(){
@@ -1056,7 +1060,7 @@ if (window.__onTrophies) window.__onTrophies(function(t){
   record = Math.max(record, t);
   if (window.__player) maxArena = Math.max(maxArena, window.__player().arena || 0);
   season.best = Math.max(season.best, t);
-  syncSeasonStrip();
+  syncSeasonCountdown();
   applyAvatar(); /* a marca do jogador na trilha acompanha o avatar */
   var agora = framesLiberadas();
   if (agora > framesConhecidas){
@@ -1088,7 +1092,7 @@ applyFrame();
 applyBanner();
 applyTitle();
 syncAudio();
-syncSeasonStrip();
+syncSeasonCountdown();
 /* save: perfil (nome, avatar, moldura, banner, título, som), recorde, arena máxima e temporada */
 if (window.__SAVE) window.__SAVE.register("perfil", {
   get: function(){
@@ -1112,7 +1116,7 @@ if (window.__SAVE) window.__SAVE.register("perfil", {
     var trofAgora = window.__player ? window.__player().trofeus : 0;
     var arenaAgora = window.__player ? (window.__player().arena || 0) : 0;
     record = Math.max(trofAgora, Math.round(U.num(d.rec, 0, 0, 1e9)));
-    maxArena = Math.max(arenaAgora, Math.round(U.num(d.ma, 0, 0, 10)));
+    maxArena = Math.max(arenaAgora, Math.round(U.num(d.ma, 0, 0, 20)));
     if (U.isObj(d.se)){
       season = {
         num: Math.round(U.num(d.se.n, 1, 1, 1e6)),
@@ -1124,14 +1128,19 @@ if (window.__SAVE) window.__SAVE.register("perfil", {
     $("lobbyName").textContent = state.name;
     applyAvatar(); applyFrame(); applyBanner(); applyTitle();
     syncAudio();
-    syncSeasonStrip();
+    syncSeasonCountdown();
     framesConhecidas = framesLiberadas();
     bannersConhecidos = maxArena;
   }
 }, 70);
 
+/* Eventos lê daqui para montar a aba da temporada */
 window.__season = function(){
   return { num:season.num, best:season.best, prevBest:season.prevBest,
-    endsAt:season.endsAt, drop:seasonDrop };
+    endsAt:season.endsAt, drop:seasonDrop,
+    leftShort:seasonLeftShort(), leftFull:seasonLeftFull(),
+    pct:Math.max(2, Math.min(100,
+      Math.round((1 - Math.max(0, season.endsAt - Date.now()) / SEASON_MS) * 100))),
+    dropTable:SEASON_DROP.slice() };
 };
 })();

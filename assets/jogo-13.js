@@ -1,4 +1,3 @@
-
 /* ---------- bonecos 3D da batalha (ChibiBaker do HTML antigo do Gabriel) ----------
    O modelo Three.js de cada personagem (proporções, materiais toon, contornos
    e poses de respirar/caminhar/atacar/morrer do animex_royal_lobby_v12) é

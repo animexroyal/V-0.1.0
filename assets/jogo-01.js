@@ -1,4 +1,3 @@
-
 /* guarda o convite de instalacao do navegador assim que ele aparece,
    para o botao "Baixar aplicativo" das Configuracoes poder usar */
 window.__deferredInstall = null;

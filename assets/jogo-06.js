@@ -1,4 +1,3 @@
-
 /* ---------- loja: 6 espaços, ofertas conforme a arena, renova em 24h ---------- */
 (function(){
 var RAR = {
@@ -15,7 +14,8 @@ function fmt(n){ return n.toLocaleString("pt-BR"); }
 function fmtPct(n){ return String(Math.round(n*10)/10).replace(".", ","); }
 function player(){ return window.__player ? window.__player() : {trofeus:20,arena:1,arenaTag:"ARENA 1",arenaNome:"Reino das Cerejeiras"}; }
 function arenaData(i){ return (window.__ARENAS || [])[i] || {tag:"ARENA "+i,nome:"",min:0,img:""}; }
-function cardArena(id){ return (window.__CARD_ARENA || {})[id] || 1; }
+function cardArena(id){ var a=(window.__CARD_ARENA || {})[id]; return a === undefined ? 1 : a; }
+function cardArenaLabel(id){ var a=cardArena(id); return a === 0 ? "Treinamento" : "Arena " + a; }
 function cardRar(id){ return (window.__CARD_RARITY || {})[id] || "comum"; }
 function cardName(id){ return (window.__CARD_NAME || {})[id] || id; }
 function allCardIds(){
@@ -26,16 +26,18 @@ function allCardIds(){
   return ids;
 }
 /* pesos de raridade das ofertas: quanto maior a arena, mais rara a loja.
-   Lendária só existe a partir da Arena 8 e mítica a partir da Arena 9,
-   e as duas custam Cristal; as demais custam Ryōs de Ouro. */
+   Régua do Gabriel: Sakura/Hina/Teleporte liberam na Arena 1; carta
+   nova Rara Arena 2+, Épica 3+, Lendária 7+ (2 na Arena 7, 2 na 8,
+   1 na 9, 2 na 10) e Mítica 8+ (1 na Arena 8, 2 na 9, 2 na 10); no
+   Tutorial o pool é só as 5 Comuns. Lendária/mítica custam Cristal,
+   as demais Ryōs de Ouro. */
 function rarityWeights(arena){
-  if (arena >= 10) return {epica:25, lendaria:40, mitica:35};
-  if (arena === 9) return {epica:35, lendaria:45, mitica:20};
-  if (arena === 8) return {rara:15, epica:45, lendaria:40};
-  if (arena === 7) return {rara:25, epica:75};
-  if (arena >= 5) return {comum:10, rara:40, epica:50};
-  if (arena >= 3) return {comum:25, rara:75};
-  return {comum:45, rara:55};
+  if (arena >= 8) return {epica:30, lendaria:40, mitica:30};
+  if (arena >= 7) return {rara:25, epica:45, lendaria:30};
+  if (arena >= 5) return {rara:40, epica:60};
+  if (arena >= 3) return {comum:20, rara:40, epica:40};
+  if (arena >= 2) return {comum:45, rara:55};
+  return {comum:70, rara:30};
 }
 function drawRarity(pesos){
   var total = 0, r;
@@ -44,8 +46,8 @@ function drawRarity(pesos){
   for (r in pesos){ roll -= pesos[r]; if (roll <= 0) return r; }
   return "comum";
 }
-var offers = [], offersArena = 0;
-function shopArena(){ return Math.max(1, player().arena); }
+var offers = [], offersArena = -1;
+function shopArena(){ return Math.max(0, player().arena); }
 function makeOffers(){
   var arena = shopArena();
   offersArena = arena;
@@ -73,10 +75,10 @@ function makeOffers(){
   }
   /* garante a carta mais rara da arena no primeiro espaço */
   var forced = [];
-  if (arena >= 9) forced.push("mitica");
-  if (arena >= 8) forced.push("lendaria");
-  if (arena >= 5 && arena < 8) forced.push("epica");
-  if (arena >= 2 && arena < 5) forced.push("rara", "rara");
+  if (arena >= 8) forced.push("mitica");
+  if (arena >= 7) forced.push("lendaria");
+  if (arena >= 3 && arena < 5) forced.push("epica");
+  if (arena === 2) forced.push("rara");
   forced.forEach(function(rar){
     var id = pickRarity(rar);
     if (id) picked.push(id);
@@ -88,8 +90,8 @@ function makeOffers(){
     picked.push(id);
   }
   offers = picked.map(function(id){ return {id:id, locked:false, sold:false}; });
-  /* Arena 1 só tem 4 cartas liberadas: os espaços restantes viram pacotes
-     grandes de cartas já alcançadas, para os 6 espaços serem compráveis */
+  /* pool pequeno no começo: espaços restantes viram pacotes grandes
+     de cartas já no pool, para os 6 espaços serem compráveis */
   var shuffledPool = pool.slice().sort(function(){ return Math.random() - 0.5; });
   var pi = 0;
   while (offers.length < 6 && shuffledPool.length){
@@ -132,10 +134,10 @@ function renderOffers(){
     el.className = "offer" + (offer.locked ? " locked" : "") + (offer.sold ? " sold" : "");
     el.style.setProperty("--rc", rar.cor);
     var ownHtml = offer.grande
-      ? "Pacote grande<br>Arena " + cardArena(offer.id)
+      ? "Pacote grande<br>" + cardArenaLabel(offer.id)
       : owned
-        ? "Você tem <b>×" + copias + "</b> cópias<br>Arena " + cardArena(offer.id)
-        : "Carta nova para a coleção<br>Arena " + cardArena(offer.id);
+        ? "Você tem <b>×" + copias + "</b> cópias<br>" + cardArenaLabel(offer.id)
+        : "Carta nova para a coleção<br>" + cardArenaLabel(offer.id);
     var btnHtml, btnClass = "buy-btn";
     if (offer.locked){
       btnClass += " locked-btn";
@@ -250,7 +252,7 @@ function cristalBtn(preco, label){
   var w = window.__wallet ? window.__wallet() : {ryo:0,cristal:0};
   return '<button type="button" class="buy-btn cristal' + (w.cristal < preco ? " cant" : "") +
     '" data-pack-buy aria-label="' + label + ' por ' + fmt(preco) + ' Cristais">' +
-    '<img src="assets/cristal.webp" alt=""><span>' + fmt(preco) + "</span></button>";
+    '<img src="assets/cristal.webp?v=2026.12.16.6" alt=""><span>' + fmt(preco) + "</span></button>";
 }
 function slotsTag(){
   var slots = window.__lobbyChestSlots ? window.__lobbyChestSlots() : [];
@@ -271,6 +273,42 @@ function deliverChest(id, nome, extra){
   closeShop();
   if (window.__openChest) window.__openChest(id, {once:true});
 }
+/* oferta especial: avisa que o jogador GANHOU o baú e manda o baú para
+   os espaços do Início (onde baú se abre) — nada de abrir na compra */
+var wonChestSlot = -1;
+function highlightWonSlot(){
+  if (wonChestSlot < 0) return;
+  var el = document.querySelector('[data-slot-index="' + wonChestSlot + '"]');
+  if (!el) return;
+  el.classList.remove("just-got"); void el.offsetWidth;
+  el.classList.add("just-got");
+  setTimeout(function(){ el.classList.remove("just-got"); }, 3400);
+}
+function closeWonChest(){
+  var m = $("wonChest");
+  m.classList.remove("open");
+  m.setAttribute("aria-hidden", "true");
+}
+function showWonChest(s, slotIdx){
+  wonChestSlot = slotIdx;
+  var card = $("wonChestCard");
+  card.style.setProperty("--rc", s.cor);
+  var img = $("wonChestImg");
+  img.src = "assets/bau-" + s.chest + ".webp";
+  img.alt = s.chestNome;
+  $("wonChestWhat").textContent = "1× " + s.chestNome;
+  $("wonChestRyo").textContent = "+" + fmt(s.ryo) + " Ryōs de Ouro já na carteira";
+  var m = $("wonChest");
+  m.classList.add("open");
+  m.setAttribute("aria-hidden", "false");
+  $("wonChestGo").focus();
+}
+$("wonChestGo").addEventListener("click", function(){
+  closeWonChest();
+  closeShop();
+  highlightWonSlot();
+});
+$("wonChestStay").addEventListener("click", closeWonChest);
 function spendCristal(preco, nome){
   var ok = window.__spendWallet && window.__spendWallet(0, preco);
   if (!ok){
@@ -372,7 +410,7 @@ function renderPacks(){
         '<button type="button" class="buy-btn ryo' + (wEss.ryo < p.ryo ? " cant" : "") +
           '" data-ess-buy aria-label="Comprar ' + fmt(p.ess) +
           ' Essências de Pet por ' + fmt(p.ryo) + ' Ryōs de Ouro">' +
-          '<img src="assets/ryo.webp" alt=""><span>' + fmt(p.ryo) + "</span></button></div>";
+          '<img src="assets/ryo.webp?v=2026.12.16.6" alt=""><span>' + fmt(p.ryo) + "</span></button></div>";
     }).join("");
     eg2.querySelectorAll("[data-ess-buy]").forEach(function(b, i){
       b.addEventListener("click", function(){
@@ -399,7 +437,7 @@ function renderPacks(){
   rg.innerHTML = RYO_PACKS.map(function(p){
     return '<div class="pack" style="--rc:#ffc93c">' +
       (p.flag ? '<span class="flag">' + p.flag + "</span>" : "") +
-      '<div class="art"><img src="assets/ryo.webp" alt="Ryōs de Ouro" loading="lazy"></div>' +
+      '<div class="art"><img src="assets/ryo.webp?v=2026.12.16.6" alt="Ryōs de Ouro" loading="lazy"></div>' +
       '<div class="nm">' + fmt(p.ryo) + "</div>" +
       '<div class="desc">Ryōs de Ouro</div>' +
       cristalBtn(p.cristal, "Trocar Cristal por " + fmt(p.ryo) + " Ryōs de Ouro") + "</div>";
@@ -437,11 +475,23 @@ function renderPacks(){
         showToast(s.nome + ": limite de " + s.limite + " por semana atingido — volta na próxima semana");
         return;
       }
+      /* o baú da oferta vai para os espaços do Início: sem espaço livre,
+         não cobra — o jogador abre um baú lá primeiro e volta */
+      var slots = window.__lobbyChestSlots ? window.__lobbyChestSlots() : [];
+      if (slots.indexOf(null) < 0){
+        showToast("Espaços de baú lotados (" + slots.length + "/" + slots.length +
+          ") — abra um baú no Início para liberar espaço");
+        return;
+      }
       if (!spendCristal(s.preco, "comprar o " + s.nome)) return;
       s.comprados++;
       if (window.__addWallet) window.__addWallet(s.ryo, 0);
+      var idx = window.__placeChestInLobby ? window.__placeChestInLobby(s.chest) : -1;
       renderPacks(); renderOffers();
-      deliverChest(s.chest, s.chestNome, "+" + fmt(s.ryo) + " Ryōs na carteira!");
+      /* avisa que ganhou o baú; ele fica esperando no espaço do Início,
+         para abrir tocando nele lá, igual aos outros baús */
+      if (idx >= 0) showWonChest(s, idx);
+      else deliverChest(s.chest, s.chestNome, "+" + fmt(s.ryo) + " Ryōs na carteira!");
     });
   });
   slotsTag();
@@ -457,19 +507,17 @@ function renderMeta(){
   $("shopArenaImg").alt = "Modelo da arena " + pl.arenaNome;
   $("shopArenaTitle").textContent = pl.arenaTag + " · " + pl.arenaNome;
   $("shopArenaText").innerHTML =
-    (pl.arena === 0
-      ? "No tutorial os 6 espaços trazem as cartas do <b>baralho inicial</b>. Feche a trilha de recompensas (5 marcos) para chegar à <b>Arena 1</b>. "
-      : "Os 6 espaços trazem cartas das arenas que você já alcançou — quanto maior a arena, mais raras as ofertas. ") +
-    (pl.arena >= 9
-      ? "Aqui já aparecem <b>lendárias e míticas</b>, que custam <b>Cristal</b>."
-      : pl.arena === 8
-        ? "Aqui já aparecem <b>lendárias</b>, que custam <b>Cristal</b>. As míticas chegam na Arena 9."
-        : "Comuns, raras e épicas custam <b>Ryōs de Ouro</b>; <b>lendárias e míticas</b> só nas arenas acima e custam <b>Cristal</b>.") +
-    (nxt ? " Na <b>" + nxt.tag + "</b> (" + fmt(nxt.min) + " troféus) desbloqueiam: <b>" +
-      ((window.__ARENA_CARDS || {})[eff + 1] || []).map(cardName).join(", ") + "</b>." : "");
-  $("shopNote").innerHTML =
-    "A loja renova as cartas dos 6 espaços a cada <b>24 horas</b>. " +
-    "Subindo de arena, as ofertas ficam mais raras na hora.";
+    (function(){
+      for (var na = eff + 1; na <= 10; na++){
+        var ids = (window.__ARENA_CARDS || {})[na] || [];
+        if (ids.length){
+          var nd = arenaData(na);
+          return "<b>" + nd.tag + "</b> · " + ids.map(cardName).join(", ");
+        }
+      }
+      return "Todas as 40 cartas liberadas";
+    })();
+  $("shopNote").textContent = "Renova a cada 24h";
 }
 function renderShop(newOffers){
   if (newOffers || !offers.length || offersArena !== shopArena()) makeOffers();
@@ -524,18 +572,19 @@ if (window.__SAVE) window.__SAVE.register("loja", {
     if (Array.isArray(d.o) && d.o.length && d.o.length <= 6 && d.o.every(function(x){
       return U.isObj(x) && typeof x.id === "string" && window.__cardInfo && window.__cardInfo(x.id);
     })){
-      offers = d.o.map(function(x){
+      offers = d.o.filter(function(x){ return cardArena(x.id) <= shopArena(); }).map(function(x){
         var o = { id:x.id, locked:x.l === 1, sold:x.s === 1 };
         if (x.g === 1) o.grande = true;
         return o;
       });
-      offersArena = Math.round(U.num(d.oa, offersArena, 0, 10));
+      offersArena = Math.round(U.num(d.oa, offersArena, -1, 20));
     }
     if (Array.isArray(d.sp)) SPECIALS.forEach(function(s, i){
       s.comprados = Math.round(U.num(d.sp[i], s.comprados, 0, s.limite));
     });
     nextWeek = Math.min(Math.round(U.num(d.nw, nextWeek, 0, 8.64e15)), Date.now() + WEEK);
     nextRefresh = Math.min(Math.round(U.num(d.nr, nextRefresh, 0, 8.64e15)), Date.now() + DAY);
+    if (offers.length < 6) makeOffers();
     renderMeta();
     renderOffers();
     renderPacks();
@@ -586,7 +635,9 @@ document.addEventListener("keydown", function(e){
     document.getElementById("pickScrim").classList.contains("open");
 }, true);
 document.addEventListener("keydown", function(e){
-  if (e.key === "Escape" && shopEl.classList.contains("open") && !cardWasOpen) closeShop();
+  if (e.key !== "Escape") return;
+  if ($("wonChest").classList.contains("open")){ closeWonChest(); return; }
+  if (shopEl.classList.contains("open") && !cardWasOpen) closeShop();
 });
 makeOffers();
 renderMeta();

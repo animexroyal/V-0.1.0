@@ -1,4 +1,3 @@
-
 /* ---------- eventos: missões diárias (24h) e conquistas ----------
    Conquistas = ACHIEVEMENTS do jogo original (nomes, metas e recompensas).
    Missões diárias provisórias (do QUEST_POOL original): o desenho final
@@ -16,7 +15,7 @@ var ICONS = {
   upgrade:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l13 15h-8v15H19V21h-8z" fill="#4ade80" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 42h28" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/></svg>',
   streak:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 4L10 28h11l-3 16 18-26H24z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/></svg>',
   level:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12.6L44 18.4l-10.2 9.6 2.7 13.8L24 35.2l-12.5 6.6 2.7-13.8L4 18.4l14-1.8z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/></svg>',
-  chest:'<img src="assets/bau-comum.webp" alt="">',
+  chest:'<img src="assets/bau-comum.webp?v=2026.12.16.6" alt="">',
   camp:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10l10-4 12 4 10-4v32l-10 4-12-4-10 4z" fill="#fde68a" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 6v32M30 10v32" stroke="#b45309" stroke-width="2.5"/></svg>',
   crown:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 72L8 32l24 18L50 20l18 30 24-18-4 40z" fill="#f5c542" stroke="#c98a12" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="74" width="76" height="10" rx="4" fill="#f5c542" stroke="#c98a12" stroke-width="4"/><circle cx="50" cy="56" r="7" fill="#ff4678"/></svg>'
 };
@@ -130,8 +129,8 @@ function updateBadge(){
 }
 function rewardChips(r){
   var h = '<span class="rw-chips">';
-  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
-  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp" alt="">' + fmt(r.cristal) + ' Cristais</span>';
+  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.6" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
+  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.6" alt="">' + fmt(r.cristal) + ' Cristais</span>';
   if (r.xp) h += '<span class="rw-chip"><span class="xp-star">' + ICONS.level + '</span>' + r.xp + ' XP</span>';
   return h + '</span>';
 }
@@ -193,16 +192,30 @@ function tickDaily(){
 setInterval(function(){ if (!document.body.classList.contains("battle-open")) tickDaily(); }, 1000);
 
 var el = $("events"), scroll = $("evScroll"), view = "home";
+/* temporada das arenas: a aba mora aqui em Eventos (saiu da frente do
+   lobby); os dados e o save da temporada continuam no perfil */
+function seasonInfo(){ return window.__season ? window.__season() : null; }
 function render(){
   var dr = dailyReady(), ar = achReady();
   if (view === "home"){
     $("evTitle").textContent = "Eventos";
-    $("evSub").textContent = "Missões diárias, conquistas e níveis";
+    $("evSub").textContent = "Temporada, missões diárias, conquistas e níveis";
     var dDone = DAILY.filter(function(q){ return q.claimed; }).length;
     var aDone = ACH.filter(function(a){ return a.claimed; }).length;
     var lr = levelReady();
     var lDone = LEVEL_REWARDS.filter(function(r){ return r.claimed; }).length;
+    var se = seasonInfo();
     scroll.innerHTML =
+      '<button class="ev-card season" id="evGoSeason" aria-label="Abrir a temporada das arenas">' +
+        '<span class="grow"><h3>Temporada ' + (se ? se.num : 1) + '</h3>' +
+        '<p>A temporada das arenas dura 15 dias. Veja quanto falta para virar e como ficam seus troféus.</p>' +
+        '<span class="meta">' +
+          '<span class="ev-chip" id="evSeasonLeft">Termina em ' + (se ? se.leftShort : "15d") + '</span>' +
+          '<span class="ev-chip">' + fmt(trophiesNow()) + ' troféus agora</span>' +
+          '<span class="ev-chip">Pico: ' + fmt(se ? se.best : trophiesNow()) + '</span>' +
+        '</span></span>' +
+        '<span class="art">' + TROPHY + '</span>' +
+        '<span class="chev" aria-hidden="true">›</span></button>' +
       '<button class="ev-card daily" id="evGoDaily" aria-label="Abrir as missões diárias">' +
         '<span class="grow"><h3>Missões Diárias</h3>' +
         '<p>Tarefas novas todo dia. Complete, colete as recompensas e volte amanhã!</p>' +
@@ -211,7 +224,7 @@ function render(){
           '<span class="ev-chip">' + dDone + ' / ' + DAILY.length + ' coletadas hoje</span>' +
           '<span class="ev-chip">Reinicia em <span id="dailyCountdown">24:00:00</span></span>' +
         '</span></span>' +
-        '<span class="art"><img src="assets/bau-diario.webp" alt="Baú Diário"></span>' +
+        '<span class="art"><img src="assets/bau-diario.webp?v=2026.12.16.6" alt="Baú Diário"></span>' +
         '<span class="chev" aria-hidden="true">›</span></button>' +
       '<button class="ev-card ach" id="evGoAch" aria-label="Abrir as conquistas">' +
         '<span class="grow"><h3>Conquistas</h3>' +
@@ -233,7 +246,8 @@ function render(){
         '</span></span>' +
         '<span class="art">' + ICONS.level + '</span>' +
         '<span class="chev" aria-hidden="true">›</span></button>' +
-      '<p class="ev-note">As missões diárias reiniciam de 24h em 24h.<br>As conquistas e os níveis são para sempre: uma vez feitos, ficam.</p>';
+      '<p class="ev-note">A temporada das arenas dura 15 dias e só mexe nos troféus das arenas.<br>As missões diárias reiniciam de 24h em 24h. As conquistas e os níveis são para sempre.</p>';
+    $("evGoSeason").addEventListener("click", function(){ view = "season"; render(); scroll.scrollTop = 0; });
     $("evGoDaily").addEventListener("click", function(){ view = "daily"; render(); scroll.scrollTop = 0; });
     $("evGoAch").addEventListener("click", function(){ view = "ach"; render(); scroll.scrollTop = 0; });
     $("evGoLevels").addEventListener("click", function(){ view = "levels"; render(); scroll.scrollTop = 0; });
@@ -271,6 +285,34 @@ function render(){
     }).join("") + '</div>';
     h3 += '<p class="ev-note">Ganhe XP em batalhas, missões diárias e conquistas para subir de nível.<br>Recompensa de nível coletada não se perde.</p>';
     scroll.innerHTML = h3;
+  } else if (view === "season"){
+    var se2 = seasonInfo(), trofAgora = trophiesNow();
+    $("evTitle").textContent = "Temporada " + (se2 ? se2.num : 1);
+    $("evSub").textContent = "Temporada das arenas · 15 dias";
+    var dropRows = '<tr><td>Abaixo de 1.200</td><td>mantém os troféus</td></tr>' +
+      (se2 && se2.dropTable ? se2.dropTable.slice().reverse().map(function(g, i, arr){
+        var hi = i + 1 < arr.length ? arr[i + 1].from - 1 : 20000;
+        return '<tr><td>' + fmt(g.from) + ' – ' + fmt(hi) + '</td><td>volta para ' + fmt(g.to) + '</td></tr>';
+      }).join("") : "");
+    scroll.innerHTML =
+      '<div class="pf-season">' +
+        '<div class="head">' + TROPHY +
+          '<span><b>Temporada ' + (se2 ? se2.num : 1) + ' das arenas</b>' +
+          '<span>15 dias</span></span>' +
+          '<span class="count"><b id="evSeasonCount">' + (se2 ? se2.leftFull : "15d 0h 00m 00s") + '</b><span>para virar</span></span></div>' +
+        '<div class="bar"><i style="width:' + (se2 ? se2.pct : 2) + '%"></i></div>' +
+        '<div class="pf-season-rows">' +
+          '<div class="pf-season-row">' + TROPHY + '<span class="grow">Troféus atuais</span><b>' + fmt(trofAgora) + '</b></div>' +
+          '<div class="pf-season-row">' + TROPHY + '<span class="grow">Pico nesta temporada</span><b>' + fmt(se2 ? se2.best : trofAgora) + '</b></div>' +
+          '<div class="pf-season-row">' + TROPHY + '<span class="grow">Máximo da temporada anterior</span><b>' +
+            (se2 && se2.prevBest !== null && se2.prevBest !== undefined ? fmt(se2.prevBest) : '—') + '</b></div>' +
+          '<div class="pf-season-row">' + TROPHY + '<span class="grow">Se a temporada virasse agora</span><b>' +
+            fmt(trofAgora) + ' → ' + fmt(se2 && se2.drop ? se2.drop(trofAgora) : trofAgora) + '</b></div>' +
+        '</div>' +
+        '<p class="note">Quando a temporada vira, só os troféus das arenas descem para o limiar da tabela. Campanha, cartas, equipamentos e conquistas não resetam.</p>' +
+        '<details><summary>Como funciona a queda de troféus</summary>' +
+          '<table class="pf-drop-table">' + dropRows + '</table></details>' +
+      '</div>';
   } else {
     $("evTitle").textContent = "Conquistas";
     var aDone2 = ACH.filter(function(a){ return a.claimed; }).length;
@@ -309,8 +351,8 @@ function render(){
   });
   tickDaily();
 }
-function openEvents(){
-  view = "home"; render();
+function openEvents(aba){
+  view = aba === "season" ? "season" : "home"; render();
   el.classList.add("open");
   el.setAttribute("aria-hidden", "false");
   document.body.classList.add("events-open");
@@ -333,6 +375,8 @@ document.addEventListener("keydown", function(e){
 });
 window.__openEvents = openEvents;
 window.__closeEvents = closeEvents;
+/* a virada de temporada (no perfil) atualiza a aba se ela estiver aberta */
+window.__refreshEvents = function(){ if (el.classList.contains("open")) render(); };
 /* o Perfil lê nível, XP e estatísticas daqui (mesma fonte das conquistas) */
 window.__playerProfile = function(){
   return { level:player.level, xp:player.xp, xpMax:player.xpMax,

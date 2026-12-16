@@ -1,4 +1,3 @@
-
 /* ---------- carregamento (tempo minimo, rosa sakura), tela cheia e instalar ---------- */
 (function(){
 function $(id){ return document.getElementById(id); }
@@ -45,8 +44,12 @@ function passo(agora){
 }
 if (screen) requestAnimationFrame(passo);
 
-/* Pro Player vai direto ao lobby; Noob entra na batalha de tutorial
-   guiada pelo treinador, passo a passo, igual ao Clash Royale.
+/* Pro Player vai direto ao lobby; Noob entra no tutorial inicial
+   guiado pela Ayumi, passo a passo, igual ao Clash Royale.
+   NENHUMA das duas escolhas da recompensa: o tutorial inicial e uma
+   partida a parte, fora dos marcos e fora da trilha -- a trilha da
+   Academia comeca depois, vencendo batalhas pelo BATALHAR (pro Pro
+   Player, comeca direto no marco 1).
    A escolha fica marcada no aparelho: a aba so volta se o progresso
    for apagado (botao no perfil), igual a um jogador novo. */
 var ENTRADA_KEY = "animex-royal-entrada-v1";
@@ -79,6 +82,7 @@ window.__resetEntryPrompt = function(){
   entradaEscolheuMemoria = false;
   window.__animexEntryChoice = null;
   window.__guidedTutorialDone = false;
+  if (window.__renderLobby) window.__renderLobby();
   try { window.localStorage.removeItem(ENTRADA_KEY); } catch (e) {}
   setTimeout(abrirEntrada, 650);
 };
@@ -90,12 +94,13 @@ function fecharEntrada(){
 }
 var btnPro = $("entryPro"), btnNoob = $("entryNoob");
 if (btnPro) btnPro.addEventListener("click", function(){
-  marcarEntrada("pro");
+  marcarEntrada("pro"); /* escolher Pro nao da recompensa nenhuma */
   fecharEntrada();
+  if (window.__renderLobby) window.__renderLobby();
   toast("Boa, Pro Player! 👑 O lobby é seu — boa batalha!");
 });
 if (btnNoob) btnNoob.addEventListener("click", function(){
-  marcarEntrada("noob");
+  marcarEntrada("noob"); /* escolher Noob nao da recompensa nenhuma */
   fecharEntrada();
   if (window.__startBattle) window.__startBattle({mode:"tutorial", guided:true});
 });

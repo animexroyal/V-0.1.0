@@ -1,4 +1,3 @@
-
 /* coleção limpa: filtros atrás do botão Filtrar, informações atrás do "?" */
 (function(){
   var pairs = [

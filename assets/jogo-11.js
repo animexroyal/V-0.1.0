@@ -1,11 +1,10 @@
-
 /* ---------- sistema de pets ----------
    Aba Pets no lugar da aba Arenas (a arena abre pelo Início, tocando na
    arena atual). 10 pets com ícone oficial em cartão (moldura, raridade e nome,
    padrão das cartas) na grade, no lobby e no perfil, e modelo 3D
    low-poly chibi girando no palco para visualizar o animal, com
    raridade, função, habilidade com recarga e arena de desbloqueio com
-   cadeado. Equipa 1 pet: ele aparece no lobby ao lado do avatar e no
+   cadeado. Equipa 1 pet: ele aparece no perfil e na batalha ao lado do Rei e no
    perfil, e entra na batalha ao lado do Rei com habilidade automática
    sem gastar Mana Sakura (window.__petBattle pronto para ligar na batalha).
    Nível do pet sobe com essência (baús e missões) na alimentação. */
@@ -516,10 +515,6 @@ function syncEquipped(){
   $("petEqImg").alt = fullName(pet) + " equipado";
   $("petEqName").textContent = fullName(pet);
   $("petEqSub").textContent = "Nível " + pr.lv + " · " + pet.ab + " a cada " + pet.cd + "s, sem gastar Mana Sakura";
-  var lobbyImg = $("lobbyPetImg"), lobbyLvl = $("lobbyPetLvl");
-  if (lobbyImg) lobbyImg.src = pet.icon;
-  if (lobbyImg) lobbyImg.alt = "Pet equipado: " + fullName(pet);
-  if (lobbyLvl) lobbyLvl.textContent = pet.name + " Nv." + pr.lv;
   var pf = $("pfPetCard");
   if (pf) fillProfileCard(pf);
 }
@@ -572,7 +567,7 @@ $("petEquipBtn").addEventListener("click", function(){
   if (!unlocked(pet) || pet.id === equippedId) return;
   equippedId = pet.id;
   renderGrid(); select(selIdx); syncEquipped();
-  toast(pet.name + " equipado! Ele fica ao lado do seu avatar e entra na batalha ao lado do Rei.");
+  toast(pet.name + " equipado! Ele entra na batalha ao lado do Rei.");
 });
 $("petEquippedCard").addEventListener("click", function(){
   PETS.forEach(function(p, i){ if (p.id === equippedId) select(i); });

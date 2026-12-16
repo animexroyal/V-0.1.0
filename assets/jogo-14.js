@@ -1,4 +1,3 @@
-
 /* ---------- motor da batalha ----------
    Liga o código antigo (cartas, torres arena×nível, pet, carteira, XP,
    troféus, baús do lobby, tutorial e campanha) ao HUD novo de Mana
@@ -12,7 +11,7 @@ function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
 function dist(a,b){ var dx=a.x-b.x, dy=(a.y-b.y)*1.5; return Math.sqrt(dx*dx+dy*dy); }
 
 var BATTLE_IMG = ["assets/batalha/arena-tutorial.webp"];
-for (var ai=1; ai<=10; ai++) BATTLE_IMG.push("assets/batalha/arena-" + (ai<10?"0":"") + ai + ".webp");
+for (var ai=1; ai<=20; ai++) BATTLE_IMG.push("assets/batalha/arena-" + (ai<10?"0":"") + ai + ".webp");
 var RIVAL_NAMES = ["SakuraChan","KenjiPro","LunaDark","RyuuSlayer","MochiQueen","DaikiTop","NekoMaster","AyumiFan","KaitoX","HinaLinda"];
 var EMOTES = ["😄 Boa sorte!","😎 Vem tranquilo","🔥 Bora!","🌸 Sakura!","😱 Eita!","👑 Rei é meu!"];
 var POWER_IDS = {"teleporte":1,"vento-absoluto":1,"fogo-sombrio":1,"raio-divino":1,"poder-celestial":1};
@@ -35,7 +34,7 @@ var TOWER_POS = {
 };
 /* topo visivel do sprite da torre em cada arena (px de 315, medido
    no alfa): o detalhe de cada arena muda a altura desenhada */
-var TOWER_TOP_PX = [34,17,17,28,41,22,22,36,45,47,41];
+var TOWER_TOP_PX = [34,17,17,28,41,22,22,36,45,47,41,21,21,21,21,21,21,21,21,21,21];
 /* o pe do boneco fica 0,76% da altura do campo ACIMA do ponto dele
    (canvas 14% da largura, translate -90%, pes a 80% do canvas):
    contato, bloqueio e distancia da torre sao medidos do PE, nao
@@ -108,7 +107,7 @@ function startBattle(opts){
     enemyTr = 0; diff = opts.guided ? 0.42 : 0.55;
   } else {
     var pool = [];
-    for (var a=1;a<=Math.max(1,arenaIdx);a++)
+    for (var a=0;a<=Math.max(0,arenaIdx);a++)
       pool = pool.concat((window.__ARENA_CARDS||{})[a] || []);
     enemyDeck = padDeck(opts.enemyDeck && opts.enemyDeck.length
       ? opts.enemyDeck : shuffled(pool.length ? pool : myDeck));
@@ -131,11 +130,13 @@ function startBattle(opts){
     aiThink:(mode === "tutorial" ? 3.4 : 2.2) + 2.5, elapsed:0, petCastAt:-9,
     pet: window.__petBattle ? window.__petBattle() : null, petCd:6, petShield:0,
     quitArmed:false, pendingChestOpen:null, rewardsApplied:false,
-    /* tutorial guiado do Noob: apresentacao da Ayumi passo a passo.
-       Liga no clique do Noob E tambem ao batalhar na Arena Tutorial
-       antes do marco 1 (escolha Noob guardada de outra abertura, ou
-       nenhuma escolha ainda): a Ayumi tem que aparecer explicando.
-       Pro Player nao e forcado; depois de concluir/pular, nao volta. */
+    /* tutorial inicial guiado do Noob: apresentacao da Ayumi passo a
+       passo, numa PARTIDA A PARTE -- fora dos marcos e fora da trilha,
+       sem recompensa (ver finish). Liga no clique do Noob E tambem ao
+       batalhar na Arena Tutorial antes do marco 1 (escolha Noob
+       guardada de outra abertura, ou nenhuma escolha ainda): a Ayumi
+       tem que aparecer explicando. Pro Player nao e forcado e vai
+       direto pro marco 1; depois de concluir/pular, nao volta. */
     guided:!!opts.guided || (mode === "tutorial" &&
       !(window.__tutorialState && window.__tutorialState().concluidos > 0) &&
       window.__animexEntryChoice !== "pro" && !window.__guidedTutorialDone),
@@ -143,7 +144,7 @@ function startBattle(opts){
     coachPlays:0, coachEnemyOut:false, coachTowerHit:false, coachLostTower:false
   };
   if (S.guided){ S.manaRate = 1/2.2; S.aiThink = 999; } /* IA espera o roteiro */
-  /* mão inicial sem carta repetida (baralho inicial tem só 4 cartas) */
+  /* mão inicial sem carta repetida */
   function deal(deck){
     var uniq = deck.filter(function(id,i){ return deck.indexOf(id) === i; });
     var hand = shuffled(uniq).slice(0,4);
@@ -287,7 +288,7 @@ function startBattleWithLoading(opts){
   else if (mode === "tutorial") enemyDeck = padDeck(["kenji","riku","kaito","ayumi"]);
   else {
     var pool = [];
-    for (var a = 1; a <= Math.max(1, arenaIdx); a++)
+    for (var a = 0; a <= Math.max(0, arenaIdx); a++)
       pool = pool.concat((window.__ARENA_CARDS || {})[a] || []);
     enemyDeck = padDeck(shuffled(pool.length ? pool : myDeck));
     opts.enemyDeck = enemyDeck; /* startBattle usa este mesmo baralho */
@@ -467,7 +468,7 @@ function buildTowers(){
         : t.baseB + 0.2) + "%";
       h.style.zIndex = 8 + Math.round(t.feetY / 4); /* atras do personagem: nao cobre a cabeca */
       h.innerHTML = '<span class="bar"><i style="width:100%;clip-path:none"></i></span>' +
-        '<img class="frame" src="assets/batalha/barra-torre.webp" alt="">' +
+        '<img class="frame" src="assets/batalha/barra-torre.webp?v=2026.12.16.6" alt="">' +
         '<span class="lv"><b>' + (t.level || 1) + '</b></span>' +
         '<em class="hpnum">' + Math.ceil(t.hp) + '</em>';
       t.hpFill = null; t.hpNum = null; t._hpW = null; t._hpNum = null;
@@ -2668,7 +2669,10 @@ function grantWinChest(chip){
 }
 function finish(won, draw){
   if (!S || S.over) return;
-  if (S.guided && won) window.__guidedTutorialDone = true;
+  if (S.guided && won){
+    window.__guidedTutorialDone = true;
+    if (window.__SAVE) window.__SAVE.markDirty();
+  }
   S.over = true; stopLoop(); coachHide();
   var crownsP = S.crowns.player, crownsE = S.crowns.enemy;
   var rewards = [];
@@ -2676,11 +2680,21 @@ function finish(won, draw){
 
   if (!S.rewardsApplied){
     S.rewardsApplied = true;
-    if (window.__recordBattleResult)
+    /* tutorial inicial (guiado) e partida a parte: nao alimenta
+       estatisticas, missoes nem conquistas */
+    if (!S.guided && window.__recordBattleResult)
       window.__recordBattleResult({win: draw ? null : won,
         towersDestroyed:crownsP, cardsPlayed:S.cardsPlayed});
 
-    if (S.mode === "tutorial"){
+    if (S.mode === "tutorial" && S.guided){
+      /* tutorial inicial: fora dos marcos, fora da trilha, SEM
+         recompensa -- sem marco, sem XP, sem Ryos, sem bau e sem
+         Bau Alpha (escondido no codigo para uma aba futura). Vencer
+         so fecha o tutorial; perder, tenta de novo pelo BATALHAR. */
+      chip(null, won
+        ? "🌸 Tutorial inicial concluído — a trilha da Academia começa no lobby"
+        : "🌸 Tutorial inicial — tenta de novo pelo BATALHAR no lobby");
+    } else if (S.mode === "tutorial"){
       if (won && window.__completeTutorialLevel){
         var r = window.__completeTutorialLevel();
         chip("assets/ryo.webp", "+" + fmt(r.reward.ryo || 0) + " Ryōs");
@@ -2690,14 +2704,12 @@ function finish(won, draw){
             title:"Baú Comum · trilha do tutorial fechada!"};
           chip("assets/bau-" + r.reward.chest + ".webp", "Baú Comum");
         } else chip(null, "Marco " + r.marco + "/" + r.total + " da trilha ✓");
-        if (r.reward.welcome){
-          S.pendingWelcome = true; /* abre ao voltar pro lobby */
+        if (r.reward.banner)
           chip("assets/banners/banner-boas-vindas.webp", "Banner de Boas-Vindas 🌸");
-          chip("assets/bau-alpha.webp", "Baú Alpha");
-        }
-        /* vitoria no tutorial tambem ganha bau pra abrir, menos nos
-           marcos que ja entregam bau (1o = Baú Alpha, ultimo = Comum) */
-        if (!r.reward.welcome && !r.reward.chest) grantWinChest(chip);
+        /* vitoria na trilha tambem ganha bau pra abrir, menos no marco
+           que ja entrega bau (o ultimo = Comum). O Bau Alpha nao entra
+           aqui: fica escondido no codigo para uma aba futura. */
+        if (!r.reward.chest) grantWinChest(chip);
       } else {
         if (window.__addWallet) window.__addWallet(20, 0);
         if (window.__addXp) window.__addXp(10, {silent:true});
@@ -2757,7 +2769,7 @@ function finish(won, draw){
     ? (won ? "Fase concluída na " + S.arenaNome : "Tente de novo — monte o baralho na Coleção")
     : S.mode === "tutorial"
       ? (S.guided
-          ? (won ? "Você já sabe batalhar, guerreiro! 🌸 Marco da trilha coletado"
+          ? (won ? "Você já sabe batalhar, guerreiro! 🌸 Agora é a trilha da Academia, no lobby"
                  : "Quase! Tenta de novo — a Ayumi acredita em você")
           : (won ? "Marco da trilha coletado na Academia" : "A IA da Academia venceu desta vez"))
       : (won ? "Você venceu na " + S.arenaNome : "Boa luta na " + S.arenaNome);
@@ -2770,16 +2782,17 @@ function finish(won, draw){
 function closeBattle(){
   stopLoop(); coachHide();
   var pending = S && S.pendingChestOpen;
-  var welcome = S && S.pendingWelcome;
   S = null; clearField();
   var el = $("battle");
   el.classList.remove("open"); el.setAttribute("aria-hidden","true");
   document.body.classList.remove("battle-open");
   if (window.__ChibiBaker) window.__ChibiBaker.resume();
+  /* sub do BATALHAR acompanha: tutorial inicial feito/pulado vira
+     marco 1 da trilha (a aba de boas-vindas/Bau Alpha segue escondida
+     no codigo, para uma aba futura -- nada abre ela aqui) */
+  if (window.__renderLobby) window.__renderLobby();
   if (pending && window.__openChest)
     setTimeout(function(){ window.__openChest(pending.id, {once:true, title:pending.title}); }, 250);
-  if (welcome && window.__showWelcomeReward)
-    setTimeout(function(){ window.__showWelcomeReward(); }, 300);
 }
 
 
@@ -2937,6 +2950,7 @@ $("btCoachGo").addEventListener("click", function(){
 $("btCoachSkip").addEventListener("click", function(){
   if (!S || !S.guided) return;
   window.__guidedTutorialDone = true;
+  if (window.__SAVE) window.__SAVE.markDirty();
   coachHide();
   closeBattle(); /* pular nao conta como derrota nem da recompensa */
 });
