@@ -2174,28 +2174,30 @@ document.addEventListener("DOMContentLoaded", function(){ scan(document.document
   /* ---------- abertura: mesma arte do carregamento da batalha,
      com o logo oficial por cima e a barra sobre a barra da arte --- */
   body.loading{overflow:hidden}
-  .loading-screen{position:fixed;inset:0;z-index:200;display:block;text-align:center;
+  .loading-screen{position:fixed;inset:0;z-index:200;display:block;text-align:center;overflow:hidden;
     background:linear-gradient(180deg,#7db9f2 0%,#b983e8 40%,#4a1d6b 70%,#150826 100%);
     opacity:1;transition:opacity .35s ease}
   .loading-screen.done{opacity:0;pointer-events:none}
-  .loading-stage{position:absolute;left:50%;top:0;transform:translateX(-50%);
-    width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16}
+  /* arte 9:20 (ceu e folhagem estendidos): o palco cobre a tela alta
+     inteira sem deformar nem cortar personagens, logo e barra */
+  .loading-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:max(100vw,45vh);width:max(100vw,45dvh);aspect-ratio:9/20}
   /* na abertura, cobre o "Carregando batalha" desenhado na arte */
-  .loading-cover{position:absolute;left:0;right:0;top:89.8%;height:10.2%;
-    background:linear-gradient(180deg,rgba(21,8,38,.35),#150826 30%)}
+  .loading-cover{position:absolute;left:0;right:0;top:82%;height:18%;
+    background:linear-gradient(180deg,rgba(21,8,38,.6),#150826 6%,#150826 55%,rgba(21,8,38,.92) 100%)}
   .loading-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
-  .loading-logo{position:absolute;left:50%;top:3.5%;width:74%;height:auto;display:block;
+  .loading-logo{position:absolute;left:50%;top:8%;width:74%;height:auto;display:block;
     transform:translateX(-50%);
     filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(255,126,182,.35));
     animation:loading-logo-float 2.4s ease-in-out infinite}
   @keyframes loading-logo-float{
     0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-7px)}}
-  .loading-version{position:absolute;left:50%;top:35.5%;transform:translateX(-50%);
+  .loading-version{position:absolute;left:50%;top:34.2%;transform:translateX(-50%);
     font-family:"Fredoka",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;
     text-transform:uppercase;color:#ffe3f1;margin:0;padding:6px 16px;border-radius:99px;
     background:rgba(42,15,69,.72);border:1.5px solid rgba(255,158,199,.65);
     text-shadow:0 1px 0 rgba(0,0,0,.45);white-space:nowrap}
-  .loading-bar{position:absolute;left:11.8%;top:83.1%;width:76.4%;height:4.6%;
+  .loading-bar{position:absolute;left:11.8%;top:76.5%;width:76.4%;height:3.7%;
     border-radius:99px;overflow:hidden;
     background:linear-gradient(180deg,#3b115e,#1d0736);
     box-shadow:inset 0 2px 7px rgba(0,0,0,.8)}
@@ -2220,6 +2222,19 @@ document.addEventListener("DOMContentLoaded", function(){ scan(document.document
     background:rgba(21,8,38,.62);text-shadow:0 1px 0 rgba(0,0,0,.5);box-sizing:border-box}
   .loading-tip:empty{display:none}
   .loading-tip b{color:#ffd7ea}
+  @media(min-aspect-ratio:9/16){
+    .loading-stage{top:0;transform:translateX(-50%);
+      width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16}
+    .loading-cover{top:89.8%;height:10.2%;
+      background:linear-gradient(180deg,rgba(21,8,38,.35),#150826 30%)}
+    .loading-logo{top:3.5%}
+    .loading-version{top:35.5%}
+    .loading-bar{top:83.1%;height:4.6%}}
+  /* celular baixo: a dica nao cabe entre a barra e o status, some;
+     perto de 16:9 o palco desce um pouco pra coroa do logo nao cortar */
+  @media(min-aspect-ratio:51/100){.loading-tip{display:none}}
+  @media(min-aspect-ratio:13/25) and (max-aspect-ratio:5624/10000){
+    .loading-stage{top:54.6%}}
   @media(prefers-reduced-motion:reduce){
     .loading-logo{animation:none}
     .loading-screen{transition:none}}
@@ -3498,17 +3513,17 @@ document.addEventListener("DOMContentLoaded", function(){ scan(document.document
      inteira (9:16, sem corte das personagens) e a barra dinamica
      fica por cima da barra desenhada nela, andando conforme o
      carregamento real. Leve: so width/opacity, sem particulas. */
-  .bt-load{position:fixed;inset:0;z-index:400;display:none;color:#fff;
+  .bt-load{position:fixed;inset:0;z-index:400;display:none;color:#fff;overflow:hidden;
     font-family:"Nunito",system-ui,sans-serif;overscroll-behavior:none;
     background:linear-gradient(180deg,#f2a9cf 0%,#b983e8 34%,#4a1d6b 66%,#150826 100%);
     opacity:1;transition:opacity .3s ease}
   .bt-load.open{display:block}
   .bt-load.done{opacity:0;pointer-events:none}
-  .bt-load-stage{position:absolute;left:50%;top:0;transform:translateX(-50%);
-    width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16}
+  .bt-load-stage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:max(100vw,45vh);width:max(100vw,45dvh);aspect-ratio:9/20}
   .bt-load-art{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
   /* trilho dinamico exatamente sobre a barra desenhada na arte */
-  .bt-load-bar{position:absolute;left:11.8%;top:83.1%;width:76.4%;height:4.6%;
+  .bt-load-bar{position:absolute;left:11.8%;top:76.5%;width:76.4%;height:3.7%;
     border-radius:99px;overflow:hidden;
     background:linear-gradient(180deg,#3b115e,#1d0736);
     box-shadow:inset 0 2px 7px rgba(0,0,0,.8)}
@@ -3534,6 +3549,13 @@ document.addEventListener("DOMContentLoaded", function(){ scan(document.document
     border-radius:99px;background:rgba(21,8,38,.72);
     border:1.5px solid rgba(255,158,199,.55);text-shadow:0 1px 0 rgba(0,0,0,.5);
     max-width:92vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-sizing:border-box}
+  @media(min-aspect-ratio:9/16){
+    .bt-load-stage{top:0;transform:translateX(-50%);
+      width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16}
+    .bt-load-bar{top:83.1%;height:4.6%}}
+  /* perto de 16:9 o palco sobe um pouco pra mostrar o texto da arte */
+  @media(min-aspect-ratio:13/25) and (max-aspect-ratio:5624/10000){
+    .bt-load-stage{top:46%}}
   @media(prefers-reduced-motion:reduce){
     .bt-load{transition:none}
     .bt-load-bar i{transition:none}}
