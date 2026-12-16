@@ -15,7 +15,7 @@ var ICONS = {
   upgrade:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l13 15h-8v15H19V21h-8z" fill="#4ade80" stroke="#14532d" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 42h28" stroke="#ffc93c" stroke-width="4" stroke-linecap="round"/></svg>',
   streak:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M26 4L10 28h11l-3 16 18-26H24z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/></svg>',
   level:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l6 12.6L44 18.4l-10.2 9.6 2.7 13.8L24 35.2l-12.5 6.6 2.7-13.8L4 18.4l14-1.8z" fill="#ffc93c" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/></svg>',
-  chest:'<img src="assets/bau-comum.webp?v=2026.12.16.10" alt="">',
+  chest:'<img src="assets/bau-comum.webp?v=2026.12.16.11" alt="">',
   camp:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10l10-4 12 4 10-4v32l-10 4-12-4-10 4z" fill="#fde68a" stroke="#b45309" stroke-width="2.5" stroke-linejoin="round"/><path d="M18 6v32M30 10v32" stroke="#b45309" stroke-width="2.5"/></svg>',
   crown:'<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M12 72L8 32l24 18L50 20l18 30 24-18-4 40z" fill="#f5c542" stroke="#c98a12" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="74" width="76" height="10" rx="4" fill="#f5c542" stroke="#c98a12" stroke-width="4"/><circle cx="50" cy="56" r="7" fill="#ff4678"/></svg>'
 };
@@ -129,8 +129,8 @@ function updateBadge(){
 }
 function rewardChips(r){
   var h = '<span class="rw-chips">';
-  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.10" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
-  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.10" alt="">' + fmt(r.cristal) + ' Cristais</span>';
+  if (r.ryo) h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.11" alt="">' + fmt(r.ryo) + ' Ryōs</span>';
+  if (r.cristal) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.11" alt="">' + fmt(r.cristal) + ' Cristais</span>';
   if (r.xp) h += '<span class="rw-chip"><span class="xp-star">' + ICONS.level + '</span>' + r.xp + ' XP</span>';
   return h + '</span>';
 }
@@ -224,7 +224,7 @@ function render(){
           '<span class="ev-chip">' + dDone + ' / ' + DAILY.length + ' coletadas hoje</span>' +
           '<span class="ev-chip">Reinicia em <span id="dailyCountdown">24:00:00</span></span>' +
         '</span></span>' +
-        '<span class="art"><img src="assets/bau-diario.webp?v=2026.12.16.10" alt="Baú Diário"></span>' +
+        '<span class="art"><img src="assets/bau-diario.webp?v=2026.12.16.11" alt="Baú Diário"></span>' +
         '<span class="chev" aria-hidden="true">›</span></button>' +
       '<button class="ev-card ach" id="evGoAch" aria-label="Abrir as conquistas">' +
         '<span class="grow"><h3>Conquistas</h3>' +

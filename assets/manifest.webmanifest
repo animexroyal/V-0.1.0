@@ -3,7 +3,7 @@
   "short_name": "Animex Royal VAlpha Fechada",
   "description": "Batalhas de cartas em tempo real no Reino das Cerejeiras.",
   "lang": "pt-BR",
-  "start_url": "../?v=2026.12.16.10",
+  "start_url": "../?v=2026.12.16.11",
   "scope": "../",
   "display": "fullscreen",
   "orientation": "portrait",
