@@ -2175,7 +2175,8 @@ document.addEventListener("DOMContentLoaded", function(){ scan(document.document
      com o logo oficial por cima e a barra sobre a barra da arte --- */
   body.loading{overflow:hidden}
   .loading-screen{position:fixed;inset:0;z-index:200;display:block;text-align:center;
-    background:linear-gradient(180deg,#7db9f2 0%,#b983e8 40%,#4a1d6b 70%,#150826 100%)}
+    background:linear-gradient(180deg,#7db9f2 0%,#b983e8 40%,#4a1d6b 70%,#150826 100%);
+    opacity:1;transition:opacity .35s ease}
   .loading-screen.done{opacity:0;pointer-events:none}
   .loading-stage{position:absolute;left:50%;top:0;transform:translateX(-50%);
     width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16}

@@ -242,11 +242,12 @@ function startBattle(opts){
    carregamento abre e prepara de verdade o que a partida usa:
    imagem da arena, sprite da torre e do escombro, artes das
    cartas dos dois baralhos e os bonecos assados das torres e
-   das tropas dos dois lados. Sem tempo fixo falso: a barra
-   anda conforme cada item fica pronto de verdade e a partida
-   so comeca quando tudo carregou (se ja estava tudo pronto,
-   ela passa direto). No online, esta mesma tela vira a de
-   buscar partida. */
+   das tropas dos dois lados. A barra anda conforme cada item
+   fica pronto de verdade e a partida so comeca quando tudo
+   carregou, com um tempo minimo curto (~1,2s) de tela pintada
+   para a imagem nao piscar e sumir quando ja esta tudo pronto;
+   se o carregamento real demorar mais, nao espera nada alem
+   dele. No online, esta mesma tela vira a de buscar partida. */
 var btLoadBusy = false, btLoadHideTimer = 0;
 var LOAD_CLS = {"Guerreiro":1,"Guerreira":1,"Assassino":1,"Assassina":1,
   "Mago":1,"Maga":1,"Curandeira":1,"Tanque":1,"Arqueiro":1,"Arqueira":1,
@@ -318,6 +319,11 @@ function startBattleWithLoading(opts){
   var total = imgArena.length + imgTowers.length + imgCards.length + chibiKeys.length;
   var doneArena = 0, doneTowers = 0, doneCards = 0, shown = 0;
   var finished = false;
+  /* tempo minimo de tela (~1,2s pintados) e barra suave: a barra
+     mostrada persegue o menor entre o progresso real e o do
+     relogio, entao varre macio quando ja esta tudo pronto e
+     segue o carregamento real quando ele demora mais */
+  var MIN_MS = 1200, decorrido = 0, ultimoQuadro = null, realP = 0, realDone = false;
 
   var screen = $("btLoad"), fill = $("btLoadFill"), pct = $("btLoadPct"),
       bar = $("btLoadBar"), detail = $("btLoadDetail");
@@ -339,19 +345,30 @@ function startBattleWithLoading(opts){
   }
   function render(){
     var done = doneArena + doneTowers + doneCards + chibiDone();
-    var p = total ? Math.round(done / total * 100) : 100;
-    if (p < shown) p = shown; /* barra nunca volta */
-    shown = p;
-    fill.style.width = p + "%";
-    pct.textContent = p + "%";
-    bar.setAttribute("aria-valuenow", p);
+    realP = total ? done / total * 100 : 100;
     detail.textContent =
       doneArena < imgArena.length ? "Carregando a arena…" :
       doneTowers < imgTowers.length ? "Preparando as torres…" :
       chibiDone() < chibiKeys.length ? "Acordando os personagens das torres…" :
       doneCards < imgCards.length ? "Chamando suas cartas…" :
+      decorrido < MIN_MS ? "Preparando a batalha…" :
       "Pronto! Boa batalha 🌸";
     return done >= total;
+  }
+  function quadro(agora){
+    if (finished) return;
+    var delta = ultimoQuadro === null ? 16 : Math.min(agora - ultimoQuadro, 60);
+    decorrido += ultimoQuadro === null ? 0 : delta;
+    ultimoQuadro = agora;
+    var alvo = Math.min(realP, decorrido / MIN_MS * 100);
+    if (alvo > shown)
+      shown += (alvo - shown) * (1 - Math.exp(-delta / 50)); /* persegue macio */
+    var p = Math.round(shown);
+    fill.style.width = shown + "%";
+    pct.textContent = p + "%";
+    bar.setAttribute("aria-valuenow", p);
+    if (realDone && decorrido >= MIN_MS){ finish(); return; }
+    requestAnimationFrame(quadro);
   }
   function loadImg(src, bump){
     var im = new Image(), called = false;
@@ -386,9 +403,10 @@ function startBattleWithLoading(opts){
       }, 340);
     }
   }
-  function check(){ if (!finished && render()) finish(); }
+  function check(){ if (!finished && render()) realDone = true; }
   var poll = setInterval(check, 90); /* so confere; quem manda e o carregamento */
   check();
+  requestAnimationFrame(quadro); /* barra suave + tempo minimo */
 }
 window.__startBattle = startBattleWithLoading;
 

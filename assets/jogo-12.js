@@ -1,10 +1,14 @@
 
-/* ---------- carregamento (5s, rosa sakura), tela cheia e instalar ---------- */
+/* ---------- carregamento (tempo minimo, rosa sakura), tela cheia e instalar ---------- */
 (function(){
 function $(id){ return document.getElementById(id); }
 function toast(msg){ if (typeof showToast === "function") showToast(msg); }
 
-/* tela de carregamento: barra leve, 5 segundos ate abrir o jogo */
+/* tela de carregamento: tempo minimo curto (~1,2s) de tela
+   realmente pintada, com a barra andando suave. Conta so o
+   tempo entre quadros desenhados, com teto por quadro: se o
+   aparelho travar carregando o resto do jogo, esse tempo nao
+   come a barra nem faz a imagem piscar e sumir. */
 var DICAS = [
   {status:"Acordando o Rei…", tip:"<b>Dica:</b> seu pet usa a habilidade sozinho na batalha, sem gastar Mana Sakura."},
   {status:"Preparando a arena…", tip:"<b>Dica:</b> a Moldura da Academia é a recompensa do marco 3 da trilha do tutorial."},
@@ -13,15 +17,18 @@ var DICAS = [
 ];
 var screen = $("loadingScreen"), fill = $("loadingFill"), pct = $("loadingPct"),
     bar = $("loadingBar"), status = $("loadingStatus"), tip = $("loadingTip");
-var DURACAO = 5000, inicio = null, dicaAtual = -1;
+var DURACAO = 1200, decorrido = 0, ultimoQuadro = null, dicaAtual = -1;
 function passo(agora){
-  if (inicio === null) inicio = agora;
-  var t = Math.min(1, (agora - inicio) / DURACAO);
-  var p = Math.round(t * 100);
+  if (ultimoQuadro !== null)
+    decorrido += Math.min(agora - ultimoQuadro, 60);
+  ultimoQuadro = agora;
+  var t = Math.min(1, decorrido / DURACAO);
+  var p = Math.round((1 - Math.pow(1 - t, 1.6)) * 100);
   fill.style.width = p + "%";
   pct.textContent = p + "%";
   bar.setAttribute("aria-valuenow", p);
-  var idx = Math.min(DICAS.length - 1, Math.floor(t * DICAS.length));
+  /* uma dica por abertura: em 1,2s nao da tempo de ler quatro */
+  var idx = dicaAtual < 0 ? Math.floor(Math.random() * DICAS.length) : dicaAtual;
   if (idx !== dicaAtual){
     dicaAtual = idx;
     status.textContent = DICAS[idx].status;
