@@ -392,6 +392,10 @@ function collectReward(key, at, r){
     return;
   }
   claimedRewards[key] = true;
+  /* grava na hora: recompensa só de baú não mexe na carteira nem na
+     coleção, então sem isto o "coletado" só iria pro save na
+     conferência periódica — fechar o jogo antes reabria a recompensa */
+  if (window.__SAVE) window.__SAVE.markDirty();
   if ((r.coins || r.gems) && window.__addWallet) window.__addWallet(r.coins || 0, r.gems || 0);
   if (r.card && window.__grantCard) window.__grantCard(r.card[0], r.card[1]);
   var top = trailScroll.scrollTop;
@@ -545,15 +549,36 @@ function arenaReached(i){
   return tutorialDone && trophies >= ARENAS[i].min;
 }
 window.__arenaReached = arenaReached;
-/* save: trilha do tutorial e trofAgora */
+/* save: trilha do tutorial, troféus e recompensas já coletadas
+   (cr = claimedRewards; sem ele, reabrir o jogo liberava coletar
+   a mesma recompensa da trilha infinitas vezes — bug apontado
+   pelo Kaiser). Save antigo sem cr abre com nada coletado, igual
+   a antes; a primeira coleta já grava o campo. */
 if (window.__SAVE) window.__SAVE.register("trilha", {
-  get: function(){ return { tl:tutorialLevel, td:tutorialDone, tr:trophies }; },
+  get: function(){
+    var cr = {};
+    Object.keys(claimedRewards).forEach(function(k){
+      if (claimedRewards[k] === true) cr[k] = true;
+    });
+    return { tl:tutorialLevel, td:tutorialDone, tr:trophies, cr:cr };
+  },
   set: function(d){
     var U = window.__SAVE.util;
     tutorialDone = d.td === true;
     tutorialLevel = Math.round(U.num(d.tl, 1, 1, TUTORIAL_LEVELS));
     if (tutorialDone) tutorialLevel = TUTORIAL_LEVELS;
     trophies = Math.round(U.num(d.tr, 0, 0, TRAIL_END));
+    claimedRewards = {};
+    if (U.isObj(d.cr)){
+      /* só aceita chave de recompensa que existe de verdade:
+         "r<troféus>" da estrada e "a<arena>" da entrada */
+      var valid = {};
+      TROPHY_ROAD.forEach(function(r){ valid["r" + r.at] = true; });
+      Object.keys(ARENA_ENTRY).forEach(function(i){ valid["a" + i] = true; });
+      Object.keys(d.cr).forEach(function(k){
+        if (d.cr[k] === true && valid[k]) claimedRewards[k] = true;
+      });
+    }
     notifyProgress();
   }
 }, 10);
@@ -740,7 +765,7 @@ function arenaCard(a, i){
     '<div class="gate-ribbon">' + ribbon + '</div>' +
     cardsHtml +
     '<div class="player-mark">' +
-      '<img src="assets/avatares/avatar-00-inicial.webp?v=2026.12.16.11" alt="Seu avatar">' +
+      '<img src="assets/avatares/avatar-00-inicial.webp?v=2026.12.16.12" alt="Seu avatar">' +
       '<div class="grow">' +
         '<div class="who">Você está aqui · ' + (tutorialDone
           ? fmtNum(trophies) + ' troféus'
@@ -1137,9 +1162,9 @@ function nextStage(){
 }
 function stageRewardChips(st){
   var r = st.reward, h = "";
-  h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.11" alt="">' + fmtNum(r.coins) + ' Ryōs</span>';
+  h += '<span class="rw-chip"><img src="assets/ryo.webp?v=2026.12.16.12" alt="">' + fmtNum(r.coins) + ' Ryōs</span>';
   h += '<span class="rw-chip"><span class="xp-star">' + starSvg(true) + '</span>' + r.xp + ' XP</span>';
-  if (r.gems) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.11" alt="">' + r.gems + ' Cristais</span>';
+  if (r.gems) h += '<span class="rw-chip"><img src="assets/cristal.webp?v=2026.12.16.12" alt="">' + r.gems + ' Cristais</span>';
   h += '<span class="rw-chip"><img src="assets/bau-' + r.chest + '.webp" alt="">' + CHEST_NAME[r.chest] + '</span>';
   if (st.unlockCard) h += '<span class="rw-chip"><img class="card-mini" src="assets/carta/' +
     st.unlockCard + '.webp" alt="">Carta: ' + CARD_NAME[st.unlockCard] + '</span>';
@@ -2473,7 +2498,7 @@ function renderUpgrade(c){
   btn.innerHTML = st.max ? "Nível máximo"
     : !c.unlocked ? "Desbloqueie para melhorar"
     : "▲ Melhorar para o Nv. " + (c.nivel + 1) +
-      ' <img src="assets/ryo.webp?v=2026.12.16.11" alt="">' + fmtUp(cost.ryo);
+      ' <img src="assets/ryo.webp?v=2026.12.16.12" alt="">' + fmtUp(cost.ryo);
   btn.setAttribute("aria-label", st.can
     ? "Melhorar " + c.nome + " para o nível " + (c.nivel + 1) + " gastando " +
       cost.copias + " cópias e " + fmtUp(cost.ryo) + " Ryōs de Ouro"
@@ -2763,7 +2788,7 @@ function renderDeck(){
     empty.setAttribute("aria-label","Espaço vazio do baralho. Desbloqueie cartas subindo de arena para completar o baralho.");
     empty.innerHTML='<span class="frame">'+(nid
       ? '<img src="assets/carta/'+nid+'.webp" alt="" loading="lazy"><span class="lockov">'+LOCK_SVG+'</span>'
-      : '<img src="assets/carta/ayumi.webp?v=2026.12.16.11" alt="" loading="lazy" style="opacity:0"><span class="lockov">'+LOCK_SVG+'</span>')+
+      : '<img src="assets/carta/ayumi.webp?v=2026.12.16.12" alt="" loading="lazy" style="opacity:0"><span class="lockov">'+LOCK_SVG+'</span>')+
       '<span class="arena-badge">'+(nextArenaNum<=10?'Arena '+nextArenaNum:'Vazio')+'</span></span>'+
       '<span class="meta">Espaço vazio<small>Suba de arena</small>'+
       '<small class="arena-tag">para completar o baralho</small></span>';
@@ -3034,27 +3059,27 @@ var CARD_RARITIES = {
        raridade é difícil: pesos abaixo) mais Ryōs de Ouro. Com a chance
        bem pequena de "tudo em itens", o ouro some e vem 1 equipamento
        extra (é assim que o Comum vai de 2 para 3). */
-    { id:"equip-comum", nome:"Baú de Equip. Comum", img:"assets/bau-equip-comum.webp?v=2026.12.16.11", cor:"#a8b0c2",
+    { id:"equip-comum", nome:"Baú de Equip. Comum", img:"assets/bau-equip-comum.webp?v=2026.12.16.12", cor:"#a8b0c2",
       ess:{ chance:50, qtd:[15,30] },
       equipChest:{ rar:0, qtd:2, qtdLabel:"2–3", arena:1, trofeus:0, preco:25,
         ouro:[80,160], tudoItens:3, raridades:{ 0:88, 1:10, 2:1.8, 3:0.2 } } },
-    { id:"equip-incomum", nome:"Baú de Equip. Incomum", img:"assets/bau-equip-incomum.webp?v=2026.12.16.11", cor:"#2fd66f",
+    { id:"equip-incomum", nome:"Baú de Equip. Incomum", img:"assets/bau-equip-incomum.webp?v=2026.12.16.12", cor:"#2fd66f",
       ess:{ chance:60, qtd:[25,45] },
       equipChest:{ rar:1, qtd:3, qtdLabel:"3", arena:2, trofeus:300, preco:60,
         ouro:[150,300], tudoItens:2.5, raridades:{ 1:90, 2:8.5, 3:1.3, 4:0.2 } } },
-    { id:"equip-raro", nome:"Baú de Equip. Raro", img:"assets/bau-equip-raro.webp?v=2026.12.16.11", cor:"#38bdf8",
+    { id:"equip-raro", nome:"Baú de Equip. Raro", img:"assets/bau-equip-raro.webp?v=2026.12.16.12", cor:"#38bdf8",
       ess:{ chance:70, qtd:[35,65] },
       equipChest:{ rar:2, qtd:4, qtdLabel:"4", arena:4, trofeus:1200, preco:120,
         ouro:[300,550], tudoItens:2, raridades:{ 2:91, 3:7.5, 4:1.3, 5:0.2 } } },
-    { id:"equip-epico", nome:"Baú de Equip. Épico", img:"assets/bau-equip-epico.webp?v=2026.12.16.11", cor:"#b26bff",
+    { id:"equip-epico", nome:"Baú de Equip. Épico", img:"assets/bau-equip-epico.webp?v=2026.12.16.12", cor:"#b26bff",
       ess:{ chance:80, qtd:[50,90] },
       equipChest:{ rar:3, qtd:5, qtdLabel:"5", arena:6, trofeus:2600, preco:250,
         ouro:[550,950], tudoItens:1.5, raridades:{ 3:92, 4:6.8, 5:1.2 } } },
-    { id:"equip-lendario", nome:"Baú de Equip. Lendário", img:"assets/bau-equip-lendario.webp?v=2026.12.16.11", cor:"#ffb02e",
+    { id:"equip-lendario", nome:"Baú de Equip. Lendário", img:"assets/bau-equip-lendario.webp?v=2026.12.16.12", cor:"#ffb02e",
       ess:{ chance:90, qtd:[75,130] },
       equipChest:{ rar:4, qtd:6, qtdLabel:"6", arena:8, trofeus:4500, preco:500,
         ouro:[950,1600], tudoItens:1, raridades:{ 4:94, 5:6 } } },
-    { id:"equip-mitico", nome:"Baú de Equip. Mítico", img:"assets/bau-equip-mitico.webp?v=2026.12.16.11", cor:"#ef4444",
+    { id:"equip-mitico", nome:"Baú de Equip. Mítico", img:"assets/bau-equip-mitico.webp?v=2026.12.16.12", cor:"#ef4444",
       ess:{ chance:95, qtd:[110,180] },
       equipChest:{ rar:5, qtd:7, qtdLabel:"7", arena:10, trofeus:7500, preco:1000,
         ouro:[1600,2600], tudoItens:0.5, raridades:{ 5:100 } } }
@@ -3661,8 +3686,8 @@ function showSummary(){
   /* garante o desbloqueio mesmo pulando direto para o resumo */
   if (window.__EQ) window.__EQ.refresh();
   $("sumCurrency").innerHTML =
-    (ryo > 0 ? '<div class="pill gold"><img src="assets/ryo.webp?v=2026.12.16.11" alt="Ryō de Ouro">+' + fmt(ryo) + "</div>" : "") +
-    (cristal > 0 ? '<div class="pill gem"><img src="assets/cristal.webp?v=2026.12.16.11" alt="Cristal">+' + fmt(cristal) + "</div>" : "") +
+    (ryo > 0 ? '<div class="pill gold"><img src="assets/ryo.webp?v=2026.12.16.12" alt="Ryō de Ouro">+' + fmt(ryo) + "</div>" : "") +
+    (cristal > 0 ? '<div class="pill gem"><img src="assets/cristal.webp?v=2026.12.16.12" alt="Cristal">+' + fmt(cristal) + "</div>" : "") +
     (current && current.equipChest && ryo === 0
       ? '<div class="pill gold">Tudo em itens! ' + equips.length + " equipamentos, sem ouro</div>" : "") +
     (essGanho > 0

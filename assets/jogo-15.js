@@ -225,8 +225,8 @@ window.__closePasse = closePass;
 /* ---------- trilha ---------- */
 function rewardIcon(r){
   if (r.img) return '<img class="art' + (r.wide ? " wide" : "") + '" src="' + r.img + '" alt="" loading="lazy">';
-  if (r.type === "ryos") return '<img class="art" src="assets/ryo.webp?v=2026.12.16.11" alt="" loading="lazy">';
-  if (r.type === "cristal") return '<img class="art" src="assets/cristal.webp?v=2026.12.16.11" alt="" loading="lazy">';
+  if (r.type === "ryos") return '<img class="art" src="assets/ryo.webp?v=2026.12.16.12" alt="" loading="lazy">';
+  if (r.type === "cristal") return '<img class="art" src="assets/cristal.webp?v=2026.12.16.12" alt="" loading="lazy">';
   if (r.type === "carta") return '<span class="ico carta" style="--rc:' + RAR_COR[r.rar] + '"></span>';
   if (r.type === "essencia") return '<span class="ico essencia">✿</span>';
   if (r.type === "titulo") return '<span class="ico titulo">★</span>';
@@ -420,8 +420,8 @@ function openDetail(track, lv){
   else if (r.type === "carta") body += '<div class="ps-detail-icon"><span class="ico" style="--rc:' + RAR_COR[r.rar] + '"></span></div>';
   else if (r.type === "essencia") body += '<div class="ps-detail-icon" style="font-size:64px">✿</div>';
   else if (r.type === "titulo") body += '<div class="ps-detail-icon" style="font-size:64px">★</div>';
-  else if (r.type === "ryos") body += '<img src="assets/ryo.webp?v=2026.12.16.11" alt="Ryōs de Ouro">';
-  else if (r.type === "cristal") body += '<img src="assets/cristal.webp?v=2026.12.16.11" alt="Cristal">';
+  else if (r.type === "ryos") body += '<img src="assets/ryo.webp?v=2026.12.16.12" alt="Ryōs de Ouro">';
+  else if (r.type === "cristal") body += '<img src="assets/cristal.webp?v=2026.12.16.12" alt="Cristal">';
   if (r.type === "moldura")
     body += '<span class="empty-note"><span class="sil">◯</span>centro vazio<br>entra o avatar escolhido</span>';
   body += "</div>";
